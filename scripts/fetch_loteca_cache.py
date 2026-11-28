@@ -63,6 +63,10 @@ def buscar(numero="", tentativas=MAX_TENTATIVAS):
                     return r.status_code, r.text[:300], tentativa
             ultimo_status = r.status_code
             ultimo_corpo = r.text[:300]
+            if r.status_code == 403 and tentativa < min(tentativas, 3):
+                print(f"  tentativa {tentativa}: status 403 (bloqueio da Caixa), tentando de novo em 30s...")
+                time.sleep(30)
+                continue
             if r.status_code >= 500 and tentativa < tentativas:
                 print(f"  tentativa {tentativa}/{tentativas}: status {r.status_code}, "
                       f"tentando de novo em {ESPERA_ENTRE_TENTATIVAS_SEG}s...")
