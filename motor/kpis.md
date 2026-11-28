@@ -1,6 +1,6 @@
 # Placar de KPIs
 
-Atualizado em 2026-11-25T04:00:29Z · teste no tempo (aprende só com concursos anteriores).
+Atualizado em 2026-11-28T16:48:43Z · teste no tempo (aprende só com concursos anteriores).
 
 Força = ganho sobre as odds dividido pelo erro: 2 ou mais = comprovado; 0,5 a 2 = promissor; perto de 0 = neutro; negativo = atrapalha.
 
@@ -16,7 +16,7 @@ Força = ganho sobre as odds dividido pelo erro: 2 ou mais = comprovado; 0,5 a 2
 | Ambiente | Altitude | 2929 | +0.7 | +0.127 | promissor | estadio a 1.500 m ou mais: diferenca para a casa do visitante (km) |
 | Ambiente | Viagem do visitante | 2842 | +1.3 | +0.043 | promissor | distancia da casa do visitante ate o estadio (log) |
 | Ambiente | Classico / rivalidade local | 2842 | -0.1 | +0.117 | neutro | casas a menos de 60 km (favorece empate) |
-| Ambiente | Chuva forte | 2920 | +0.2 | +0.218 | neutro | 10 mm ou mais no dia (favorece empate) |
+| Ambiente | Chuva forte | 2930 | +0.3 | +0.218 | neutro | 10 mm ou mais no dia (favorece empate) |
 | Massa | Massa x mercado (manada) | 2497 | -0.6 | -0.052 | atrapalha | quanto a enquete puxa para o mandante alem do mercado |
 | Especialistas | Especialista (Lotequeiros) | 2806 | +0.2 | +0.012 | neutro | seco do Lotequeiros: 1, X ou 2 |
 | Institucional | Noticias: crise | 1834 | -0.3 | -0.021 | neutro | manchetes de crise, visitante - mandante |

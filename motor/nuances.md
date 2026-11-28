@@ -1,6 +1,6 @@
 # Nuances confirmadas (onde as odds erram)
 
-Atualizado em 2026-11-25 · descoberta nos concursos 895-1151, conferência nos concursos 1152-1284 (nunca vistos pela descoberta) · 477 combinações testadas.
+Atualizado em 2026-11-28 · descoberta nos concursos 895-1151, conferência nos concursos 1152-1284 (nunca vistos pela descoberta) · 477 combinações testadas.
 
 | Tipo de jogo | Sinal | O mercado... | Descoberta | Conferência (vale este) | Jogos |
 |---|---|---|---|---|---|

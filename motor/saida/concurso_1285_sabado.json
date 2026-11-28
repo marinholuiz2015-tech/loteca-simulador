@@ -1,0 +1,274 @@
+{
+ "concurso": 1285,
+ "gerado_utc": "2026-11-28T16:43:52Z",
+ "previsao_quinta_utc": "2026-11-27T04:29:03Z",
+ "com_odd_nova": 13,
+ "jogos": [
+  {
+   "jogo": 1,
+   "mandante": "PALMEIRAS/SP",
+   "visitante": "ESTUDIANTES",
+   "p_quinta": [
+    0.4963,
+    0.3076,
+    0.1961
+   ],
+   "p_sabado": [
+    0.4551,
+    0.3339,
+    0.211
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0412
+  },
+  {
+   "jogo": 2,
+   "mandante": "REAL MADRID",
+   "visitante": "DEPORTIVO ALAVES",
+   "p_quinta": [
+    0.8725,
+    0.0865,
+    0.041
+   ],
+   "p_sabado": [
+    0.8813,
+    0.0813,
+    0.0374
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0088
+  },
+  {
+   "jogo": 3,
+   "mandante": "BOTAFOGO/RJ",
+   "visitante": "BAHIA/BA",
+   "p_quinta": [
+    0.4759,
+    0.2446,
+    0.2795
+   ],
+   "p_sabado": [
+    0.4777,
+    0.2444,
+    0.2779
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0018
+  },
+  {
+   "jogo": 4,
+   "mandante": "EVERTON",
+   "visitante": "LIVERPOOL",
+   "p_quinta": [
+    0.2291,
+    0.2362,
+    0.5347
+   ],
+   "p_sabado": [
+    0.1929,
+    0.2404,
+    0.5667
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0362
+  },
+  {
+   "jogo": 5,
+   "mandante": "CELTA DE VIGO",
+   "visitante": "VILLARREAL",
+   "p_quinta": [
+    0.3463,
+    0.268,
+    0.3858
+   ],
+   "p_sabado": [
+    0.3543,
+    0.2664,
+    0.3793
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.008
+  },
+  {
+   "jogo": 6,
+   "mandante": "VALENCIA CLUB",
+   "visitante": "OSASUNA",
+   "p_quinta": [
+    0.465,
+    0.272,
+    0.263
+   ],
+   "p_sabado": [
+    0.4578,
+    0.2948,
+    0.2474
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0228
+  },
+  {
+   "jogo": 7,
+   "mandante": "CORITIBA/PR",
+   "visitante": "FLAMENGO/RJ",
+   "p_quinta": [
+    0.208,
+    0.2203,
+    0.5717
+   ],
+   "p_sabado": [
+    0.2199,
+    0.2022,
+    0.5779
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0181
+  },
+  {
+   "jogo": 8,
+   "mandante": "VITÓRIA/BA",
+   "visitante": "SANTOS/SP",
+   "p_quinta": [
+    0.3044,
+    0.2645,
+    0.4311
+   ],
+   "p_sabado": [
+    0.3128,
+    0.2625,
+    0.4247
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0084
+  },
+  {
+   "jogo": 9,
+   "mandante": "ARSENAL",
+   "visitante": "MANCHESTER CITY",
+   "p_quinta": [
+    0.4968,
+    0.2516,
+    0.2516
+   ],
+   "p_sabado": [
+    0.481,
+    0.2584,
+    0.2606
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0158
+  },
+  {
+   "jogo": 10,
+   "mandante": "CORINTHIANS/SP",
+   "visitante": "GRÊMIO/RS",
+   "p_quinta": [
+    0.6259,
+    0.2292,
+    0.1448
+   ],
+   "p_sabado": [
+    0.6009,
+    0.2325,
+    0.1666
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.025
+  },
+  {
+   "jogo": 11,
+   "mandante": "MIRASSOL/SP",
+   "visitante": "ATHLETICO/PR",
+   "p_quinta": [
+    0.4896,
+    0.2552,
+    0.2552
+   ],
+   "p_sabado": [
+    0.4896,
+    0.2552,
+    0.2552
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 12,
+   "mandante": "INTERNACIONAL/RS",
+   "visitante": "BRAGANTINO/SP",
+   "p_quinta": [
+    0.5155,
+    0.2517,
+    0.2328
+   ],
+   "p_sabado": [
+    0.4845,
+    0.2578,
+    0.2578
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.031
+  },
+  {
+   "jogo": 13,
+   "mandante": "ATLÉTICO/MG",
+   "visitante": "VASCO DA GAMA/RJ",
+   "p_quinta": [
+    0.3473,
+    0.2827,
+    0.37
+   ],
+   "p_sabado": [
+    0.3656,
+    0.2719,
+    0.3625
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": true,
+   "variacao": 0.0183
+  },
+  {
+   "jogo": 14,
+   "mandante": "REAL SOCIEDAD",
+   "visitante": "SEVILLA",
+   "p_quinta": [
+    0.4564,
+    0.2582,
+    0.2854
+   ],
+   "p_sabado": [
+    0.4666,
+    0.2512,
+    0.2822
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-11-28T16:41:44Z",
+   "mudou_favorito": false,
+   "variacao": 0.0102
+  }
+ ]
+}

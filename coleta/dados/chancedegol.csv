@@ -1621,6 +1621,18 @@ Brasileirao Serie A,br26,18/11/2026,Remo,Chapecoense,2,0,51.5,24.4,24.1
 Brasileirao Serie A,br26,19/11/2026,Vasco,Internacional,2,1,52.2,25.3,22.5
 Brasileirao Serie A,br26,19/11/2026,SÃ£o Paulo,Fluminense,0,1,33.3,27.4,39.3
 Brasileirao Serie A,br26,19/11/2026,VitÃ³ria,Red Bull Bragantino,2,1,34.0,26.5,39.5
+Brasileirao Serie A,br26,21/11/2026,Palmeiras,Flamengo,1,1,44.6,23.8,31.7
+Brasileirao Serie A,br26,21/11/2026,Bahia,Coritiba,0,1,61.9,21.4,16.7
+Brasileirao Serie A,br26,22/11/2026,Fluminense,Mirassol,1,0,61.6,23.8,14.7
+Brasileirao Serie A,br26,22/11/2026,Red Bull Bragantino,Vasco,1,0,46.1,26.3,27.6
+Brasileirao Serie A,br26,22/11/2026,Athletico PR,Remo,4,2,60.9,22.0,17.0
+Brasileirao Serie A,br26,22/11/2026,Chapecoense,Cruzeiro,1,2,21.3,21.6,57.1
+Brasileirao Serie A,br26,23/11/2026,Botafogo,SÃ£o Paulo,1,1,39.5,28.0,32.5
+Brasileirao Serie A,br26,23/11/2026,Santos,GrÃªmio,0,2,54.0,26.1,19.9
+Brasileirao Serie A,br26,23/11/2026,Internacional,VitÃ³ria,2,5,51.6,24.4,24.0
+Brasileirao Serie A,br26,24/11/2026,Chapecoense,Palmeiras,3,0,8.6,17.9,73.5
+Brasileirao Serie A,br26,25/11/2026,AtlÃ©tico MG,Corinthians,1,1,51.0,28.5,20.5
+Brasileirao Serie A,br26,26/11/2026,SÃ£o Paulo,Remo,3,1,58.1,24.7,17.2
 Brasileirao Serie B,brb26,21/03/2026,OperÃ¡rio PR,AtlÃ©tico GO,1,0,42.0,33.7,24.3
 Brasileirao Serie B,brb26,21/03/2026,CearÃ¡,SÃ£o Bernardo,1,1,69.3,26.1,4.6
 Brasileirao Serie B,brb26,21/03/2026,Vila Nova GO,CRB,2,2,41.0,27.8,31.2
@@ -2001,6 +2013,8 @@ Brasileirao Serie B,brb26,14/11/2026,CriciÃºma,GrÃªmio Novorizontino,0,1,25.
 Brasileirao Serie B,brb26,14/11/2026,Sport,GoiÃ¡s,3,0,46.7,26.3,27.0
 Brasileirao Serie B,brb26,14/11/2026,CRB,CearÃ¡,1,1,52.5,23.7,23.8
 Brasileirao Serie B,brb26,14/11/2026,Juventude,Botafogo SP,2,0,58.3,26.6,15.1
+Brasileirao Serie B,brb26,22/11/2026,AtlÃ©tico GO,Vila Nova GO,1,1,45.3,30.1,24.6
+Brasileirao Serie B,brb26,22/11/2026,CriciÃºma,Fortaleza,1,0,24.0,34.7,41.3
 Brasileirao Serie C,brc26,04/04/2026,Brusque,Caxias,2,1,52.8,31.6,15.6
 Brasileirao Serie C,brc26,04/04/2026,MaranhÃ£o,Guarani,1,1,28.0,32.0,40.0
 Brasileirao Serie C,brc26,04/04/2026,Volta Redonda,Paysandu,0,1,51.9,28.0,20.1
@@ -2696,6 +2710,7 @@ Sul-Americana,sul26,13/10/2026,Boca Juniors,Vasco,0,1,45.6,30.4,24.0
 Sul-Americana,sul26,14/10/2026,AtlÃ©tico Mineiro,MontevidÃ©o City Torque,3,0,61.8,22.2,16.0
 Sul-Americana,sul26,20/10/2026,Vasco,Boca Juniors,1,3,49.1,29.8,21.2
 Sul-Americana,sul26,21/10/2026,MontevidÃ©o City Torque,AtlÃ©tico Mineiro,2,0,35.0,26.0,39.0
+Sul-Americana,sul26,21/11/2026,AtlÃ©tico Mineiro,Boca Juniors,0,2,37.4,30.7,31.8
 Copa do Mundo,copa26,11/06/2026,MÃ©xico,Ãfrica do Sul,2,0,59.7,24.0,16.3
 Copa do Mundo,copa26,11/06/2026,CorÃ©ia do Sul,RepÃºblica Tcheca,2,1,38.1,23.3,38.6
 Copa do Mundo,copa26,12/06/2026,CanadÃ¡,BÃ³snia-Herzegovina,1,1,67.6,21.4,11.0

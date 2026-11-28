@@ -2,21 +2,21 @@
  "ligado": false,
  "usa": "mercado",
  "pesos": {
-  "Forma (pontos nos ultimos 5)": 0.0009,
+  "Forma (pontos nos ultimos 5)": 0.001,
   "Sequencia sem perder": -0.048,
   "Confronto direto (H2H)": 0.0953,
-  "Descanso": -0.0472,
-  "Calendario apertado": 0.0012,
+  "Descanso": -0.0473,
+  "Calendario apertado": 0.0013,
   "Rodizio / time reserva": 0.086,
   "Desfalques": 0.0259,
   "Altitude": 0.1269,
   "Viagem do visitante": 0.0429,
-  "Classico / rivalidade local": 0.1169,
-  "Chuva forte": 0.2178,
-  "Massa x mercado (manada)": -0.052,
-  "Especialista (Lotequeiros)": 0.0121,
+  "Classico / rivalidade local": 0.1165,
+  "Chuva forte": 0.2177,
+  "Massa x mercado (manada)": -0.0519,
+  "Especialista (Lotequeiros)": 0.012,
   "Noticias: crise": -0.0208,
-  "Noticias: tecnico": 0.0184,
+  "Noticias: tecnico": 0.0185,
   "Noticias: reservas": -0.0222,
   "Noticias: desfalques": 0.0201,
   "Movimento da odd": 0.0
@@ -24,9 +24,9 @@
  "pesos_luiz": {},
  "combinado": {
   "jogos": 3484,
-  "ganho": -0.00449,
-  "erro": 0.001826,
-  "forca": -2.46,
+  "ganho": -0.004486,
+  "erro": 0.001827,
+  "forca": -2.45,
   "acerto_mercado": 0.5365,
   "acerto_modelo": 0.5313
  },
@@ -123,12 +123,12 @@
    "status": "medido"
   },
   "Chuva forte": {
-   "jogos": 2920,
-   "ganho": 0.000143,
-   "erro": 0.000578,
-   "forca": 0.25,
-   "acerto_mercado": 0.5442,
-   "acerto_modelo": 0.5445,
+   "jogos": 2930,
+   "ganho": 0.000151,
+   "erro": 0.000581,
+   "forca": 0.26,
+   "acerto_mercado": 0.5454,
+   "acerto_modelo": 0.5457,
    "status": "medido"
   },
   "Massa x mercado (manada)": {
@@ -191,5 +191,5 @@
    "concursos": 1
   }
  },
- "treinado_em_utc": "2026-11-25T04:00:29Z"
+ "treinado_em_utc": "2026-11-28T16:48:43Z"
 }
