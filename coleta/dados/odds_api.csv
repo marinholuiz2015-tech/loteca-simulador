@@ -26624,3 +26624,719 @@ coletado_em_utc,liga,inicio_utc,mandante,visitante,casa,odd_1,odd_x,odd_2
 2026-11-28T16:41:44Z,soccer_spain_segunda_division,2026-11-30T19:30:00Z,Oviedo,Celta Fortuna,betfair_ex_eu,1.51,4.5,6.2
 2026-11-28T16:41:44Z,soccer_spain_segunda_division,2026-11-30T19:30:00Z,Oviedo,Celta Fortuna,matchbook,1.52,4.5,6.2
 2026-11-28T16:41:44Z,soccer_spain_segunda_division,2026-11-30T19:30:00Z,Oviedo,Celta Fortuna,betanysports,1.48,4.2,5.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,leovegas_se,1.95,3.5,3.2
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,unibet_nl,2.02,3.65,3.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,pmu_fr,1.93,3.45,3.15
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,unibet_se,2.02,3.65,3.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,betsson,2.02,3.7,3.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,nordicbet,2.02,3.6,3.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,unibet_fr,1.77,3.35,2.9
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,betclic_fr,1.86,3.58,3.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,coolbet,2.02,3.72,3.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,pinnacle,2.08,3.78,3.39
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,gtbets,2.05,3.64,3.36
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,mybookieag,2.03,3.8,3.28
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,onexbet,2.02,3.83,3.48
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,marathonbet,1.96,3.72,3.38
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,winamax_de,1.96,3.75,3.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,winamax_fr,1.9,3.55,2.95
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,sport888,2.0,3.5,3.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,williamhill,2.0,3.5,3.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,betonlineag,2.09,3.8,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,tipico_de,1.87,3.7,3.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,codere_it,2.03,3.65,3.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,betfair_ex_eu,2.14,3.9,3.45
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,matchbook,2.14,3.9,3.45
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T00:00:00Z,Botafogo,Bahia,betanysports,2.09,3.8,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,leovegas_se,4.1,3.95,1.63
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,pmu_fr,4.0,3.9,1.61
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,unibet_se,4.25,4.2,1.67
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,unibet_nl,4.25,4.2,1.67
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,betsson,4.25,3.95,1.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,unibet_fr,3.6,3.5,1.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,betclic_fr,3.73,3.63,1.62
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,nordicbet,4.25,3.85,1.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,codere_it,4.2,3.85,1.75
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,mybookieag,4.2,4.0,1.75
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,onexbet,4.64,4.07,1.72
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,pinnacle,4.14,4.39,1.73
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,winamax_de,3.8,3.9,1.68
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,winamax_fr,3.65,3.7,1.64
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,marathonbet,4.5,3.94,1.67
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,sport888,4.2,3.8,1.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,williamhill,4.2,3.8,1.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,coolbet,4.4,4.0,1.73
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,tipico_de,4.3,4.0,1.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,matchbook,4.6,4.4,1.77
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,gtbets,4.36,4.04,1.68
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,betonlineag,4.09,4.46,1.72
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,betanysports,4.09,4.46,1.72
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Coritiba,Flamengo,betfair_ex_eu,4.6,4.3,1.77
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,unibet_se,3.05,3.4,2.23
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,leovegas_se,2.95,3.25,2.17
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,unibet_nl,3.05,3.4,2.23
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,pmu_fr,2.88,3.2,2.14
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,nordicbet,3.05,3.3,2.22
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,betsson,3.05,3.35,2.22
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,unibet_fr,2.75,3.0,1.95
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,mybookieag,3.12,3.38,2.26
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,pinnacle,3.11,3.56,2.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,codere_it,3.1,3.25,2.26
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,onexbet,3.15,3.57,2.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,gtbets,3.0,3.29,2.24
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,betclic_fr,2.85,3.08,2.05
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,winamax_de,2.95,3.35,2.15
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,winamax_fr,2.8,3.2,2.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,coolbet,3.15,3.5,2.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,marathonbet,3.05,3.46,2.18
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,sport888,3.0,3.3,2.2
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,williamhill,3.0,3.3,2.2
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,betonlineag,3.0,3.62,2.27
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,tipico_de,3.1,3.4,2.05
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,matchbook,3.2,3.55,2.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,betanysports,3.0,3.62,2.27
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T19:00:00Z,Vitoria,Santos,betfair_ex_eu,3.2,3.55,2.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,leovegas_se,1.85,3.4,3.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,unibet_nl,1.91,3.5,3.75
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,unibet_se,1.91,3.5,3.75
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,nordicbet,1.92,3.45,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,betclic_fr,1.77,3.22,3.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,unibet_fr,1.69,3.1,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,betsson,1.92,3.55,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,coolbet,1.93,3.75,3.85
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,pinnacle,1.86,3.63,4.07
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,onexbet,1.9,3.84,3.92
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,marathonbet,1.84,3.72,3.8
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,winamax_fr,1.8,3.3,3.45
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,winamax_de,1.84,3.45,3.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,sport888,1.91,3.4,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,williamhill,1.91,3.4,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,gtbets,1.91,3.52,3.88
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,tipico_de,1.75,3.6,3.9
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,betonlineag,1.87,3.68,4.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,codere_it,1.93,3.4,3.9
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,matchbook,1.96,3.8,4.0
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,betanysports,1.87,3.68,4.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Mirassol,Atletico Paranaense,betfair_ex_eu,1.96,3.8,4.0
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,leovegas_se,1.88,3.5,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,unibet_nl,1.93,3.65,3.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,unibet_se,1.93,3.65,3.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,pmu_fr,1.85,3.4,3.35
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,nordicbet,1.98,3.4,3.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,betsson,1.98,3.45,3.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,unibet_fr,1.78,3.1,3.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,coolbet,2.03,3.6,3.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,betclic_fr,1.88,3.2,3.18
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,codere_it,2.05,3.4,3.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,mybookieag,2.01,3.44,3.42
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,pinnacle,1.99,3.6,3.58
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,gtbets,2.02,3.59,3.69
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,betfair_ex_eu,2.08,3.75,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,onexbet,2.01,3.75,3.59
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,winamax_fr,1.9,3.3,3.15
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,winamax_de,1.96,3.45,3.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,marathonbet,1.95,3.64,3.48
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,sport888,2.0,3.3,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,williamhill,2.0,3.3,3.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,betonlineag,1.99,3.65,3.65
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,tipico_de,1.83,3.6,3.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,betanysports,1.99,3.65,3.65
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Internacional,Bragantino-SP,matchbook,2.08,3.75,3.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,leovegas_se,1.57,3.6,5.1
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,unibet_nl,1.61,3.75,5.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,unibet_se,1.61,3.75,5.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,pmu_fr,1.55,3.55,5.0
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,unibet_fr,1.46,3.35,4.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,betclic_fr,1.53,3.48,4.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,gtbets,1.64,3.89,5.32
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,betsson,1.65,3.75,4.95
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,nordicbet,1.62,3.6,4.9
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,codere_it,1.64,3.7,5.2
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,onexbet,1.63,4.04,5.52
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,coolbet,1.65,4.0,5.25
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,marathonbet,1.58,3.92,5.35
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,winamax_fr,1.54,3.6,4.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,winamax_de,1.58,3.8,4.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,sport888,1.61,3.7,5.0
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,williamhill,1.62,3.7,5.0
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,matchbook,1.66,3.9,5.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,pinnacle,1.64,3.87,5.24
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,tipico_de,1.52,3.8,5.3
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,betonlineag,1.64,3.95,5.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,betfair_ex_eu,1.65,3.9,5.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T21:30:00Z,Corinthians,Grêmio,betanysports,1.64,3.95,5.4
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,leovegas_se,2.55,3.25,2.43
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,unibet_nl,2.65,3.4,2.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,unibet_se,2.65,3.4,2.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,pmu_fr,2.55,3.2,2.38
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,unibet_fr,2.35,3.0,2.2
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,betclic_fr,2.43,3.12,2.33
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,nordicbet,2.55,3.3,2.55
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,betsson,2.58,3.35,2.58
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,onexbet,2.59,3.57,2.66
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,gtbets,2.62,3.56,2.52
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,mybookieag,2.58,3.34,2.54
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,codere_it,2.65,3.3,2.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,coolbet,2.65,3.4,2.65
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,marathonbet,2.51,3.46,2.58
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,winamax_fr,2.4,3.2,2.35
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,winamax_de,2.5,3.35,2.45
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,sport888,2.5,3.3,2.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,williamhill,2.5,3.3,2.5
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,matchbook,2.66,3.55,2.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,pinnacle,2.61,3.42,2.63
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,tipico_de,2.35,3.4,2.6
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,betonlineag,2.58,3.46,2.68
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,betfair_ex_eu,2.66,3.5,2.7
+2026-11-28T21:02:23Z,soccer_brazil_campeonato,2026-11-29T22:30:00Z,Atletico Mineiro,Vasco da Gama,betanysports,2.58,3.46,2.68
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,leovegas_se,2.7,1.78,4.8
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,pmu_fr,2.65,1.74,4.7
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,unibet_nl,2.88,1.88,5.1
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,betclic_fr,2.62,1.8,4.45
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,winamax_fr,2.35,1.8,4.2
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,winamax_de,2.5,1.9,4.4
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,betfair_ex_eu,3.05,2.02,5.5
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,marathonbet,2.76,1.95,4.95
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,tipico_de,2.55,1.9,5.2
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,nordicbet,2.85,1.85,4.85
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,betsson,2.85,1.85,4.85
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,pinnacle,2.76,2.0,4.96
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,coolbet,3.0,2.0,5.0
+2026-11-28T21:02:23Z,soccer_conmebol_copa_libertadores,2026-11-28T20:03:00Z,Palmeiras-SP,Estudiantes La Plata,sport888,2.75,1.91,4.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,pinnacle,4.63,4.01,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,unibet_fr,4.0,3.8,1.63
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,winamax_de,4.2,3.85,1.68
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,onexbet,4.62,4.36,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,winamax_fr,4.1,3.75,1.66
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,marathonbet,4.55,4.3,1.73
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,tipico_de,4.7,4.0,1.67
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,betclic_fr,4.3,3.8,1.68
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,mybookieag,4.2,3.95,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,leovegas_se,4.8,3.8,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,unibet_se,4.8,3.8,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,unibet_nl,4.8,3.8,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,pmu_fr,4.2,3.6,1.64
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,betfair_ex_eu,4.9,4.1,1.79
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,sport888,4.2,4.0,1.7
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,williamhill,4.2,4.0,1.7
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,nordicbet,4.4,3.9,1.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,betsson,4.41,3.9,1.76
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,codere_it,4.3,3.85,1.77
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,everygame,4.4,3.85,1.73
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,matchbook,4.9,4.1,1.79
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,betonlineag,4.8,4.03,1.73
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,coolbet,4.9,4.05,1.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,gtbets,4.5,4.08,1.74
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T12:00:00Z,Everton,Liverpool,betanysports,4.37,4.08,1.77
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,pinnacle,2.88,3.51,2.51
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,unibet_fr,2.5,3.4,2.3
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,winamax_de,2.6,3.45,2.4
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,onexbet,2.88,3.72,2.51
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,winamax_fr,2.55,3.35,2.35
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,marathonbet,2.8,3.62,2.44
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,tipico_de,2.85,3.4,2.4
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,betclic_fr,2.72,3.33,2.37
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,mybookieag,2.75,3.36,2.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,pmu_fr,2.6,3.2,2.3
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,unibet_nl,2.88,3.55,2.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,leovegas_se,2.8,3.4,2.45
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,unibet_se,2.88,3.55,2.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,betfair_ex_eu,3.0,3.55,2.56
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,sport888,2.75,3.3,2.4
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,williamhill,2.75,3.4,2.4
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,betsson,2.83,3.38,2.48
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,nordicbet,2.85,3.4,2.48
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,codere_it,2.8,3.3,2.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,everygame,2.75,3.35,2.45
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,matchbook,3.0,3.55,2.56
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,coolbet,2.95,3.55,2.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,gtbets,2.76,3.56,2.46
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,betanysports,2.92,3.5,2.43
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Fulham,Bournemouth,betonlineag,2.87,3.55,2.47
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,pinnacle,1.58,4.57,5.48
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,unibet_fr,1.47,4.1,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,winamax_de,1.52,4.4,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,onexbet,1.59,4.72,5.7
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,winamax_fr,1.5,4.2,4.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,marathonbet,1.55,4.6,5.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,tipico_de,1.52,4.5,5.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,betclic_fr,1.52,4.35,4.95
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,mybookieag,1.56,4.4,5.1
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,pmu_fr,1.47,4.1,4.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,unibet_nl,1.56,4.7,5.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,leovegas_se,1.54,4.5,5.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,unibet_se,1.56,4.7,5.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,betfair_ex_eu,1.61,4.7,5.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,sport888,1.53,4.2,5.0
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,williamhill,1.55,4.33,5.0
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,betsson,1.56,4.39,5.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,nordicbet,1.55,4.4,5.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,codere_it,1.58,4.3,5.2
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,everygame,1.53,4.2,5.0
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,matchbook,1.61,4.7,5.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,coolbet,1.59,4.6,5.7
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,gtbets,1.58,4.39,5.38
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,betanysports,1.55,4.66,5.53
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Brighton and Hove Albion,Newcastle United,betonlineag,1.59,4.54,5.42
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,pinnacle,1.96,3.76,3.89
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,unibet_fr,1.75,3.5,3.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,winamax_de,1.86,3.7,3.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,onexbet,1.92,4.0,4.07
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,winamax_fr,1.82,3.6,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,marathonbet,1.87,3.9,3.96
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,tipico_de,1.85,3.8,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,betclic_fr,1.84,3.63,3.73
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,mybookieag,1.92,3.65,3.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,betfair_ex_eu,1.98,3.8,4.2
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,unibet_nl,1.88,3.9,4.25
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,pmu_fr,1.75,3.45,3.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,leovegas_se,1.83,3.75,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,unibet_se,1.88,3.9,4.25
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,sport888,1.85,3.6,3.8
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,williamhill,1.85,3.6,3.8
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,betsson,1.92,3.66,3.87
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,nordicbet,1.92,3.65,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,codere_it,1.94,3.55,3.8
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,everygame,1.9,3.5,3.65
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,matchbook,1.98,3.8,4.2
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,coolbet,1.95,3.8,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,gtbets,1.86,3.81,3.99
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,betanysports,1.95,3.75,3.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Crystal Palace,Hull City,betonlineag,1.94,3.75,3.95
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,pinnacle,4.28,3.53,1.94
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,unibet_fr,3.7,3.2,1.83
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,winamax_de,3.75,3.45,1.88
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,onexbet,4.16,3.73,1.97
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,winamax_fr,3.6,3.35,1.84
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,marathonbet,4.05,3.64,1.92
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,tipico_de,4.3,3.5,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,betclic_fr,3.9,3.42,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,mybookieag,3.95,3.46,1.93
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,betfair_ex_eu,4.4,3.75,1.96
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,leovegas_se,3.95,3.45,1.93
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,unibet_se,4.1,3.6,2.0
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,unibet_nl,4.1,3.6,2.0
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,pmu_fr,3.65,3.2,1.83
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,sport888,3.9,3.4,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,williamhill,4.0,3.4,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,betsson,4.08,3.48,1.93
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,nordicbet,4.05,3.45,1.92
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,codere_it,4.0,3.35,1.95
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,everygame,4.1,3.4,1.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,matchbook,4.4,3.75,1.96
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,coolbet,4.35,3.75,1.91
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,gtbets,3.95,3.47,2.04
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,betanysports,4.35,3.47,1.92
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T14:05:00Z,Sunderland,Tottenham Hotspur,betonlineag,4.22,3.5,1.95
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,pinnacle,2.02,3.82,3.65
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,unibet_fr,1.85,3.5,3.3
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,winamax_de,1.92,3.7,3.35
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,onexbet,2.04,3.94,3.67
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,winamax_fr,1.88,3.6,3.25
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,marathonbet,2.01,3.88,3.62
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,tipico_de,1.95,3.7,3.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,betclic_fr,1.91,3.63,3.45
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,mybookieag,2.0,3.65,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,leovegas_se,1.95,3.6,3.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,unibet_se,2.0,3.75,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,unibet_nl,2.0,3.75,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,pmu_fr,1.85,3.35,3.45
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,betfair_ex_eu,2.04,3.9,3.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,sport888,1.95,3.6,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,williamhill,1.95,3.6,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,betsson,1.99,3.7,3.58
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,nordicbet,2.0,3.7,3.6
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,codere_it,2.01,3.55,3.55
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,everygame,1.95,3.65,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,matchbook,2.06,3.9,3.85
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,coolbet,2.03,3.85,3.75
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,gtbets,1.98,3.7,3.63
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,betanysports,2.0,3.75,3.58
+2026-11-28T21:02:23Z,soccer_epl,2026-11-29T16:30:00Z,Arsenal,Manchester City,betonlineag,2.03,3.83,3.56
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,pinnacle,2.27,3.57,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,betsson,2.25,3.57,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,unibet_fr,2.1,3.3,2.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,williamhill,2.25,3.5,3.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,nordicbet,2.25,3.55,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,tipico_de,2.2,3.5,3.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,marathonbet,2.27,3.62,3.06
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,sport888,2.25,3.4,2.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,winamax_fr,2.05,3.35,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,winamax_de,2.2,3.65,2.95
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,mybookieag,2.2,3.48,2.96
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,onexbet,2.33,3.72,3.15
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,betclic_fr,2.12,3.47,2.95
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,betfair_ex_eu,2.36,3.7,3.15
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,unibet_se,2.28,3.75,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,leovegas_se,2.23,3.65,3.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,unibet_nl,2.28,3.75,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,pmu_fr,2.1,3.4,2.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,matchbook,2.36,3.7,3.15
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,gtbets,2.29,3.6,2.99
+2026-11-28T21:02:23Z,soccer_epl,2026-12-01T20:00:00Z,Coventry City,Ipswich Town,betonlineag,2.27,3.56,3.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,unibet_fr,1.55,4.0,4.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,mybookieag,1.61,4.2,4.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,winamax_fr,1.52,3.95,4.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,williamhill,1.65,4.2,4.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,onexbet,1.69,4.51,4.92
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,winamax_de,1.6,4.3,4.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,sport888,1.61,4.2,4.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,betclic_fr,1.57,4.15,4.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,betfair_ex_eu,1.69,4.6,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,marathonbet,1.65,4.4,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,tipico_de,1.6,4.5,4.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,nordicbet,1.62,4.3,4.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,betsson,1.63,4.31,4.84
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,pinnacle,1.65,4.29,4.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,pmu_fr,1.55,4.0,4.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,unibet_se,1.65,4.5,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,leovegas_se,1.62,4.4,4.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,unibet_nl,1.65,4.5,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,matchbook,1.69,4.7,4.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,gtbets,1.65,4.37,4.64
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,betonlineag,1.65,4.33,4.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,winamax_de,3.7,3.55,1.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,unibet_fr,3.6,3.3,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,mybookieag,3.8,3.44,1.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,winamax_fr,3.45,3.25,1.78
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,onexbet,4.31,3.73,1.94
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,sport888,3.9,3.4,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,betclic_fr,3.78,3.42,1.84
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,williamhill,4.0,3.5,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,betfair_ex_eu,4.3,3.65,1.97
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,marathonbet,4.2,3.64,1.89
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,tipico_de,4.1,3.6,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,betsson,4.11,3.56,1.89
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,nordicbet,4.1,3.55,1.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,pinnacle,4.15,3.63,1.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,pmu_fr,3.75,3.25,1.81
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,unibet_se,4.2,3.6,1.93
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,leovegas_se,4.1,3.5,1.89
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,unibet_nl,4.2,3.6,1.93
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,matchbook,4.3,3.65,1.96
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,gtbets,4.03,3.56,1.92
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Hull City,Nottingham Forest,betonlineag,4.15,3.62,1.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,unibet_fr,1.54,3.9,4.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,winamax_fr,1.52,3.9,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,williamhill,1.6,4.0,5.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,sport888,1.6,4.0,5.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,onexbet,1.65,4.47,5.44
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,winamax_de,1.58,4.2,4.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,betclic_fr,1.56,4.1,4.65
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,mybookieag,1.61,4.1,4.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,betfair_ex_eu,1.66,4.5,5.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,marathonbet,1.6,4.35,5.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,tipico_de,1.55,4.5,5.2
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,nordicbet,1.58,4.3,5.35
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,betsson,1.58,4.32,5.33
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,pinnacle,1.6,4.4,5.06
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,unibet_se,1.57,4.4,5.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,leovegas_se,1.57,4.4,5.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,unibet_nl,1.57,4.4,5.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,pmu_fr,1.49,3.95,4.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,matchbook,1.66,4.6,5.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,gtbets,1.57,4.35,5.19
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Manchester City,Leeds United,betonlineag,1.58,4.45,5.15
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,unibet_fr,1.35,4.4,6.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,winamax_fr,1.34,4.4,5.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,williamhill,1.44,4.5,6.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,sport888,1.44,4.5,6.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,onexbet,1.5,4.93,6.83
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,winamax_de,1.39,4.9,6.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,betclic_fr,1.37,4.65,6.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,mybookieag,1.4,4.7,6.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,betfair_ex_eu,1.43,5.3,8.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,marathonbet,1.46,4.8,6.65
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,tipico_de,1.37,5.2,7.2
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,nordicbet,1.4,4.95,7.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,betsson,1.4,4.91,7.38
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,pinnacle,1.42,4.94,6.86
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,pmu_fr,1.35,4.5,6.25
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,unibet_se,1.43,5.0,7.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,leovegas_se,1.41,4.9,7.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,unibet_nl,1.43,5.0,7.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,matchbook,1.44,5.3,8.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,gtbets,1.46,4.67,6.68
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T19:30:00Z,Liverpool,Sunderland,betonlineag,1.42,4.97,6.86
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,unibet_fr,3.8,3.4,1.74
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,mybookieag,3.95,3.6,1.82
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,winamax_fr,3.55,3.4,1.72
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,onexbet,4.52,3.94,1.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,winamax_de,3.85,3.7,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,sport888,4.2,3.6,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,betclic_fr,3.95,3.58,1.77
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,williamhill,4.2,3.6,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,betfair_ex_eu,4.4,3.85,1.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,marathonbet,4.4,3.84,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,tipico_de,4.3,3.8,1.77
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,betsson,4.21,3.75,1.82
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,nordicbet,4.2,3.75,1.82
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,pinnacle,4.2,3.76,1.83
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,unibet_se,4.6,3.85,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,leovegas_se,4.5,3.75,1.77
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,unibet_nl,4.6,3.85,1.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,pmu_fr,4.1,3.45,1.68
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,matchbook,4.4,3.85,1.89
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,gtbets,4.24,3.72,1.83
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Brentford,Arsenal,betonlineag,4.26,3.78,1.82
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,unibet_fr,1.88,3.4,3.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,mybookieag,1.97,3.5,3.48
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,winamax_fr,1.86,3.35,3.15
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,onexbet,2.02,3.87,3.84
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,winamax_de,1.94,3.6,3.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,sport888,1.95,3.5,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,betclic_fr,1.91,3.5,3.45
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,williamhill,1.95,3.5,3.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,betfair_ex_eu,2.04,3.7,3.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,marathonbet,1.96,3.76,3.74
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,tipico_de,1.9,3.8,3.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,betsson,1.99,3.65,3.63
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,nordicbet,2.0,3.65,3.65
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,pinnacle,1.96,3.7,3.72
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,leovegas_se,2.0,3.6,3.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,unibet_nl,2.04,3.7,3.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,pmu_fr,1.88,3.35,3.35
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,unibet_se,2.04,3.7,3.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,matchbook,2.04,3.75,3.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,gtbets,2.0,3.67,3.61
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Aston Villa,Everton,betonlineag,1.99,3.66,3.64
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,winamax_de,2.35,3.55,2.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,onexbet,2.58,3.67,2.81
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,winamax_fr,2.2,3.3,2.45
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,mybookieag,2.39,3.46,2.68
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,unibet_fr,2.25,3.3,2.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,betclic_fr,2.3,3.43,2.67
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,sport888,2.45,3.4,2.62
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,williamhill,2.45,3.4,2.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,betfair_ex_eu,2.58,3.6,2.86
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,marathonbet,2.51,3.58,2.74
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,tipico_de,2.4,3.5,2.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,betsson,2.46,3.52,2.76
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,nordicbet,2.45,3.5,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,pinnacle,2.46,3.6,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,leovegas_se,2.4,3.6,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,unibet_nl,2.45,3.7,2.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,pmu_fr,2.25,3.35,2.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,unibet_se,2.45,3.7,2.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,matchbook,2.58,3.6,2.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,gtbets,2.49,3.57,2.72
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Bournemouth,Brighton and Hove Albion,betonlineag,2.46,3.59,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,winamax_fr,2.1,3.55,2.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,unibet_fr,2.15,3.6,2.6
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,sport888,2.3,3.6,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,williamhill,2.3,3.6,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,onexbet,2.42,3.9,2.89
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,winamax_de,2.25,3.8,2.65
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,mybookieag,2.27,3.7,2.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,betclic_fr,2.18,3.7,2.68
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,betfair_ex_eu,2.44,4.1,2.84
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,marathonbet,2.36,3.8,2.81
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,tipico_de,2.3,3.8,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,nordicbet,2.32,3.75,2.85
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,betsson,2.31,3.75,2.83
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,pinnacle,2.33,3.88,2.78
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,pmu_fr,2.25,3.5,2.5
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,unibet_se,2.45,3.9,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,leovegas_se,2.4,3.8,2.65
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,unibet_nl,2.45,3.9,2.75
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,matchbook,2.44,4.1,2.84
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,gtbets,2.49,3.76,2.61
+2026-11-28T21:02:23Z,soccer_epl,2026-12-02T20:15:00Z,Newcastle United,Manchester United,betonlineag,2.32,3.87,2.77
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,winamax_de,1.82,3.65,3.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,winamax_fr,1.72,3.35,3.45
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,betclic_fr,1.79,3.55,3.88
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,onexbet,1.88,3.96,4.32
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,unibet_fr,1.76,3.4,3.7
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,mybookieag,1.84,3.55,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,sport888,1.83,3.6,3.9
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,williamhill,1.85,3.6,4.0
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,betfair_ex_eu,1.89,3.85,4.3
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,marathonbet,1.83,3.85,4.2
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,tipico_de,1.8,3.8,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,pinnacle,1.85,3.76,4.11
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,pmu_fr,1.73,3.5,3.8
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,unibet_se,1.85,3.9,4.25
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,leovegas_se,1.82,3.75,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,unibet_nl,1.85,3.9,4.25
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,nordicbet,1.85,3.75,4.05
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,betsson,1.85,3.75,4.07
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,matchbook,1.89,3.9,4.4
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,gtbets,1.86,3.72,4.1
+2026-11-28T21:02:23Z,soccer_epl,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,betonlineag,1.85,3.76,4.11
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,pinnacle,1.58,3.81,6.31
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,unibet_fr,1.47,3.35,4.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,winamax_de,1.56,4.0,5.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,tipico_de,1.5,4.0,6.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,winamax_fr,1.47,3.5,4.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,marathonbet,1.59,3.82,6.05
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,betclic_fr,1.48,3.9,4.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,nordicbet,1.55,4.1,5.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,betsson,1.55,4.1,5.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,coolbet,1.6,4.33,5.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,unibet_nl,1.6,3.75,5.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,unibet_se,1.6,3.75,5.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,pmu_fr,1.51,3.5,5.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,leovegas_se,1.6,3.75,5.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,betfair_ex_eu,1.66,3.95,6.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-28T20:00:00Z,Real Madrid,Alavés,matchbook,1.65,4.0,6.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,pinnacle,2.15,3.26,3.84
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,unibet_fr,1.98,3.1,3.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,williamhill,2.1,3.2,3.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,winamax_de,2.05,3.15,3.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,onexbet,2.22,3.45,3.63
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,tipico_de,2.1,3.2,3.7
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,winamax_fr,2.0,3.05,3.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,marathonbet,2.16,3.36,3.54
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,betclic_fr,2.05,3.2,3.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,nordicbet,2.15,3.15,3.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,betsson,2.15,3.15,3.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,coolbet,2.18,3.25,3.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,betfair_ex_eu,2.22,3.3,3.95
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,pmu_fr,2.04,3.05,3.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,unibet_se,2.23,3.4,3.55
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,unibet_nl,2.2,3.4,3.55
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,leovegas_se,2.12,3.2,3.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,codere_it,2.16,3.2,3.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,everygame,2.1,3.15,3.65
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,matchbook,2.22,3.3,3.95
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T13:00:00Z,Valencia,CA Osasuna,betonlineag,2.14,3.28,3.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,pinnacle,10.03,7.48,1.19
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,unibet_fr,9.5,6.8,1.14
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,williamhill,10.0,6.5,1.22
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,winamax_de,9.0,7.5,1.19
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,onexbet,11.4,6.8,1.28
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,tipico_de,12.0,7.8,1.18
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,winamax_fr,8.5,7.25,1.15
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,marathonbet,11.25,6.7,1.26
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,betclic_fr,9.75,7.5,1.17
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,betsson,11.5,7.3,1.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,nordicbet,11.5,7.2,1.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,coolbet,11.0,7.5,1.24
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,betfair_ex_eu,12.5,8.2,1.24
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,unibet_nl,13.0,7.5,1.22
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,unibet_se,12.5,7.0,1.23
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,pmu_fr,10.0,6.1,1.16
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,leovegas_se,10.5,6.5,1.19
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,codere_it,10.0,7.0,1.22
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,everygame,10.0,7.5,1.18
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,matchbook,12.5,8.2,1.24
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T15:15:00Z,Deportivo La Coruña,Barcelona,betonlineag,9.05,7.65,1.24
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,pinnacle,2.75,3.59,2.58
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,unibet_fr,2.55,3.3,2.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,williamhill,2.7,3.3,2.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,winamax_de,2.6,3.45,2.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,onexbet,2.83,3.63,2.59
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,tipico_de,2.75,3.4,2.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,winamax_fr,2.5,3.35,2.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,marathonbet,2.75,3.54,2.52
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,betclic_fr,2.65,3.37,2.42
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,betsson,2.75,3.45,2.48
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,nordicbet,2.75,3.4,2.48
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,coolbet,2.75,3.55,2.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,pmu_fr,2.55,3.1,2.43
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,leovegas_se,2.63,3.25,2.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,unibet_nl,2.75,3.5,2.65
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,unibet_se,2.75,3.45,2.63
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,betfair_ex_eu,2.84,3.6,2.62
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,codere_it,2.7,3.35,2.55
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,everygame,2.6,3.35,2.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,matchbook,2.86,3.6,2.64
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T17:30:00Z,Celta Vigo,Villarreal,betonlineag,2.78,3.53,2.55
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,pinnacle,2.12,3.78,3.38
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,unibet_fr,1.98,2.95,2.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,williamhill,2.1,3.5,3.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,winamax_de,2.0,3.6,3.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,onexbet,2.22,3.7,3.39
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,tipico_de,2.05,3.6,3.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,winamax_fr,2.0,3.5,3.05
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,marathonbet,2.16,3.6,3.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,betsson,2.12,3.45,3.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,nordicbet,2.12,3.45,3.35
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,coolbet,2.12,3.75,3.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,pmu_fr,2.0,3.3,3.05
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,leovegas_se,2.07,3.45,3.15
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,unibet_se,2.18,3.7,3.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,unibet_nl,2.16,3.7,3.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,betfair_ex_eu,2.16,3.75,3.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,codere_it,2.16,3.45,3.25
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,everygame,2.05,3.5,3.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,matchbook,2.16,3.75,3.55
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,betonlineag,2.16,3.68,3.33
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-29T20:00:00Z,Real Sociedad,Sevilla,betclic_fr,2.05,3.5,3.17
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,pinnacle,2.06,3.24,4.22
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,unibet_fr,1.9,3.0,3.7
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,williamhill,2.0,3.1,3.9
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,winamax_de,1.98,3.2,3.7
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,onexbet,2.1,3.37,4.11
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,tipico_de,1.97,3.2,4.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,winamax_fr,1.94,3.1,3.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,betclic_fr,1.95,3.15,3.83
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,marathonbet,2.05,3.28,4.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,nordicbet,2.02,3.15,4.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,betsson,2.02,3.15,4.05
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,leovegas_se,1.97,3.15,3.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,unibet_nl,2.05,3.35,4.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,unibet_se,2.08,3.35,4.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,pmu_fr,1.91,3.0,3.65
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,coolbet,2.05,3.15,4.25
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,betfair_ex_eu,2.08,3.3,4.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,codere_it,2.05,3.15,3.95
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,everygame,2.0,3.05,3.85
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,matchbook,2.08,3.3,4.5
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-11-30T20:00:00Z,Espanyol,Getafe,betonlineag,2.06,3.21,4.21
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,unibet_se,7.0,5.8,1.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,unibet_nl,7.0,5.8,1.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,winamax_fr,5.1,4.8,1.33
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,codere_it,6.2,5.2,1.41
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,leovegas_se,6.25,5.3,1.36
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,unibet_fr,5.6,4.9,1.34
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,winamax_de,5.7,5.4,1.38
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,tipico_de,6.7,5.5,1.37
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,onexbet,6.52,5.5,1.47
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,marathonbet,6.35,5.35,1.43
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,pmu_fr,6.0,5.0,1.32
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,williamhill,5.8,4.8,1.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,pinnacle,6.45,5.35,1.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,betfair_ex_eu,7.0,5.8,1.42
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,betsson,6.7,5.25,1.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,nordicbet,6.6,5.25,1.39
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,betclic_fr,5.9,5.25,1.36
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,matchbook,7.0,5.8,1.42
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T18:00:00Z,Real Sociedad,Real Madrid,betonlineag,6.5,5.35,1.41
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,pmu_fr,1.35,5.0,5.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,unibet_nl,1.43,5.75,6.25
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,winamax_fr,1.3,5.0,5.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,codere_it,1.39,5.4,6.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,unibet_se,1.43,5.75,6.25
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,leovegas_se,1.4,5.2,5.6
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,winamax_de,1.35,5.7,5.9
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,tipico_de,1.35,5.8,6.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,marathonbet,1.43,5.4,6.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,onexbet,1.47,5.54,6.47
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,williamhill,1.4,5.0,6.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,pinnacle,1.37,5.71,6.59
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,betfair_ex_eu,1.42,5.7,7.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,betsson,1.37,5.55,6.9
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,nordicbet,1.36,5.55,6.8
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,betclic_fr,1.33,5.4,6.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,matchbook,1.42,5.8,7.4
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-02T20:30:00Z,Barcelona,Atlético Madrid,betonlineag,1.38,5.7,6.65
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,winamax_de,1.9,3.4,3.75
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,onexbet,1.97,3.67,4.25
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,codere_it,1.95,3.3,3.95
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,unibet_fr,1.83,3.2,3.7
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,tipico_de,1.87,3.5,4.2
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,williamhill,1.85,3.3,4.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,winamax_fr,1.8,3.15,3.45
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,pinnacle,1.91,3.51,4.16
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,unibet_se,1.94,3.6,4.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,leovegas_se,1.87,3.4,3.85
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,unibet_nl,1.94,3.6,4.1
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,pmu_fr,1.81,3.25,3.7
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,betsson,1.92,3.45,4.05
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,nordicbet,1.92,3.4,4.0
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,marathonbet,1.92,3.58,4.15
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,betclic_fr,1.86,3.32,3.85
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,betfair_ex_eu,1.97,3.45,4.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,matchbook,1.97,3.45,4.3
+2026-11-28T21:02:23Z,soccer_spain_la_liga,2026-12-04T20:00:00Z,Alavés,Espanyol,betonlineag,1.91,3.5,4.16

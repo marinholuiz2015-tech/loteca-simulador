@@ -1,6 +1,6 @@
 {
  "concurso": 1285,
- "gerado_utc": "2026-11-28T16:43:52Z",
+ "gerado_utc": "2026-11-28T21:04:29Z",
  "previsao_quinta_utc": "2026-11-27T04:29:03Z",
  "com_odd_nova": 13,
  "jogos": [
@@ -14,14 +14,14 @@
     0.1961
    ],
    "p_sabado": [
-    0.4551,
-    0.3339,
-    0.211
+    0.3389,
+    0.4839,
+    0.1772
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
-   "mudou_favorito": false,
-   "variacao": 0.0412
+   "odds_em": "2026-11-28T21:02:23Z",
+   "mudou_favorito": true,
+   "variacao": 0.1763
   },
   {
    "jogo": 2,
@@ -33,14 +33,14 @@
     0.041
    ],
    "p_sabado": [
-    0.8813,
-    0.0813,
-    0.0374
+    0.6264,
+    0.2374,
+    0.1361
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0088
+   "variacao": 0.2461
   },
   {
    "jogo": 3,
@@ -52,14 +52,14 @@
     0.2795
    ],
    "p_sabado": [
-    0.4777,
-    0.2444,
-    0.2779
+    0.4729,
+    0.2481,
+    0.279
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0018
+   "variacao": 0.0035
   },
   {
    "jogo": 4,
@@ -71,14 +71,14 @@
     0.5347
    ],
    "p_sabado": [
-    0.1929,
-    0.2404,
-    0.5667
+    0.2001,
+    0.2336,
+    0.5663
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0362
+   "variacao": 0.0316
   },
   {
    "jogo": 5,
@@ -95,7 +95,7 @@
     0.3793
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
    "variacao": 0.008
   },
@@ -109,14 +109,14 @@
     0.263
    ],
    "p_sabado": [
-    0.4578,
-    0.2948,
-    0.2474
+    0.4593,
+    0.294,
+    0.2467
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0228
+   "variacao": 0.022
   },
   {
    "jogo": 7,
@@ -128,14 +128,14 @@
     0.5717
    ],
    "p_sabado": [
-    0.2199,
-    0.2022,
-    0.5779
+    0.2208,
+    0.2071,
+    0.572
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0181
+   "variacao": 0.0132
   },
   {
    "jogo": 8,
@@ -147,14 +147,14 @@
     0.4311
    ],
    "p_sabado": [
-    0.3128,
-    0.2625,
-    0.4247
+    0.3044,
+    0.2629,
+    0.4327
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0084
+   "variacao": 0.0016
   },
   {
    "jogo": 9,
@@ -166,14 +166,14 @@
     0.2516
    ],
    "p_sabado": [
-    0.481,
-    0.2584,
+    0.4911,
+    0.2482,
     0.2606
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0158
+   "variacao": 0.009
   },
   {
    "jogo": 10,
@@ -185,14 +185,14 @@
     0.1448
    ],
    "p_sabado": [
-    0.6009,
-    0.2325,
-    0.1666
+    0.6011,
+    0.2326,
+    0.1664
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.025
+   "variacao": 0.0248
   },
   {
    "jogo": 11,
@@ -223,14 +223,14 @@
     0.2328
    ],
    "p_sabado": [
-    0.4845,
-    0.2578,
-    0.2578
+    0.489,
+    0.2547,
+    0.2563
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.031
+   "variacao": 0.0265
   },
   {
    "jogo": 13,
@@ -247,7 +247,7 @@
     0.3625
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": true,
    "variacao": 0.0183
   },
@@ -261,14 +261,14 @@
     0.2854
    ],
    "p_sabado": [
-    0.4666,
-    0.2512,
-    0.2822
+    0.4663,
+    0.2509,
+    0.2828
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T16:41:44Z",
+   "odds_em": "2026-11-28T21:02:23Z",
    "mudou_favorito": false,
-   "variacao": 0.0102
+   "variacao": 0.0099
   }
  ]
 }
