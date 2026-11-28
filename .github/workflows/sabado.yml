@@ -1,0 +1,50 @@
+name: Atualizacao de sabado (odd mais recente)
+
+# Rodadas leves de reserva: se o horario agendado da coleta grande for pulado pelo GitHub (como em 28/11),
+# estas garantem a odd nova antes de a Loteca fechar (15h). Cada rodada leva ~2 min e gasta ~4 creditos
+# da The Odds API (so as ligas da grade).
+on:
+  schedule:
+    - cron: "23 12 * * 6"   # sabado 9h23 de Brasilia
+    - cron: "53 13 * * 6"   # sabado 10h53
+    - cron: "23 15 * * 6"   # sabado 12h23
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gravar-repositorio
+  cancel-in-progress: false
+
+jobs:
+  sabado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencias
+        run: pip install -q requests numpy scipy
+      - name: Odd mais recente (so as ligas da grade)
+        run: |
+          timeout 180 python coleta/odds_api.py || echo "odds - falhou nesta rodada"
+      - name: Recalculo de sabado e painel
+        run: |
+          timeout 120 python motor/sabado.py || echo "sabado - sem odds novas"
+          timeout 60 python motor/lab_sabado.py > motor/lab_sabado.md || true
+          timeout 300 python motor/painel_dados.py || echo "painel - falhou"
+      - name: Gravar
+        run: |
+          git config user.name "loteca-bot"
+          git config user.email "loteca-bot@users.noreply.github.com"
+          for p in coleta/dados/odds_api.csv coleta/dados/odds_api_creditos.txt coleta/dados/odds_quinta_sabado.csv motor/saida motor/lab_sabado.md docs/dados; do
+            if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualizacao de sabado (automatico)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

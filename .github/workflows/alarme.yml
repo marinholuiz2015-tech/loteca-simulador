@@ -1,0 +1,29 @@
+name: Alarme do sistema
+
+# Confere se os robos rodaram e se os dados chegaram; se algo falhou, abre o aviso
+# "Alerta do sistema Loteca" no GitHub (que manda e-mail ao dono). Gasta ~1 min por rodada.
+on:
+  schedule:
+    - cron: "41 11 * * *"   # todo dia, 8h41 de Brasilia
+    - cron: "47 14 * * 6"   # sabado 11h47: confere a atualizacao de sabado antes das 15h
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  alarme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Conferir
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/saude.py
