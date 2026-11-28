@@ -1,8 +1,8 @@
 {
-  "fetched_em_utc": "2026-11-28T12:44:49.112994+00:00",
+  "fetched_em_utc": "2026-11-28T20:46:41.482216+00:00",
   "status_ultimo": 403,
   "status_aberto": null,
   "dados_ultimo": null,
   "dados_aberto": null,
-  "erro": "busca do ultimo concurso falhou apos 1 tentativa(s): status 403 -- <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com"
+  "erro": "busca do ultimo concurso falhou apos 3 tentativa(s): status 403 -- <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com"
 }
