@@ -1,6 +1,6 @@
 {
  "concurso": 1285,
- "atualizado_utc": "2026-11-29T01:59Z",
+ "atualizado_utc": "2026-11-29T21:16Z",
  "jogos": [
   {
    "jogo": 1,
@@ -46,9 +46,12 @@
    "mandante": "EVERTON",
    "visitante": "LIVERPOOL",
    "inicio_utc": "2026-11-29T12:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    1,
+    1
+   ],
+   "resultado": "X",
    "match_id": "5795528"
   },
   {
@@ -56,9 +59,12 @@
    "mandante": "CELTA DE VIGO",
    "visitante": "VILLARREAL",
    "inicio_utc": "2026-11-29T17:30Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    1,
+    2
+   ],
+   "resultado": "2",
    "match_id": "5868142"
   },
   {
@@ -66,9 +72,12 @@
    "mandante": "VALENCIA CLUB",
    "visitante": "OSASUNA",
    "inicio_utc": "2026-11-29T13:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    1,
+    1
+   ],
+   "resultado": "X",
    "match_id": "5868150"
   },
   {
@@ -76,9 +85,12 @@
    "mandante": "CORITIBA/PR",
    "visitante": "FLAMENGO/RJ",
    "inicio_utc": "2026-11-29T19:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    2,
+    2
+   ],
+   "resultado": "X",
    "match_id": "5103731"
   },
   {
@@ -86,9 +98,12 @@
    "mandante": "VITÓRIA/BA",
    "visitante": "SANTOS/SP",
    "inicio_utc": "2026-11-29T19:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    2,
+    3
+   ],
+   "resultado": "2",
    "match_id": "5103732"
   },
   {
@@ -96,9 +111,12 @@
    "mandante": "ARSENAL",
    "visitante": "MANCHESTER CITY",
    "inicio_utc": "2026-11-29T16:30Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    2,
+    2
+   ],
+   "resultado": "X",
    "match_id": "5795525"
   },
   {
@@ -146,9 +164,12 @@
    "mandante": "REAL SOCIEDAD",
    "visitante": "SEVILLA",
    "inicio_utc": "2026-11-29T20:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "ao vivo 54’",
+   "placar": [
+    1,
+    2
+   ],
+   "resultado": "2",
    "match_id": "5868149"
   }
  ]
