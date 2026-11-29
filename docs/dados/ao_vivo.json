@@ -1,18 +1,18 @@
 {
  "concurso": 1285,
- "atualizado_utc": "2026-11-28T21:04Z",
+ "atualizado_utc": "2026-11-29T01:59Z",
  "jogos": [
   {
    "jogo": 1,
    "mandante": "PALMEIRAS/SP",
    "visitante": "ESTUDIANTES",
    "inicio_utc": "2026-11-28T20:00Z",
-   "situacao": "ao vivo HT",
+   "situacao": "encerrado",
    "placar": [
-    0,
+    1,
     0
    ],
-   "resultado": "X",
+   "resultado": "1",
    "match_id": "1000020617"
   },
   {
@@ -20,10 +20,10 @@
    "mandante": "REAL MADRID",
    "visitante": "DEPORTIVO ALAVES",
    "inicio_utc": "2026-11-28T20:00Z",
-   "situacao": "ao vivo HT",
+   "situacao": "encerrado",
    "placar": [
-    0,
-    1
+    1,
+    2
    ],
    "resultado": "2",
    "match_id": "5868148"
@@ -33,9 +33,12 @@
    "mandante": "BOTAFOGO/RJ",
    "visitante": "BAHIA/BA",
    "inicio_utc": "2026-11-29T00:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
+   "situacao": "encerrado",
+   "placar": [
+    1,
+    2
+   ],
+   "resultado": "2",
    "match_id": "5103725"
   },
   {
