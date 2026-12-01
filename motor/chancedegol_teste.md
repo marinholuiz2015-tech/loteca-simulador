@@ -1,6 +1,6 @@
 # Chance de Gol × odds bet365 nos jogos da Loteca
 
-Gerado em 2026-11-28. Jogos da Loteca casados: **761** (concursos 1175–1284).
+Gerado em 2026-12-01. Jogos da Loteca casados: **761** (concursos 1175–1284).
 
 ## Todos os jogos casados
 

@@ -1,6 +1,6 @@
 # Loteca 1285 — Camada 1 (motor de previsão)
 
-Gerado em 2026-11-28T21:02:25Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
+Gerado em 2026-12-01T16:51:54Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
 
 | Jogo | Confronto | 1 | X | 2 | Favorito | Confiança | Ordem | Classe | Duplo |
 |---|---|---|---|---|---|---|---|---|---|
@@ -28,19 +28,24 @@ Nuances confirmadas no período que a busca nunca viu (lista completa: `motor/nu
 
 - **Jogo 1** (PALMEIRAS/SP x ESTUDIANTES): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
 - **Jogo 2** (REAL MADRID x DEPORTIVO ALAVES): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
-- **Jogo 3** (BOTAFOGO/RJ x BAHIA/BA): Tabela: mandante na luta contra o rebaixamento (14º, 43 pts, 2 restantes)
+- **Jogo 3** (BOTAFOGO/RJ x BAHIA/BA): Tabela: visitante sem nada em jogo (6º, 1 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
+- **Jogo 3** (BOTAFOGO/RJ x BAHIA/BA): Tabela: mandante na luta contra o rebaixamento (16º, 43 pts, 1 restantes)
 - **Jogo 5** (CELTA DE VIGO x VILLARREAL): equilibrado + mandante perdeu o último jogo: o mercado superestima a vitória do visitante em 3.6 pts (real 31.3% x previsto 34.9%)
-- **Jogo 7** (CORITIBA/PR x FLAMENGO/RJ): Tabela: visitante já é campeão (1º, 80 pts)
-- **Jogo 7** (CORITIBA/PR x FLAMENGO/RJ): Tabela: visitante sem nada em jogo (1º, 2 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
-- **Jogo 8** (VITÓRIA/BA x SANTOS/SP): Tabela: visitante já está livre do rebaixamento (9º, 50 pts)
-- **Jogo 8** (VITÓRIA/BA x SANTOS/SP): Tabela: mandante na luta contra o rebaixamento (13º, 44 pts, 2 restantes)
-- **Jogo 10** (CORINTHIANS/SP x GRÊMIO/RS): Tabela: mandante na luta contra o rebaixamento (15º, 41 pts, 2 restantes)
-- **Jogo 10** (CORINTHIANS/SP x GRÊMIO/RS): Tabela: visitante na luta contra o rebaixamento (16º, 41 pts, 2 restantes)
-- **Jogo 11** (MIRASSOL/SP x ATHLETICO/PR): Tabela: mandante na luta contra o rebaixamento (17º, 41 pts, 2 restantes)
-- **Jogo 12** (INTERNACIONAL/RS x BRAGANTINO/SP): Tabela: mandante na luta contra o rebaixamento (18º, 38 pts, 2 restantes)
+- **Jogo 7** (CORITIBA/PR x FLAMENGO/RJ): Tabela: mandante já está livre do rebaixamento (12º, 46 pts)
+- **Jogo 7** (CORITIBA/PR x FLAMENGO/RJ): Tabela: visitante já é campeão (1º, 81 pts)
+- **Jogo 7** (CORITIBA/PR x FLAMENGO/RJ): Tabela: os dois sem nada em jogo
+- **Jogo 8** (VITÓRIA/BA x SANTOS/SP): Tabela: mandante já está livre do rebaixamento (13º, 44 pts)
+- **Jogo 8** (VITÓRIA/BA x SANTOS/SP): Tabela: os dois sem nada em jogo
+- **Jogo 10** (CORINTHIANS/SP x GRÊMIO/RS): Tabela: mandante na luta contra o rebaixamento (14º, 44 pts, 1 restantes)
+- **Jogo 10** (CORINTHIANS/SP x GRÊMIO/RS): Tabela: visitante na luta contra o rebaixamento (17º, 41 pts, 1 restantes)
+- **Jogo 11** (MIRASSOL/SP x ATHLETICO/PR): Tabela: visitante sem nada em jogo (5º, 1 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
+- **Jogo 11** (MIRASSOL/SP x ATHLETICO/PR): Tabela: mandante na luta contra o rebaixamento (15º, 44 pts, 1 restantes)
+- **Jogo 12** (INTERNACIONAL/RS x BRAGANTINO/SP): Tabela: visitante já está livre do rebaixamento (9º, 50 pts)
+- **Jogo 12** (INTERNACIONAL/RS x BRAGANTINO/SP): Tabela: visitante sem nada em jogo (9º, 1 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
+- **Jogo 12** (INTERNACIONAL/RS x BRAGANTINO/SP): Tabela: mandante na luta contra o rebaixamento (18º, 41 pts, 1 restantes)
 - **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
-- **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): Tabela: visitante já está livre do rebaixamento (11º, 47 pts)
-- **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): Tabela: visitante sem nada em jogo (11º, 2 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
+- **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): Tabela: visitante já está livre do rebaixamento (10º, 50 pts)
+- **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): Tabela: os dois sem nada em jogo
 - **Jogo 13** (ATLÉTICO/MG x VASCO DA GAMA/RJ): Rodízio previsto: mandante com 50% de chance de poupar titulares (visitante 24%)
 - **Jogo 14** (REAL SOCIEDAD x SEVILLA): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
 
@@ -50,36 +55,36 @@ Notas positivas favorecem o mandante (no clássico, o empate). Placar completo d
 
 | Jogo | reservas | altitude | viagem | H2H | invicto | desfalques | descanso | clássico | massa |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | -1.60 | +0.00 | +0.73 | — | -0.60 | +0.00 | -2.00 | +0.00 | — |
-| 2 | -0.60 | +0.00 | +0.80 | +1.00 | +0.40 | +0.33 | -1.10 | +0.00 | — |
-| 3 | +0.00 | +0.00 | +1.01 | -0.25 | +0.20 | -0.33 | -0.70 | +0.00 | — |
-| 4 | +0.20 | +0.00 | +0.19 | -0.50 | -0.60 | +1.67 | +0.67 | +1.00 | — |
-| 5 | +0.20 | +0.00 | +0.95 | -0.25 | -0.20 | -1.00 | -0.33 | +0.00 | — |
-| 6 | -0.40 | +0.00 | +0.85 | +0.25 | +0.00 | +0.00 | +0.37 | +0.00 | — |
-| 7 | +0.00 | +0.00 | +0.93 | -0.75 | -0.80 | +0.00 | -0.03 | +0.00 | — |
-| 8 | +0.00 | +0.00 | +1.04 | -0.62 | +0.40 | -1.00 | +0.03 | +0.00 | — |
-| 9 | -0.20 | +0.00 | +0.79 | +0.12 | +0.60 | -0.67 | +0.00 | +0.00 | — |
-| 10 | +0.00 | +0.00 | +0.96 | +0.50 | +0.20 | -0.33 | -0.67 | +0.00 | — |
+| 1 | -1.60 | +0.00 | +0.73 | — | -0.60 | +0.00 | -2.00 | +0.00 | +0.24 |
+| 2 | -0.60 | +0.00 | +0.80 | +1.00 | +0.40 | +0.33 | -1.10 | +0.00 | -0.01 |
+| 3 | +0.00 | +0.00 | +1.01 | -0.25 | +0.20 | -0.33 | -0.70 | +0.00 | +0.03 |
+| 4 | +0.20 | +0.00 | +0.19 | -0.50 | -0.60 | +1.67 | +0.67 | +1.00 | -0.15 |
+| 5 | +0.20 | +0.00 | +0.95 | -0.25 | -0.20 | -1.00 | -0.33 | +0.00 | +0.05 |
+| 6 | -0.40 | +0.00 | +0.85 | +0.25 | +0.00 | +0.00 | +0.37 | +0.00 | +0.28 |
+| 7 | +0.00 | +0.00 | +0.93 | -0.75 | -0.80 | +0.00 | -0.03 | +0.00 | +0.14 |
+| 8 | +0.00 | +0.00 | +1.04 | -0.62 | +0.40 | -1.00 | +0.03 | +0.00 | +0.22 |
+| 9 | -0.20 | +0.00 | +0.79 | +0.12 | +0.60 | -0.67 | +0.00 | +0.00 | +0.18 |
+| 10 | +0.00 | +0.00 | +0.96 | +0.50 | +0.20 | -0.33 | -0.67 | +0.00 | -0.01 |
 | 11 | +0.00 | +0.00 | +0.89 | -0.33 | -0.20 | +0.00 | -0.03 | +0.00 | — |
-| 12 | +0.00 | +0.00 | +0.97 | +0.38 | -0.20 | -1.67 | -0.33 | +0.00 | — |
-| 13 | +0.00 | +0.00 | +0.83 | +0.25 | +0.20 | +0.67 | -1.00 | +0.00 | — |
-| 14 | -1.40 | +0.00 | +0.94 | +0.25 | -0.40 | +0.00 | -1.70 | +0.00 | — |
+| 12 | +0.00 | +0.00 | +0.97 | +0.38 | -0.20 | -1.67 | -0.33 | +0.00 | +0.19 |
+| 13 | +0.00 | +0.00 | +0.83 | +0.25 | +0.20 | +0.67 | -1.00 | +0.00 | +0.42 |
+| 14 | -1.40 | +0.00 | +0.94 | +0.25 | -0.40 | +0.00 | -1.70 | +0.00 | +0.30 |
 
 ## Notícias da semana (setoristas e imprensa)
 
 | Jogo | Mandante: desfalque / reservas / crise / retorno | Visitante: desfalque / reservas / crise / retorno | Nota do leitor |
 |---|---|---|---|
-| 1 | 110 / 0 / 1 / 10 (231 manchetes) | 135 / 0 / 0 / 2 (243) | 0 Escalações e problemas de acesso de torcida afetam os dois lados de forma parecida, e a volta de Sosa ao time titular compensa a pressão sobre Abel e os incidentes com a torcida do mandante. Nenhum desfalque grande ou fato de crise direta foi relatado para o Palmeiras. |
-| 2 | 10 / 0 / 1 / 4 (317 manchetes) | 1 / 0 / 0 / 1 (112) | -1 O Alavés vence por 1-0 no intervalo após erro defensivo de Huijsen, o que pesa contra o mandante. Porém, o Real Madrid vem de 10 vitórias seguidas e recupera Vinícius, o que limita a queda. Não há notícias de desfalques graves, crise, troca de técnico ou prioridade em outra competição. |
-| 3 | 17 / 0 / 4 / 7 (162 manchetes) | 4 / 0 / 1 / 0 (74) | -1 O Botafogo joga pressionado pelo risco de rebaixamento e com dois desfalques confirmados na manchete, enquanto o Bahia busca o G6 com escalação praticamente completa; o apoio da torcida e o fim do protesto amenizam parcialmente o quadro, mas não compensam. Manchetes sobre Neto, Alvariño, Tiquinho e  |
-| 4 | 5 / 0 / 0 / 0 (193 manchetes) | 10 / 0 / 2 / 1 (283) | 1 A única notícia concreta que muda o jogo é o desfalque de cinco titulares do Liverpool, o que favorece o Everton. Os demais títulos são vagos, especulativos ou tratam de outras partidas e transferências, e por isso foram ignorados. |
-| 5 | 4 / 0 / 0 / 0 (137 manchetes) | 4 / 0 / 0 / 0 (173) | 1 O retorno de Borja Iglesias e Starfelt melhora o time da casa, e o Villarreal chega com quatro baixas, parcialmente compensadas pelo retorno de Gerard Moreno. O Celta também tem pressão por resultado na Liga e na Europa League, o que pesa de forma ambígua, então o ajuste é leve e positivo para o man |
-| 6 | 0 / 0 / 0 / 0 (34 manchetes) | 0 / 0 / 0 / 0 (92) | -1 O mandante tem mais desfalques (cinco ausências, incluindo Sato e Danjuma) e ainda não venceu em casa, enquanto o visitante perde duas peças importantes, mas está numa situação mais tranquila na tabela. Balanço levemente negativo para o Valencia. |
-| 7 | 10 / 0 / 0 / 6 (55 manchetes) | 28 / 1 / 3 / 7 (189) | 1 O visitante, já campeão, deve entrar com time desfalcado e possivelmente com menos motivação, o que favorece o Coritiba. O mandante não tem notícias negativas relevantes nas manchetes e ainda deve ter retornos de jogadores. A nota fica em +1 e não em +2 porque o Flamengo segue com elenco forte e o g |
-| 8 | 9 / 0 / 0 / 3 (103 manchetes) | 13 / 0 / 0 / 4 (129) | -1 Não há notícias de desfalques ou crises do Vitória. O Santos tem retornos (Gustavo Henrique e possível volta de lesionado), o que o fortalece, parcialmente compensado pela dúvida no meio-campo e pelo cenário financeiro, que tem pouco impacto direto no jogo. Resultado: leve vantagem ao visitante em r |
-| 9 | 4 / 0 / 3 / 1 (276 manchetes) | 8 / 0 / 6 / 1 (211) | -1 O mandante tem três desfalques não nomeados e incerteza sobre o goleiro Raya, o que pesa contra o Arsenal em relação ao esperado. Esses pontos são parcialmente compensados por uma notícia vaga de escalação positiva e por um possível clima de crise no City, citado de forma imprecisa. Como o Arsenal é |
-| 10 | 9 / 1 / 11 / 9 (239 manchetes) | 7 / 0 / 4 / 2 (108) | -1 O mandante vive crise salarial aberta, com jogadores insatisfeitos, eleição presidencial no dia anterior, dívida bilionária e possíveis punições do STJD, o que pesa mais que o retorno de titulares. O visitante também briga contra o rebaixamento e tem dúvida tática, mas sem crise institucional compar |
-| 11 | 5 / 0 / 0 / 2 (29 manchetes) | 11 / 0 / 0 / 2 (57) | 1 Mirassol joga em casa numa briga direta contra o rebaixamento, com motivação alta e retorno de Neto Moura e Edson Carioca, apesar da dúvida em Alesson. O Athletico já está classificado para a Libertadores e tem um desfalque de peso, além de possível distração com a negociação de Viveros. Nenhuma man |
-| 12 | 11 / 0 / 1 / 3 (68 manchetes) | 5 / 0 / 0 / 2 (49) | -1 O mandante está na zona de rebaixamento e o jogo é tratado como 'decisão', o que pode aumentar a motivação, mas há desfalques de atacantes titulares, dúvidas no time, e crise financeira (caso Villagra). Nas manchetes não há informação sobre o visitante (sem rebaixamento, classificação, poupança, cri |
-| 13 | 24 / 0 / 2 / 6 (153 manchetes) | 11 / 0 / 0 / 5 (123) | 1 O Vasco chega com desfalques importantes no ataque e na defesa e com o atacante David preso, enquanto o Atlético-MG recupera Vitão e Fred e tem motivação extra pela Libertadores, apesar de crise com ameaças e protesto. |
-| 14 | 0 / 0 / 0 / 0 (158 manchetes) | 1 / 0 / 0 / 1 (139) | 1 O mandante recupera Aramburu, um titular, e ocupa a 5ª colocação, o que é positivo. Por outro lado, a convocatória com apenas cinco atacantes sugere possíveis desfalques, o que pesa um pouco contra. O visitante não traz crise, troca de técnico nem desfalques destacados, então o saldo final é levemen |
+| 1 | 118 / 2 / 1 / 4 (277 manchetes) | 142 / 0 / 0 / 3 (284) | -1 Palmeiras já é tetracampeão da Libertadores e está com o foco voltado para a Intercontinental em Doha, com histórico de rodízio de titulares (Abel poupou jogadores pensando na Copa do Brasil). Há também ruído interno com críticas de Abel e uma possível saída de meia. Estudiantes não tem fato relevan |
+| 2 | 8 / 0 / 1 / 1 (273 manchetes) | 6 / 0 / 1 / 1 (155) | -1 O mandante tem desfalques confirmados (Konaté, Dumfries e Arnold fora do time titular, Bellingham suspenso ou em recurso) e vive clima de crise após a derrota para o Alavés, o que reduz levemente sua vantagem esperada. O visitante chega motivado pela vitória recente, mas as manchetes não trazem baix |
+| 3 | 17 / 0 / 4 / 2 (116 manchetes) | 12 / 0 / 0 / 1 (120) | -1 O mandante está em crise com risco de rebaixamento, treinador sob pressão, dúvidas e ausência de Ziyech; o visitante tem motivação por vaga na Libertadores e já venceu o Botafogo recentemente. A saída de Éverton Ribeiro é emocional, mas não é desfalque. Por isso a nota pende levemente para o visitan |
+| 4 | 2 / 0 / 0 / 0 (224 manchetes) | 8 / 0 / 0 / 1 (263) | -1 Os dois times têm desfalques confirmados (Norgaard e possível problema de Branthwaite pelo lado do Everton; Gakpo, Gravenberch e Ekitike pelo lado do Liverpool), então o equilíbrio é grande. Pesa levemente contra o mandante a lesão de um zagueiro-chave e de um meio-campista, mas o Liverpool também t |
+| 5 | 0 / 0 / 0 / 0 (107 manchetes) | 7 / 0 / 0 / 1 (127) | 1 Os desfalques do Villarreal (Veiga, Akhomach e Foyth) e o foco parcial na Copa favorecem levemente o Celta em casa, apesar da má fase do mandante. Atenção: as manchetes trazem o resultado Celta 1-2 Villarreal (jornada 14, 29/11), ou seja, este confronto aparentemente já foi disputado, o que pode ind |
+| 6 | 2 / 0 / 0 / 0 (47 manchetes) | 4 / 0 / 0 / 0 (123) | 1 Os desfalques do Osasuna (três lesionados, sem nomes) e a semana cheia de Copa e liga favorecem levemente o Valencia. As manchetes do mandante são em sua maioria extracampo (La Despensa, camisetas, livro, mercado), sem fato esportivo relevante. Atenção: várias manchetes relatam um Valencia 1-1 Osasu |
+| 7 | 9 / 2 / 0 / 4 (115 manchetes) | 10 / 0 / 1 / 5 (227) | 1 Flamengo já campeão e com técnico em saída, o que favorece rodízio e menor intensidade; Coritiba já salvo, com motivação por vaga na Sul-Americana, mas com interinidade e dúvidas sobre Josué. As manchetes descrevem o Coritiba x Flamengo como já disputado (2x2, 37ª rodada), o que não bate com um jogo |
+| 8 | 15 / 0 / 0 / 5 (110 manchetes) | 28 / 0 / 0 / 3 (116) | 1 O Santos tem um desfalque confirmado na defesa e um técnico com futuro incerto, mas está motivado pela disputa por vaga na Libertadores. O Vitória tem apenas mudanças na direção, sem relação direta com o jogo. As manchetes do visitante tratam em grande parte de Santos x Botafogo, e as do mandante ci |
+| 9 | 5 / 0 / 1 / 0 (310 manchetes) | 11 / 0 / 2 / 0 (228) | 1 O cenário do City (possível rebaixamento, processo de 114/115 infrações, relatos de jogadores querendo sair) é um fator de distração que pode pesar levemente contra o visitante. Os desfalques do Arsenal (Rice) e a punição de Arteta referem-se ao jogo contra o Brentford, não a este Arsenal x City, en |
+| 10 | 12 / 1 / 10 / 3 (220 manchetes) | 8 / 0 / 1 / 1 (112) | -1 O mandante deve perder jogadores importantes (Memphis, Angileri, Lingard e cerca de oito desfalques), e a incerteza sobre o futuro de Seedorf soma ruído. O visitante está em situação de pressão extrema contra o rebaixamento, o que aumenta a motivação, mas isso já é esperado. Observação: várias manch |
+| 11 | 3 / 0 / 0 / 1 (68 manchetes) | 6 / 0 / 0 / 3 (76) | 1 As manchetes mostram o Mirassol embalado por uma vitória por 3 a 0 e com forte motivação para fugir do Z4, enquanto o Athletico vive negociações pela venda de seu artilheiro e perdeu de 3 a 0 na rodada anterior. Ressalva: as manchetes do mandante tratam a última rodada contra o Grêmio, e as do visit |
+| 12 | 5 / 0 / 1 / 1 (67 manchetes) | 6 / 0 / 0 / 0 (69) | -1 O mandante briga contra o rebaixamento e tem desfalques importantes, o que pesa negativamente. Porém venceu o Bragantino na última partida e tem contratação positiva. O visitante perdeu sua última partida fora de casa. As manchetes misturam jogos distintos (Cruzeiro e Fluminense), então o efeito é m |
+| 13 | 34 / 0 / 7 / 4 (145 manchetes) | 28 / 0 / 0 / 5 (112) | -1 O mandante vive crise: maior jejum de vitórias da Série A, técnico com futuro indefinido, vaias da torcida, afastamento de Cassierra por ameaças e pressão pela vaga na Libertadores na última rodada. O visitante briga por uma das melhores campanhas recentes, mas tem dúvidas físicas (Bruno Duarte, And |
+| 14 | 4 / 0 / 0 / 0 (164 manchetes) | 2 / 0 / 0 / 1 (144) | 0 As manchetes do mandante são quase todas sobre o jogo contra o Real Madrid (lesão de Konaté, arbitragem, odds), e não sobre o Sevilla, então não se aplicam diretamente a este confronto. O único fato relevante para a Real Sociedad é a volta de Óskarsson, de impacto incerto. Pelas manchetes do visitan |

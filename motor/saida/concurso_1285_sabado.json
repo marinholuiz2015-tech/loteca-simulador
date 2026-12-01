@@ -1,6 +1,6 @@
 {
  "concurso": 1285,
- "gerado_utc": "2026-11-28T21:04:29Z",
+ "gerado_utc": "2026-12-01T16:53:26Z",
  "previsao_quinta_utc": "2026-11-27T04:29:03Z",
  "com_odd_nova": 13,
  "jogos": [
@@ -33,14 +33,14 @@
     0.041
    ],
    "p_sabado": [
-    0.6264,
-    0.2374,
-    0.1361
+    0.4222,
+    0.2426,
+    0.3352
    ],
    "fonte": "Pinnacle",
-   "odds_em": "2026-11-28T21:02:23Z",
+   "odds_em": "2026-12-01T16:51:53Z",
    "mudou_favorito": false,
-   "variacao": 0.2461
+   "variacao": 0.4503
   },
   {
    "jogo": 3,

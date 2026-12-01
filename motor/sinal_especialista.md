@@ -15,21 +15,21 @@
 - teste no tempo (88 concursos): ganho medio -0.0094 log-loss por concurso, forca -1.4 -> nao passa no criterio (precisa > 2)
 
 ## Vovoteca - matriz lida pela IA (secos)
-- jogos com odd: 2083 em 151 concursos
+- jogos com odd: 2097 em 152 concursos
 - secos do site: acertam 48.9%; a odd dava a esses mesmos resultados 48.8% em media
-- secos CONTRA o favorito do mercado: 617 jogos, acertam 27.9% (a odd dava 28.5%)
-- peso ajustado em toda a base: seco +0.003, duplo +0.000 (0 = nao acrescenta nada a odd)
-- teste no tempo (121 concursos): ganho medio -0.0073 log-loss por concurso, forca -1.6 -> nao passa no criterio (precisa > 2)
+- secos CONTRA o favorito do mercado: 622 jogos, acertam 27.8% (a odd dava 28.6%)
+- peso ajustado em toda a base: seco +0.004, duplo +0.000 (0 = nao acrescenta nada a odd)
+- teste no tempo (122 concursos): ganho medio -0.0073 log-loss por concurso, forca -1.7 -> nao passa no criterio (precisa > 2)
 
 ## Vovoteca - matriz lida pela IA (duplos sugeridos)
-- jogos com odd: 732 em 148 concursos
+- jogos com odd: 737 em 149 concursos
 - secos do site: acertam nan%; a odd dava a esses mesmos resultados nan% em media
-- peso ajustado em toda a base: seco +0.000, duplo +0.008 (0 = nao acrescenta nada a odd)
-- teste no tempo (133 concursos): ganho medio -0.0138 log-loss por concurso, forca -1.4 -> nao passa no criterio (precisa > 2)
+- peso ajustado em toda a base: seco +0.000, duplo +0.009 (0 = nao acrescenta nada a odd)
+- teste no tempo (134 concursos): ganho medio -0.0137 log-loss por concurso, forca -1.4 -> nao passa no criterio (precisa > 2)
 
 ## Vovoteca - zebra da rodada e jogo do triplo
-- zebras apontadas: 140 | deram certo 17.9% | a odd dava 21.5% | diferenca -3.7 pts (z -1.1)
-- jogos do triplo: 142 | o favorito falhou em 57.7% | a odd dava 55.8% | diferenca +1.9 pts (z +0.5)
+- zebras apontadas: 141 | deram certo 17.7% | a odd dava 21.5% | diferenca -3.8 pts (z -1.1)
+- jogos do triplo: 143 | o favorito falhou em 58.0% | a odd dava 55.8% | diferenca +2.2 pts (z +0.5)
 
 ## Canal do Puga (site) - secos (palpite = favorito das odds dele; veredito so com 20+ concursos)
 - jogos com odd: 69 em 5 concursos
