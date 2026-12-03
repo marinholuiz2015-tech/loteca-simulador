@@ -90,3 +90,8 @@ Acesso com senha: o painel abre em `/painel/` do app do Render (rotas em `app.py
 - **Resultado oficial**: `scripts/fetch_historico_cef.py` (Caixa). **Reserva**: `coleta/resultados_espn.py` (placar da ESPN, só grava com 14/14 encerrados, marcado provisório; o oficial substitui). **Último recurso**: workflow "Resultado manual da Loteca".
 - **Ciclo**: previsão registrada (`registro_previsoes.csv`, nunca sobrescrita) → resultado (oficial ou reserva) → `placar.md` (acerto, prometido × entregue, empate × zebra) → segunda: KPIs, nuances, motivação e rodízio reaprendidos → alertas da ficha acendem/apagam pela força medida.
 - **Letra A-E** (painel): é da marca da cartela — A/B seco (A 65%+), C/D duplo (C 80%+), E triplo. **⚠** só para indicador com força ≥ 0,5 (`ficha.FORCA_ALERTA`); os demais fatos ficam na ficha como informativos. Nada disso muda a probabilidade: um indicador só entra na chance com força acima de 2 (regra dos KPIs).
+
+## Fontes de reserva e calendário (03/12/2026)
+- **Fatos do jogo**: FotMob primeiro; se não responder (3 falhas), `coleta/sentinela/espn_fatos.py` gera a mesma linha pela ESPN + Open-Meteo. `FOTMOB=0` força a ESPN.
+- **Calendário** (`motor/calendario.py`): versão pela distância até o primeiro jogo do concurso (oficial ≤ 60 h, atualização ≤ 8 h, nada depois do início); sem horário, regra do dia da semana.
+- **Garantia** (`scripts/garantia_previsao.py`, workflow "Garantia da previsao"): várias vezes ao dia confere se a versão que vale agora já está no registro; se não estiver, dispara a coleta (`treino=nao`).
