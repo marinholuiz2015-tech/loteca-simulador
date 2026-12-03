@@ -130,28 +130,54 @@ def anexar(arq, campos, linhas):
         w.writerows(linhas)
 
 
+FOT_FORA = {"fora": os.environ.get("FOTMOB", "1") == "0", "falhas": 0}  # FotMob fora do ar: nao insiste
+
+
 def pegar(url, nome_cache):
     os.makedirs(CACHE, exist_ok=True)
     arq = os.path.join(CACHE, nome_cache)
     if os.path.exists(arq):
         with open(arq, encoding="utf-8") as f:
             return json.load(f)
-    for tent in range(4):
+    fot = url.startswith(FOT)
+    if fot and FOT_FORA["fora"]:
+        return None
+    for tent in range(2 if fot else 4):
         try:
-            r = requests.get(url, headers=HEAD, timeout=30)
+            r = requests.get(url, headers=HEAD, timeout=15 if fot else 30)
             time.sleep(PAUSA)
             if r.status_code == 200:
+                if fot:
+                    FOT_FORA["falhas"] = 0
                 d = r.json()
                 with open(arq, "w", encoding="utf-8") as f:
                     json.dump(d, f)
                 return d
             if r.status_code in (403, 404):
+                if fot:
+                    falha_fot()
                 return None
             if r.status_code == 429:  # limite de pedidos: espera e tenta de novo
                 time.sleep(int(r.headers.get("Retry-After", "30") or 30))
         except Exception:
             time.sleep(3 * (tent + 1))
+    if fot:
+        falha_fot()
     return None
+
+
+def falha_fot():
+    """3 falhas seguidas da FotMob: desliga nesta rodada e tudo vai pela ESPN (espn_fatos.py)."""
+    FOT_FORA["falhas"] += 1
+    if FOT_FORA["falhas"] >= 3 and not FOT_FORA["fora"]:
+        FOT_FORA["fora"] = True
+        print("FotMob nao responde: o resto desta coleta vai pela ESPN", flush=True)
+
+
+def pela_espn(c, j, mandante, visitante, datas, resultado=None, historico=True):
+    import espn_fatos
+    return espn_fatos.fatos_espn(c, j, mandante, visitante, datas, CAMPOS, pegar, clima, altitude, DADOS,
+                                 resultado=resultado, historico=historico)
 
 
 def partidas_do_dia(data):
@@ -379,6 +405,11 @@ def historico():
         for i, r in enumerate(jogos, 1):
             data = dt.datetime.strptime(r["data_jogo"], "%d/%m/%Y").date()
             linha, st = fatos(r["concurso"], r["jogo"], r["mandante"], r["visitante"], data, r["resultado"] or None)
+            if st != "ok":
+                l2, s2 = pela_espn(r["concurso"], r["jogo"], r["mandante"], r["visitante"],
+                                   [data + dt.timedelta(days=k) for k in (-1, 0, 1)], r["resultado"] or None)
+                if s2 == "ok":
+                    linha, st = l2, "ok (espn)"
             cont[st] = cont.get(st, 0) + 1
             w.writerow(linha)
             f.flush()  # linha inteira gravada: se o tempo acabar, nada fica pela metade
@@ -428,19 +459,25 @@ def aberto():
     hoje = dt.date.today()
     arq = os.path.join(DADOS, "sentinela_aberto.csv")
     ok = 0
+    fonte = {"espn": 0}
     linhas = []
     for j in sorted(grade):
         mand, vis = grade[j]
         linha, st = None, "nao achado"
         # jogo da Loteca: entre hoje e os proximos 6 dias
         for k in range(0, 7):
+            if FOT_FORA["fora"]:
+                break
             linha, st = fatos(c, j, mand, vis, hoje + dt.timedelta(days=k), None, historico=False)
             if st == "ok":
                 break
+        if st != "ok":
+            linha, st = pela_espn(c, j, mand, vis, [hoje + dt.timedelta(days=k) for k in range(-1, 7)], historico=False)
+            fonte["espn"] += st == "ok"
         ok += st == "ok"
         linhas.append(linha)
     anexar(arq, CAMPOS, linhas)
-    print(f"Concurso {c}: fatos de {ok}/14 jogos -> {arq}")
+    print(f"Concurso {c}: fatos de {ok}/14 jogos ({fonte['espn']} pela ESPN) -> {arq}")
 
 
 if __name__ == "__main__":

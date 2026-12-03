@@ -78,7 +78,7 @@ def parecido(a, b):
 
 def chave_liga(nome):
     n = (nome or "").strip().lower()
-    return LIGAS.get(n)
+    return n if n in TODAS else LIGAS.get(n)  # aceita o codigo da ESPN (linhas da sentinela pela ESPN)
 
 
 _CACHE = {}
@@ -98,7 +98,8 @@ def eventos(liga, dia):
                 if "home" not in times or "away" not in times:
                     continue
                 st = (ev.get("status") or comp.get("status") or {}).get("type", {})
-                out.append({"liga": liga, "data": ev.get("date"), "status": st.get("name", ""),
+                out.append({"id": ev.get("id"), "venue": comp.get("venue") or {},
+                            "liga": liga, "data": ev.get("date"), "status": st.get("name", ""),
                             "encerrado": bool(st.get("completed")),
                             "casa": times["home"].get("team", {}), "fora": times["away"].get("team", {}),
                             "gc": times["home"].get("score"), "gf": times["away"].get("score")})

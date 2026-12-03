@@ -491,22 +491,25 @@ def main():
     """Sem argumento: modo automatico (coleta semanal) para o concurso aberto.
     Registra conforme o calendario (versao_do_dia). Com numero: gera a tabela
     e so registra se o concurso estiver aberto e dentro do calendario."""
-    from datetime import timedelta
-    agora_br = datetime.now(timezone.utc) - timedelta(hours=3)
-    versao = versao_do_dia(agora_br)
-    janela = versao is not None
+    import calendario
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     c = int(nums[0]) if nums else max(arena().keys())
     if concurso_encerrado(c):
         print(f"Concurso {c} ja encerrado: nada a prever.")
         return
+    # calendario pelo horario do primeiro jogo (concurso de meio de semana tambem tem a previsao oficial)
+    ini = calendario.primeiro_jogo(c)
+    versao = calendario.versao(None, ini)
+    janela = versao is not None
+    print(f"Calendario: primeiro jogo {ini:%d/%m %H:%M} UTC -> {versao or 'fora da janela'}" if ini else
+          f"Calendario: sem horario do primeiro jogo, regra do dia da semana -> {versao or 'fora da janela'}")
     linhas, fonte = prever(c)
     for l in linhas:
         l["versao"] = versao or "fora do calendario"
     registrar = janela and "--sem-registro" not in sys.argv
     print(gravar(linhas, fonte, registrar))
     print("\nRegistro prospectivo: " + (f"GRAVADO como previsao {versao}" if registrar else
-                                       "nao gravado (fora do calendario terca-sabado 15h)"))
+                                       "nao gravado (fora do calendario: jogos ja comecaram ou fora da janela)"))
 
 
 if __name__ == "__main__":
