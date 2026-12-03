@@ -551,6 +551,15 @@ function fav(p) { return p[0] >= p[1] && p[0] >= p[2] ? 0 : (p[1] >= p[2] ? 1 : 
 function duploDe(p) { var f = fav(p); return f !== 1 ? [f, 1] : [1, p[0] >= p[2] ? 0 : 2]; }
 function selTipo(tp, p) { if (tp === 3) return '1X2'; if (tp === 2) return duploDe(p).sort().map(function (k) { return R[k]; }).join(''); return R[fav(p)]; }
 function cob(s, p) { var t = 0; for (var k = 0; k < 3; k++) if (s.indexOf(R[k]) >= 0) t += p[k]; return t; }
+// letra A-E e score da MARCA que a cartela usa (mesma regra para tudo o que aparece na tela):
+// seco A = 65%+ de chance de acertar (no histórico o seco de 65%+ acertou ~66%), B abaixo;
+// duplo C = cobre 80%+, D abaixo; triplo E. Score = chance de a marca acertar (triplo cobre tudo: sem número).
+function letraMarca(sel, p) {
+  if (!sel || !p) return null;
+  var c = cob(sel, p), n = sel.length;
+  var L = n === 1 ? (c >= 0.65 ? 'A' : 'B') : n === 2 ? (c >= 0.80 ? 'C' : 'D') : 'E';
+  return { letra: L, score: n === 3 ? null : Math.round(100 * c), cob: c, sel: sel };
+}
 function otimo(P, d, t) {
   var best = {}; best['0,0'] = { v: 0, ch: [] };
   P.forEach(function (p) { var nb = {}; Object.keys(best).forEach(function (key) { var ab = key.split(',').map(Number), cur = best[key];
@@ -1447,11 +1456,13 @@ function cartelasSemana(S) {
 // ---------------------------------------------------------------- SEMANA
 function fichaHtml(j) {
   var f = j.ficha; if (!f) return '';
-  var acao = { SECO: 'seco ' + f.marca, DUPLO: 'duplo ' + f.marca, TRIPLO: 'triplo' }[f.acao] || f.acao;
-  var h = '<div class="ficha-top"><span>Sugestão do motor: <b>' + acao + '</b></span><span>Score <b>' + f.score + '</b> (chance do favorito)</span>' +
-    (f.acao !== 'TRIPLO' ? '<span>Cobertura da marca <b>' + pc(f.cobertura, 0) + '</b></span>' : '') +
-    '<span>Confiança <b>' + f.confianca + '</b>' + (f.confianca !== f.confianca_motor ? ' (o motor dava ' + f.confianca_motor + ')' : '') + '</span></div>';
-  if (f.atencao.length) h += '<div class="ficha-at"><b>Atenção — contra o favorito:</b> ' + f.atencao.map(esc).join(' · ') + '. <span class="sub">Esses fatos ainda não mudam a chance do motor (não passaram no teste de sinal); servem para você decidir onde proteger.</span></div>';
+  var lm = j._lm, nome = function (sel) { return sel.length === 1 ? 'seco ' + sel : sel.length === 2 ? 'duplo ' + sel : 'triplo'; };
+  var acao = lm ? nome(lm.sel) : ({ SECO: 'seco ' + f.marca, DUPLO: 'duplo ' + f.marca, TRIPLO: 'triplo' }[f.acao] || f.acao);
+  var h = '<div class="ficha-top"><span>Marca da cartela: <b>' + acao + '</b></span>' +
+    (lm && lm.score != null ? '<span>Chance de a marca acertar <b>' + lm.score + '%</b></span>' : '') +
+    '<span>Confiança <b>' + (lm ? lm.letra : f.confianca) + '</b></span></div>';
+  if (f.atencao.length) h += '<div class="ficha-at"><b>Atenção — contra o favorito:</b> ' + f.atencao.map(esc).join(' · ') + '. <span class="sub">Indicadores com força comprovada no teste no tempo, mas ainda não somados à chance do motor (só entram com força acima de 2). Servem para você decidir onde proteger.</span></div>';
+  if (f.informativo && f.informativo.length) h += '<p class="sub"><b>Outros fatos da semana (sem efeito comprovado, não acendem alerta):</b> ' + f.informativo.map(esc).join(' · ') + '.</p>';
   var nomes = { estatistica: 'Estatística', performance: 'Performance (Cartola e FotMob)', institucional: 'Institucional (tabela e motivação)', humana: 'Humana (notícias, canais, especialistas)' };
   h += '<div class="ficha">' + Object.keys(nomes).map(function (k) {
     var L = f.camadas[k] || [];
@@ -1494,11 +1505,13 @@ function pagSemana() {
       '<label class="escolha" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="usasab"' + (SAB ? ' checked' : '') + '> Montar as cartelas e as marcas com a odd de sábado</label></div>';
   }
   var bs = otimo(probsSemana(S), 4, 5), simp = bs ? bs.sel : null;
-  h += '<div class="card"><h2>Os 14 jogos</h2><p class="sub" style="margin-top:-6px">Letra = confiança no jogo, de A (mais firme) a E (mais incerto). Número = score de 0 a 100, a chance do favorito pelo motor. ⚠ = fatos da semana contra o favorito. As marcas são as da base das cartelas (4 duplos + 5 triplos nos jogos mais incertos).</p><div class="rolagem"><table class="jogos"><tbody>' +
+  h += '<div class="card"><h2>Os 14 jogos</h2><p class="sub" style="margin-top:-6px">As marcas são as da base das cartelas (4 duplos + 5 triplos nos jogos mais incertos). Letra e número são <b>da marca</b>: A/B = seco (A acerta 65%+), C/D = duplo (C cobre 80%+), E = triplo. Número = chance de a marca acertar. ⚠ = fato contra o favorito cujo indicador tem força comprovada no teste no tempo (os demais ficam só na ficha).</p><div class="rolagem"><table class="jogos"><tbody>' +
     S.jogos.map(function (j, i) {
-      var fi = j.ficha;
+      var fi = j.ficha, lm = letraMarca(simp ? simp[i] : null, probsSemana(S)[i]);
+      j._lm = lm;
+      var letra = lm ? lm.letra : (fi ? fi.confianca : ''), num = lm ? (lm.score == null ? '—' : lm.score) : (fi ? fi.score : '');
       return '<tr><td class="n">' + j.jogo + '</td><td class="t">' + nomeT(j.mandante) + ' × ' + nomeT(j.visitante) + '</td>' +
-        '<td style="width:120px">' + (fi ? '<button class="conf" data-ficha="' + i + '" aria-expanded="false" title="Abrir a ficha do jogo"><i class="' + fi.confianca + '">' + fi.confianca + '</i><b>' + fi.score + '</b>' + (fi.atencao.length ? '<span class="at">⚠ ' + fi.atencao.length + '</span>' : '') + '</button>' : '') + '</td>' +
+        '<td style="width:120px">' + (fi || lm ? '<button class="conf" data-ficha="' + i + '" aria-expanded="false" title="Abrir a ficha do jogo"><i class="' + letra + '">' + letra + '</i><b>' + num + '</b>' + (fi && fi.atencao.length ? '<span class="at">⚠ ' + fi.atencao.length + '</span>' : '') + '</button>' : '') + '</td>' +
         '<td class="pbc" style="width:170px">' + pbar(probsSemana(S)[i]) + '</td><td style="width:100px;text-align:right">' + (simp ? mk(simp[i], null) : '') + '</td></tr>';
     }).join('') + '</tbody></table></div><p class="sub" style="margin-bottom:0">Clique na letra de cada jogo para abrir a ficha. Quer mudar algum jogo? <a href="#" data-ir="p-estudos" data-sub="volante">Montar o seu volante</a>.</p></div>';
   el.innerHTML = h;

@@ -71,7 +71,9 @@ def main():
     base["ultimo_concurso"] = ultimo
 
     limite = int(os.getenv("LIMITE", "0") or 0)  # 0 = sem limite
-    pendentes = [n for n in range(1, ultimo + 1) if str(n) not in base["concursos"]]
+    # provisorios (placar da ESPN, coleta/resultados_espn.py) sao baixados de novo: o oficial substitui
+    pendentes = [n for n in range(1, ultimo + 1)
+                 if str(n) not in base["concursos"] or base["concursos"][str(n)].get("provisorio")]
     if limite:
         pendentes = pendentes[:limite]
     print(f"ultimo concurso fechado: {ultimo}; ja no arquivo: "
@@ -106,6 +108,7 @@ def main():
             n_jogos += 1
             if (j.get("siglaUFUm") or j.get("siglaPaisUm")) and (j.get("siglaUFDois") or j.get("siglaPaisDois")):
                 n_com_uf += 1
+    base["provisorios"] = sorted(int(k) for k, c in base["concursos"].items() if c.get("provisorio"))
     base["gerado_em_utc"] = datetime.now(timezone.utc).isoformat()
     base["resumo"] = {
         "concursos_no_arquivo": len(base["concursos"]),

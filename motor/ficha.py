@@ -8,9 +8,12 @@ Ficha de cada jogo do concurso aberto: as camadas do mapa mental somando num sco
 
 Score = chance (%) da marca principal pelo motor. Confianca segue o Sistema de Excelencia:
   A, B -> SECO (A: 60%+ de chance)   C, D -> DUPLO (C: o duplo cobre 78%+)   E -> TRIPLO
-Cada fato humano CONTRA o favorito acende um "atencao" e rebaixa a confianca um degrau. Isso nao muda a
-probabilidade do motor (esses fatores ainda nao passaram no teste de sinal real; o efeito medido de
-cada um vai junto no texto) - serve para voce decidir onde proteger.
+Fato CONTRA o favorito so acende "atencao" (o alerta do painel) se o indicador dele tem forca medida no teste
+no tempo de pelo menos FORCA_ALERTA (motor/kpis_modelo.json e motor/motivacao.json, refeitos toda segunda).
+Os outros fatos continuam na ficha como "informativo", sem alerta. Assim o alerta aprende sozinho: quando um
+indicador passa a funcionar, os alertas dele acendem; quando para, apagam. (Antes, todo fato contra o favorito
+acendia alerta e rebaixava a letra - 11 de 14 jogos com alerta no 1286, a maioria de noticias, que no teste
+atrapalham.) A letra A-E e o score sao da MARCA da cartela e sao calculados no painel junto com as marcas.
 """
 import csv
 import json
@@ -21,6 +24,25 @@ RAIZ = os.path.dirname(AQUI)
 DADOS = os.path.join(RAIZ, "coleta", "dados")
 R = "1X2"
 CLASSES = "ABCDE"
+FORCA_ALERTA = 0.5  # "promissor" no placar de KPIs
+
+
+def forcas():
+    """forca medida de cada tipo de alerta (teste no tempo)."""
+    fz = {}
+    try:
+        pk = json.load(open(os.path.join(AQUI, "kpis_modelo.json"), encoding="utf-8")).get("por_kpi", {})
+        g = lambda k: (pk.get(k) or {}).get("forca")  # noqa: E731
+        fz = {"chuva": g("Chuva forte"), "escalacao": g("Rodizio / time reserva"), "desfalques": g("Desfalques"),
+              "noticias": max([v.get("forca") for k, v in pk.items() if k.startswith("Noticias") and v.get("forca") is not None],
+                              default=None)}
+    except Exception:
+        pass
+    try:
+        fz["motivacao"] = json.load(open(os.path.join(AQUI, "motivacao.json"), encoding="utf-8")).get("forca")
+    except Exception:
+        pass
+    return fz
 
 
 def ultimos(arq, concurso, chave):
@@ -82,6 +104,7 @@ def fichas(concurso, jogos):
     for r in todos("especialistas_palpites.csv", concurso):
         esp.setdefault(int(r["jogo"]), {})[r["fonte"]] = r
 
+    FZ = forcas()
     out = {}
     for j in jogos:
         n, p = j["jogo"], j["p"]
@@ -89,7 +112,15 @@ def fichas(concurso, jogos):
         lado_fav = {0: "mandante", 2: "visitante"}.get(fav)
         nome = {"mandante": j["mandante"], "visitante": j["visitante"]}
         cam = {"estatistica": [], "performance": [], "institucional": [], "humana": []}
-        atencao = []
+        atencao, informativo = [], []
+
+        def contra(tipo, txt):
+            fz = FZ.get(tipo)
+            if fz is not None and fz >= FORCA_ALERTA:
+                atencao.append(f"{txt} (força {fz:+.1f})".replace(".", ","))
+            else:
+                informativo.append(txt + (f" (força {fz:+.1f}, sem efeito comprovado)".replace(".", ",") if fz is not None else
+                                          " (ainda sem teste)"))
 
         # ---- Estatistica
         cam["estatistica"].append(f"Motor: 1 {pc(p[0])} · X {pc(p[1])} · 2 {pc(p[2])}")
@@ -101,7 +132,7 @@ def fichas(concurso, jogos):
             if chuva >= 4:
                 cam["estatistica"].append(f"Chuva prevista {chuva:.0f} mm: com chuva o empate subiu de 25% para 38% no histórico.")
                 if fav != 1:
-                    atencao.append(f"chuva prevista ({chuva:.0f} mm) puxa para o empate")
+                    contra("chuva", f"chuva prevista ({chuva:.0f} mm) puxa para o empate")
             else:
                 cam["estatistica"].append(f"Tempo seco ou chuva fraca ({chuva:.0f} mm).")
 
@@ -117,7 +148,7 @@ def fichas(concurso, jogos):
                     txt += " · fora: " + ", ".join(f"{d['nome']} ({d['status']})" for d in ds[:4])
                 cam["performance"].append(txt)
                 if lado == lado_fav and fp is not None and fp < 85:
-                    atencao.append(f"favorito deve ir com escalação {100 - fp:.0f}% mais fraca (time reserva rende 2 a 3 pontos abaixo)")
+                    contra("escalacao", f"favorito deve ir com escalação {100 - fp:.0f}% mais fraca")
         if s:
             for lado, pre in (("mandante", "casa"), ("visitante", "fora")):
                 dn = int(f(s.get(f"desf_{pre}_n"), 0) or 0)
@@ -130,7 +161,7 @@ def fichas(concurso, jogos):
             dfav = f(s.get("desf_casa_n" if fav == 0 else "desf_fora_n"), 0) if lado_fav else 0
             dout = f(s.get("desf_fora_n" if fav == 0 else "desf_casa_n"), 0) if lado_fav else 0
             if lado_fav and dfav >= 4 and dfav >= dout + 2:
-                atencao.append(f"favorito com {dfav:.0f} desfalques (o adversário tem {dout:.0f})")
+                contra("desfalques", f"favorito com {dfav:.0f} desfalques (o adversário tem {dout:.0f})")
 
         # ---- Institucional (motivacao, tabela, alertas do motor)
         for a in j.get("alertas") or []:
@@ -138,7 +169,10 @@ def fichas(concurso, jogos):
             al = a.lower()
             if lado_fav and (("nada em jogo" in al or "já é campeão" in al or "livre do rebaixamento" in al
                               or "já está rebaixado" in al) and lado_fav in al):
-                atencao.append(f"motivação: {a}")
+                if lado_fav == "visitante":  # o teste (motor/motivacao.py) mede so o visitante sem nada em jogo
+                    contra("motivacao", f"motivação: {a}")
+                else:
+                    informativo.append(f"motivação: {a} (o efeito testado é só do visitante sem nada em jogo)")
 
         # ---- Humana (noticias pela IA, canais, especialistas, massa)
         nt = noticias.get(n)
@@ -152,7 +186,7 @@ def fichas(concurso, jogos):
                 mot = mot if len(mot) <= 260 else mot[:mot.rfind(" ", 0, 260)] + "…"
                 cam["humana"].append(f"Leitura da IA (nota {nota:+.0f} para o mandante): {mot}")
                 if (fav == 0 and nota <= -1) or (fav == 2 and nota >= 1):
-                    atencao.append("as notícias da semana pesam contra o favorito")
+                    contra("noticias", "as notícias da semana pesam contra o favorito")
         for r in infl.get(n, [])[:4]:
             cam["humana"].append(f"{r['fonte']}: {r['trecho']}" + (f" (palpite {r['palpite']})" if r["palpite"] in ("1", "X", "2", "1X", "X2", "12") else ""))
         for fonte, r in esp.get(n, {}).items():
@@ -177,10 +211,7 @@ def fichas(concurso, jogos):
             cl = 2 if score >= 0.78 else 3
         else:
             marca, score, cl = "1X2", 1.0, 4
-        cl_motor = cl
-        if atencao and cl < 4:
-            cl += 1
         out[n] = {"score": round(100 * (p[fav] if acao != "SECO" else score)), "acao": acao, "marca": marca,
-                  "cobertura": round(score, 3), "confianca": CLASSES[cl], "confianca_motor": CLASSES[cl_motor],
-                  "atencao": atencao, "camadas": cam}
+                  "cobertura": round(score, 3), "confianca": CLASSES[cl], "confianca_motor": CLASSES[cl],
+                  "atencao": atencao, "informativo": informativo, "camadas": cam}
     return out

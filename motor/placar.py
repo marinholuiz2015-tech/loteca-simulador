@@ -45,14 +45,21 @@ MERCADO_FAIXA = ("| Faixa provável do mercado | " +
                  " | — |")
 
 
+SO_PROVISORIA = set()  # concursos medidos pela previsao provisoria (nao houve a de quinta)
+PROVISORIOS = {}  # concurso -> fonte do resultado provisorio (espn/manual) enquanto a Caixa nao entrega
+
+
 def resultados(concursos):
     with open(os.path.join(REPO, "data", "historico_cef.json"), encoding="utf-8") as f:
         cef = json.load(f)["concursos"]
     res = {}
+    PROVISORIOS.clear()
     for c in concursos:
         g = cef.get(str(c))
         if not g:
             continue
+        if g.get("provisorio"):
+            PROVISORIOS[c] = g.get("fonte", "reserva")
         r = {}
         for j in g["jogos"]:
             a, b = j.get("nuGolEquipeUm"), j.get("nuGolEquipeDois")
@@ -110,7 +117,7 @@ def bloco(titulo, prev, res):
             cel.append(f"{p14:.3%}")
         else:
             cel.append("—")
-        md.append(f"| {c} | " + " | ".join(cel) + " |")
+        md.append(f"| {c}{'*' if c in SO_PROVISORIA else ''} | " + " | ".join(cel) + " |")
     if not (set(prev) & set(res)):
         md.append("| (aguardando resultados) | | | | | | |")
     md += ["", "| | 14 | Top 10 | Top 8 | Top 6 | Top 4 | Chance de 14 (R$4) |", "|---|---|---|---|---|---|---|",
@@ -125,6 +132,63 @@ def bloco(titulo, prev, res):
     return md, len(set(prev) & set(res))
 
 
+def aprendizado(prev, res):
+    """O que a semana ensina: erro de motor ou azar? Que tipo de erro? O motor promete o que entrega?"""
+    md = ["## Aprendizado — prometido × entregue e tipo de erro (previsão oficial)", "",
+          "| Concurso | Favoritos certos | Esperado pelo motor | Leitura | Erros: empate | Erros: zebra | Secos errados (empate/zebra) |",
+          "|---|---|---|---|---|---|---|"]
+    tot_h = tot_e = tot_v = 0.0
+    faixas = {}
+    tipos = {"empate": 0, "zebra": 0}
+    for c in sorted(set(prev) & set(res)):
+        jogos = [l for k, l in prev[c].items() if k in res[c]]
+        h = e = v = 0.0
+        emp = zeb = s_emp = s_zeb = 0
+        for l in jogos:
+            p = [float(l["p1"]), float(l["px"]), float(l["p2"])]
+            fav = "1X2"[p.index(max(p))]
+            r = res[c][int(l["jogo"])]
+            ok = fav == r
+            h += ok
+            e += max(p)
+            v += max(p) * (1 - max(p))
+            fx = min(int(max(p) * 10), 8) / 10  # faixas de 10 pontos, 80%+ juntas
+            faixas.setdefault(fx, [0, 0.0, 0])
+            faixas[fx][0] += 1
+            faixas[fx][1] += max(p)
+            faixas[fx][2] += ok
+            if not ok:
+                if r == "X":
+                    emp += 1
+                    s_emp += l.get("classe") == "SECO"
+                else:
+                    zeb += 1
+                    s_zeb += l.get("classe") == "SECO"
+        tipos["empate"] += emp
+        tipos["zebra"] += zeb
+        z = (h - e) / math.sqrt(v) if v else 0
+        leitura = ("normal para a grade (diferença dentro do acaso)" if abs(z) < 2 else
+                   ("abaixo do prometido: investigar o motor" if z < 0 else "acima do prometido"))
+        tag = (f" ({PROVISORIOS[c]}, provisório)" if c in PROVISORIOS else "") + ("*" if c in SO_PROVISORIA else "")
+        md.append(f"| {c}{tag} | {h:.0f}/{len(jogos)} | {e:.1f} | {leitura} | {emp} | {zeb} | {s_emp}/{s_zeb} |")
+        tot_h, tot_e, tot_v = tot_h + h, tot_e + e, tot_v + v
+    if not (set(prev) & set(res)):
+        return md + ["| (aguardando resultados) | | | | | | |", ""]
+    z = (tot_h - tot_e) / math.sqrt(tot_v) if tot_v else 0
+    md += ["", f"**Acumulado:** {tot_h:.0f} favoritos certos × {tot_e:.1f} prometidos (z {z:+.1f}). "
+           "Com |z| abaixo de 2 o motor entrega o que promete e os erros são da própria grade (jogos equilibrados "
+           "erram muito por natureza); com z abaixo de −2 por várias semanas, o motor está confiante demais. "
+           f"Erros do favorito até aqui: {tipos['empate']} por empate e {tipos['zebra']} por zebra "
+           "(o histórico da Loteca tem ~26% de empates).", "",
+           "| Chance do favorito | Jogos | Prometido | Entregue |", "|---|---|---|---|"]
+    for fx in sorted(faixas):
+        n, pr, ok = faixas[fx]
+        nome = f"{fx:.0%} ou mais" if fx >= 0.8 else f"{fx:.0%} a {fx + 0.1:.0%}"
+        md.append(f"| {nome} | {n} | {pr / n:.1%} | {ok / n:.1%} |")
+    md += ["", "Por faixa, a leitura só fica séria com ~100 jogos em cada uma (cerca de 2 meses).", ""]
+    return md
+
+
 def main():
     reg = os.path.join(AQUI, "registro_previsoes.csv")
     if not os.path.exists(reg):
@@ -133,14 +197,26 @@ def main():
     with open(reg, encoding="utf-8") as f:
         linhas = list(csv.DictReader(f))
     oficial = escolhe(linhas, {"oficial"})
+    # concurso de meio de semana (ex.: 1286, jogos na quarta) nao tem a previsao de quinta: vale a ultima
+    # previsao registrada antes dos jogos (provisoria), marcada no placar
+    for c, js in escolhe(linhas, {"provisoria"}).items():
+        if c not in oficial:
+            oficial[c] = js
+            SO_PROVISORIA.add(c)
     atual = escolhe(linhas, {"atualizacao"})
     res = resultados(set(oficial) | set(atual))
     md = ["# Placar ao vivo — Camada 1", "",
           "Previsões registradas antes do fechamento × resultado oficial. "
           "Calendário: terça = provisória, **quinta = oficial**, sábado = atualização.", ""]
+    if PROVISORIOS:
+        md += [f"Resultado provisório (placar da ESPN ou digitado; a Caixa bloqueia o GitHub) nos concursos "
+               f"{', '.join(map(str, sorted(PROVISORIOS)))}. O oficial da Caixa substitui assim que ela responder.", ""]
     b1, n1 = bloco("Previsão OFICIAL (quinta) — vale para decidir", oficial, res)
     b2, n2 = bloco("Atualização de sábado — mede se esperar melhora", atual, res)
-    md += b1 + b2 + [f"Concursos avaliados: {n1} (oficial) / {n2} (atualização). "
+    if SO_PROVISORIA & set(res):
+        b1 += ["\\* Concurso sem a previsão de quinta (jogos no meio da semana): medido pela última previsão "
+               "registrada antes dos jogos.", ""]
+    md += b1 + aprendizado(oficial, res) + b2 + [f"Concursos avaliados: {n1} (oficial) / {n2} (atualização). "
                      "Com 10 concursos a faixa do top 4 ainda vai de ~55% a ~82%; leitura séria a partir de ~50 concursos (cerca de 1 ano)."]
     texto = "\n".join(md) + "\n"
     with open(os.path.join(AQUI, "placar.md"), "w", encoding="utf-8") as f:
