@@ -64,5 +64,5 @@ jobs:
           done
           git diff --cached --quiet && exit 0
           git commit -m "Atualiza historico completo da Loteca (manual)"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push

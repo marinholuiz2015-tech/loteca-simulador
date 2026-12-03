@@ -132,12 +132,12 @@ def main():
     import camada1
     import noticias as N
     cfg = json.load(open(CONFIG, encoding="utf-8"))
-    c = max(camada1.arena().keys())
+    c = camada1.concurso_aberto()
     grade, _ = camada1.grade_caixa(c)
     if not grade:
         grade, _, _ = camada1.grade_guia(c)
     if not grade:
-        grade, _ = camada1.grade_arena(camada1.arena(c))
+        grade, _ = camada1.grade_arena(camada1.arena(c) or {"jogos": []})
     agora = dt.datetime.now(dt.timezone.utc)
     carimbo = agora.strftime("%Y-%m-%dT%H:%M:%SZ")
     limite = agora - dt.timedelta(days=DIAS)

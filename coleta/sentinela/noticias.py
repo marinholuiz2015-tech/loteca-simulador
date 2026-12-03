@@ -249,11 +249,11 @@ def nota_modelo(mand, vis, mc, mv):
 def main():
     sys.path.insert(0, os.path.join(REPO, "motor"))
     import camada1
-    c = max(camada1.arena().keys())
+    c = camada1.concurso_aberto()
     if camada1.concurso_encerrado(c):
         print(f"Concurso {c} encerrado.")
         return
-    reg = camada1.arena(c)
+    reg = camada1.arena(c) or {"jogos": []}
     grade, _ = camada1.grade_caixa(c)
     if not grade:
         grade, _, _ = camada1.grade_guia(c)

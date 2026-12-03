@@ -92,6 +92,17 @@ def coleta_rodando():
     return False
 
 
+def coleta_recente(minutos=90):
+    """houve coleta terminada ha pouco? (se ela nao registrou, disparar de novo na hora so repete o erro:
+    espera a proxima rodada da garantia)"""
+    r = gh("GET", f"actions/workflows/{WORKFLOW}/runs", params={"status": "completed", "per_page": 1})
+    try:
+        t = dt.datetime.strptime(r.json()["workflow_runs"][0]["updated_at"], "%Y-%m-%dT%H:%M:%SZ")
+        return (dt.datetime.utcnow() - t).total_seconds() < minutos * 60
+    except Exception:
+        return False
+
+
 def main():
     simular = "--simular" in sys.argv
     c, jogos = grade_guia()
@@ -117,6 +128,9 @@ def main():
         return
     if coleta_rodando():
         print("garantia: a coleta ja esta rodando ou na fila")
+        return
+    if coleta_recente():
+        print("garantia: uma coleta terminou ha menos de 90 min sem registrar; tento de novo na proxima rodada")
         return
     r = gh("POST", f"actions/workflows/{WORKFLOW}/dispatches", json={"ref": "main", "inputs": {"treino": "nao"}})
     if r is None:

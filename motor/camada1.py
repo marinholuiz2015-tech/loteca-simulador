@@ -465,6 +465,19 @@ def noticias_abertas(c):
     return out
 
 
+def concurso_aberto():
+    """concurso mais novo com grade conhecida: imagem da Arena, pagina do Guia da Loteria ou registro.
+    (Antes so a Arena: em 03/12 a Arena ainda nao tinha o 1287, o Guia ja tinha, e o motor dizia
+    '1286 ja encerrado: nada a prever'.)"""
+    cs = set(arena().keys())
+    for r in ler_csv("guia_loteria.csv"):
+        try:
+            cs.add(int(r["concurso"]))
+        except (KeyError, ValueError):
+            pass
+    return max(cs)
+
+
 def concurso_encerrado(c):
     try:
         with open(os.path.join(REPO, "data", "historico_cef.json"), encoding="utf-8") as f:
@@ -493,7 +506,7 @@ def main():
     e so registra se o concurso estiver aberto e dentro do calendario."""
     import calendario
     nums = [a for a in sys.argv[1:] if a.isdigit()]
-    c = int(nums[0]) if nums else max(arena().keys())
+    c = int(nums[0]) if nums else concurso_aberto()
     if concurso_encerrado(c):
         print(f"Concurso {c} ja encerrado: nada a prever.")
         return
@@ -509,7 +522,8 @@ def main():
     registrar = janela and "--sem-registro" not in sys.argv
     print(gravar(linhas, fonte, registrar))
     print("\nRegistro prospectivo: " + (f"GRAVADO como previsao {versao}" if registrar else
-                                       "nao gravado (fora do calendario: jogos ja comecaram ou fora da janela)"))
+                                       ("nao gravado (--sem-registro)" if "--sem-registro" in sys.argv else
+                                        "nao gravado (fora do calendario: jogos ja comecaram ou fora da janela)")))
 
 
 if __name__ == "__main__":
