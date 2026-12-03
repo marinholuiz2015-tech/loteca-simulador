@@ -1,0 +1,51 @@
+name: Resultado manual da Loteca (ultimo recurso)
+
+# Use so se a Caixa e a ESPN falharem. Actions > este workflow > Run workflow:
+#   concurso = 1285 | resultados = 14 letras (1, X ou 2) na ordem dos jogos
+# Grava provisorio; a Caixa substitui quando voltar a responder.
+on:
+  workflow_dispatch:
+    inputs:
+      concurso:
+        description: "Numero do concurso (ex.: 1285)"
+        required: true
+      resultados:
+        description: "14 resultados na ordem dos jogos, 1/X/2 (ex.: 12X1XX2X1112X2)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gravar-repositorio
+  cancel-in-progress: false
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencias
+        run: pip install -q requests numpy scipy
+      - name: Gravar resultado
+        run: python coleta/resultados_manual.py "${{ github.event.inputs.concurso }}" "${{ github.event.inputs.resultados }}"
+      - name: Placar, conferencia e painel
+        run: |
+          python motor/placar.py || echo "placar - falhou"
+          python motor/camada3.py conferir > /dev/null || echo "conferencia - falhou"
+          python scripts/resultados_painel.py || echo "resultados do painel - falhou"
+          timeout 420 python motor/painel_dados.py || echo "painel - falhou"
+      - name: Gravar
+        run: |
+          git config user.name "loteca-bot"
+          git config user.email "loteca-bot@users.noreply.github.com"
+          for p in data/historico_cef.json motor/placar.md motor/placar_financeiro.md docs/dados; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Resultado manual do concurso ${{ github.event.inputs.concurso }} (provisorio)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

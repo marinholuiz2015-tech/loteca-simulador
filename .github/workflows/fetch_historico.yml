@@ -17,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: gravar-repositorio
+  cancel-in-progress: false
+
 jobs:
   historico:
     runs-on: ubuntu-latest
@@ -29,25 +33,35 @@ jobs:
           python-version: "3.11"
 
       - name: Instalar dependencias
-        run: pip install requests
+        run: pip install requests numpy scipy
 
       - name: Baixar concursos da Caixa
         env:
           LIMITE: ${{ github.event.inputs.limite }}
         run: python scripts/fetch_historico_cef.py
 
+      - name: Resultados de reserva (ESPN) para concursos que a Caixa nao entregou
+        if: always()
+        run: |
+          python coleta/resultados_espn.py || echo "resultados de reserva - sem atualizacao nesta rodada"
+
       - name: Rateio oficial (preenche concursos que faltam) e resultados do painel
         if: always()
         run: |
+          python motor/placar.py || echo "placar: sem atualizacao"
+          python motor/camada3.py conferir > /dev/null || echo "conferencia: sem atualizacao"
           timeout 300 python coleta/rateio_caixa.py || echo "rateio: sem atualizacao nesta rodada"
           python scripts/resultados_painel.py || echo "resultados do painel: sem atualizacao"
+          timeout 420 python motor/painel_dados.py || echo "painel: sem atualizacao"
 
       - name: Commitar historico
         if: always()
         run: |
           git config user.name "loteca-cache-bot"
           git config user.email "actions@github.com"
-          git add data/historico_cef.json coleta/dados/rateio_caixa.csv docs/dados/resultados.json || true
+          for p in data/historico_cef.json coleta/dados/rateio_caixa.csv docs/dados motor/placar.md motor/placar_financeiro.md; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
           git diff --cached --quiet && exit 0
           git commit -m "Atualiza historico completo da Loteca (manual)"
           git pull --rebase origin main
