@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.15.1 — 03/12/2026 (correções da primeira rodada real)
+- **Concurso aberto também pelo Guia da Loteria** (`camada1.concurso_aberto`): a Arena ainda não tinha o 1287 e o motor dizia "1286 já encerrado: nada a prever" — a previsão oficial do 1287 não saía. Agora vale o concurso mais novo entre Arena e Guia (odds da bolsa do Guia como fonte enquanto a Arena não publica). Sentinela, notícias, Cartola e influenciadores usam a mesma regra.
+- **Gravação sem conflito**: a coleta e o histórico gravaram o `historico_cef.json` ao mesmo tempo e a coleta perdeu tudo no `git pull --rebase`. Todos os robôs passam a usar `-X theirs` (fica a versão recém-gerada) e desfazem o rebase antes de tentar de novo.
+- Garantia não redispara se uma coleta terminou há menos de 90 min.
+
 ## v11.15.0 — 03/12/2026 (sem depender da FotMob, do relógio do GitHub e do fim de semana)
 - **Sentinela pela ESPN** (`coleta/sentinela/espn_fatos.py`): a FotMob parou de responder (a coleta do 1286 parava no limite de tempo com 0 jogos). Agora, depois de 3 falhas seguidas, a FotMob é desligada na rodada e cada jogo vem da ESPN, nas mesmas colunas: horário, liga, descanso, jogos em 14 dias, forma, invicto, confronto direto, rodízio (titulares trocados desde o jogo anterior), estádio, chuva, temperatura e altitude. Os nomes dos times são gravados como já estão no histórico, para os KPIs de viagem, altitude e clássico continuarem funcionando; jogo em campo neutro usa a cidade real do estádio. Teste no 1286: 14 de 14 jogos em ~2,5 min. Desfalques ficam vazios (a ESPN não publica; o Cartola cobre os brasileiros).
 - **Calendário pelo primeiro jogo** (`motor/calendario.py`): a versão da previsão sai das horas até o primeiro jogo do concurso — até 60 h antes = oficial, até 8 h = atualização, jogos começados = não registra. Num fim de semana fica igual a antes; num concurso de quarta a oficial sai na segunda/terça.

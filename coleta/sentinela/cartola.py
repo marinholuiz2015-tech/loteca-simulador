@@ -49,12 +49,12 @@ def main():
     por_clube = {}
     for a in m["atletas"]:
         por_clube.setdefault(a["clube_id"], []).append(a)
-    c = max(camada1.arena().keys())
+    c = camada1.concurso_aberto()
     grade, _ = camada1.grade_caixa(c)
     if not grade:
         grade, _, _ = camada1.grade_guia(c)
     if not grade:
-        grade, _ = camada1.grade_arena(camada1.arena(c))
+        grade, _ = camada1.grade_arena(camada1.arena(c) or {"jogos": []})
     agora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     linhas = []
     for j in sorted(grade):
