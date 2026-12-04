@@ -261,3 +261,45 @@ da Fase 2 seja sorte (o valor esperado vem quase todo de 14 raros), e não erro 
 - Se falhar: M4 = M3 + indicador de prêmio alto (quartil de cima, aprendido só com o passado), testado do mesmo jeito.
   Se o M4 também falhar, ou se com ele nenhuma semana passar de 100%, a regra seletiva sai do painel como
   recomendação e fica só em observação.
+
+---
+
+# Pré-registro H7 — existe um tipo de semana em que o sistema se paga? (04/12/2026, 13h30)
+
+Escrito antes de rodar. Pergunta: juntando as três alavancas (prêmio acumulado, público concentrado nos favoritos,
+grade difícil), existe um tipo de semana, conhecido ANTES dos jogos, em que a montagem do sistema devolve ≥ 100% do
+que custa, de forma estável, na Loteca e na base sueca?
+
+## Bases e montagem
+- Loteca: concursos 1000+ (base da Fase 2 / H6), valor moderado de R$ 2.592, prêmio líquido de IR entrando como mais
+  um ganhador (mesma conta do H6).
+- Suécia: 776 rodadas (H4), intermediária com 1.296 linhas, prêmio das faixas 13 a 10 (mesma conta do H4c).
+- Tudo aprendido só com o passado (modelos de ganhadores reajustados em blocos, como no H6 e no H4).
+
+## Variáveis da semana (todas conhecidas antes dos jogos)
+- Prêmio alto. Loteca: prêmio estimado ÷ arrecadação do concurso anterior. Suécia: rodada logo depois de uma sem
+  ganhador do 13 (acumulou).
+- Público concentrado: média, nos 14 (13) jogos, da maior fatia do público (enquete Vovoteca; sem enquete, a
+  popularidade estimada que o motor já usa). Suécia: distribuição oficial.
+- Grade difícil: soma da entropia das chances do mercado nos jogos.
+
+## Segmentos (fixos, definidos aqui)
+S0 todas · S1 prêmio alto · S2 público concentrado · S3 grade difícil · S4 S1∩S2 · S5 S1∩S3 · S6 S2∩S3 · S7 S1∩S2∩S3.
+"Alto/concentrado/difícil" = terço de cima, com os cortes calculados SÓ nas rodadas de treino (Suécia: prêmio alto
+é o indicador de acumulou).
+
+## Treino e teste
+- Rodadas em ordem de tempo: 60% iniciais = treino, 40% finais = teste (em cada base).
+- No treino escolhe-se o segmento de maior retorno realizado, entre os que têm ≥ 15 rodadas de treino.
+- No teste mede-se esse segmento: retorno realizado, e a diferença para S0 com IC 95% por bootstrap de rodadas.
+- Também reportado: "multiplicador" = retorno do sistema ÷ retorno do apostador médio (o que o prêmio pagou ÷
+  arrecadação) no mesmo conjunto de rodadas.
+
+## Critérios
+- **Caminho encontrado:** no teste, o segmento escolhido devolve ≥ 100% nas DUAS bases, e a diferença para S0 tem
+  IC 95% acima de zero em pelo menos uma delas. → a regra da semana passa a usar o segmento (pré-registro de
+  implementação separado, medido ao vivo).
+- **Melhora sem fechar:** diferença para S0 com IC acima de zero, mas retorno < 100%. → o segmento vira informação no
+  painel (onde a semana se situa), sem mudar a regra.
+- **Sem caminho:** nenhuma das duas. → o teto fica documentado com números; a regra atual continua.
+- Os outros segmentos no teste são exploratórios (não decidem nada).
