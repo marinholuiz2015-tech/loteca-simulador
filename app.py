@@ -160,6 +160,13 @@ def painel_pagina():
     return _painel_arquivo("index.html", "text/html; charset=utf-8")
 
 
+@app.route("/painel/novo")
+def painel_novo():
+    if not _painel_autorizado():
+        return _painel_pedir_senha()
+    return _painel_arquivo("novo.html", "text/html; charset=utf-8")
+
+
 @app.route("/painel/dados/<nome>")
 def painel_dados(nome):
     if not _painel_autorizado():

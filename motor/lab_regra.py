@@ -301,6 +301,28 @@ def brl(v):
     return ("−" if v < 0 else "") + "R$ " + s
 
 
+def exportar(D, escolhas):
+    """resultado por concurso de cada regra (para o gráfico de saldo acumulado do painel novo)."""
+    import json
+    out = {"concursos": [int(c) for c in D["c"]], "boa": [bool(x) for x in D["ev"][:, CONFIGS.index(("moderado", 2592))] >= 1.0],
+           "regras": {}}
+    for nome, esc in escolhas.items():
+        custo, premio = [], []
+        for t in range(len(D["c"])):
+            g = r = 0.0
+            for k in esc[t]:
+                if k == "min50":
+                    g += 50
+                    r += float(D["realizado"][t][CONFIGS.index(("chance", 200))]) * 0.25
+                else:
+                    g += float(D["custo"][t][k])
+                    r += float(D["realizado"][t][k])
+            custo.append(round(g, 2))
+            premio.append(round(r, 2))
+        out["regras"][nome] = {"custo": custo, "premio": premio}
+    json.dump(out, open(os.path.join(AQUI, "regra_historico.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def main():
     if "--refazer" in sys.argv or not os.path.exists(CACHE):
         conc, _ = carregar()
@@ -311,6 +333,7 @@ def main():
     escolhas, idx = regras(D)
     escolhas["F1. Kelly cheio com cofrinho de R$ 200/semana"] = kelly_realizado(D, 1.0)
     escolhas["F2. Kelly 1/4 com cofrinho de R$ 200/semana"] = kelly_realizado(D, 0.25)
+    exportar(D, escolhas)
     md = ["# Fase 2 — a forma mais assertiva de jogar e a meta do Luiz", "",
           f"Pré-registro: `motor/pre_registro.md` (Fase 2). {nC} concursos de teste ({D['c'][0]}–{D['c'][-1]}), tudo aprendido só "
           f"com o passado; {int(D['enquete'].sum())} com enquete do público (os outros com o modelo da massa). Prêmios líquidos "
