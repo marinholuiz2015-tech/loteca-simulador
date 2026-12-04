@@ -158,7 +158,7 @@ def fechamento_no_tempo(conc):
             z = coef[0] + coef[1] * LQ + coef[2] * LP + coef[3] * LQ * LQ + coef[4] * lpool + coef[5] * lpool * LQ
             W = np.exp(z) * x["apostas_prev"]
             pr = np.exp(LP)
-            ev = pr * x["pool_prev"] / (W + 1.0)
+            ev = pr * x["pool_prev"] / (W + 0.5)  # W ≈ ganhadores + 0,5 -> dividido por (ganhadores + 1)
             sel = {"chance": np.argpartition(-LP, K)[:K], "valor": np.argpartition(-ev, K)[:K]}
             ri, vz = indice(x["r"]), viz_idx(x["r"])
             R = x["R"]
@@ -174,7 +174,8 @@ def fechamento_no_tempo(conc):
                               "pop": float(np.exp(LQ[s]).sum()), "w_med": float(np.median(W[s]))}
             linhas.append(item)
             # calibração: ganhadores previstos × reais no resultado, por faixa de popularidade do resultado
-            calib.append((float(LQ[ri]), float(math.log(W[ri] + 0.5)), math.log(R["ganhadores_14"] + 0.5)))
+            # W = exp(previsto de log(ganhadores + 0,5)): compara direto com log(ganhadores + 0,5), sem somar 0,5 de novo
+            calib.append((float(LQ[ri]), float(math.log(W[ri])), math.log(R["ganhadores_14"] + 0.5)))
     return linhas, calib
 
 

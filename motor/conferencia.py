@@ -42,7 +42,10 @@ SAIDA_JSON = os.path.join(RAIZ, "docs", "dados", "conferencia.json")
 CAMPOS = ["concurso", "tipo", "versao", "previsao_em_utc", "custo", "p14", "p13", "marcas", "fonte", "congelado_em_utc"]
 TIPOS = [("minima", "Aposta mínima (13 secos + 1 duplo)"), ("simples_200", "Jogo perfeito até R$ 200"),
          ("espalhado_200", "Desdobre espalhado R$ 200"), ("cartela_644", "Cartela 6+4+4"),
-         ("base_4d5t", "Marcas do painel (4 duplos + 5 triplos)")]
+         ("base_4d5t", "Marcas do painel (4 duplos + 5 triplos)"),
+         # lado a lado (H3d, motor/lab_rateio_h3d.md): máxima chance × valor moderado (prêmio menos dividido)
+         ("max14_200", "Máxima chance de 14 — R$ 200"), ("moderado_200", "Valor moderado — R$ 200"),
+         ("max14_2592", "Máxima chance de 14 — R$ 2.592"), ("moderado_2592", "Valor moderado — R$ 2.592")]
 NOME = dict(TIPOS)
 
 
@@ -50,10 +53,14 @@ def txt(sel):
     return ";".join("".join(R[k] for k in sorted(s)) for s in sel)
 
 
-def montar(P):
-    """os jogos indicados para as probabilidades P (14 x 3)."""
+def montar(P, c=None, so=None):
+    """os jogos indicados para as probabilidades P (14 x 3). so = conjunto de tipos (None = todos)."""
     P = np.asarray(P, dtype=float)
     out = {}
+    novos = lado_a_lado(P, c, so)
+    if so is not None and not (set(so) - set(novos)):
+        return novos
+    out.update(novos)
     for tipo, (d, t) in (("minima", (1, 0)), ("cartela_644", (4, 4)), ("base_4d5t", (4, 5))):
         sel = c2.cartela(P, d, t)
         cov = [P[i, list(s)].sum() for i, s in enumerate(sel)]
@@ -65,6 +72,33 @@ def montar(P):
     e = dd.espalhado(P.tolist(), 200)
     out["espalhado_200"] = {"vols": [[{a[j], b[j]} for j in range(14)] for a, b in e["volantes"]],
                             "custo": e["custo"], "p14": e["p14"], "p13": e["p13"]}
+    return out
+
+
+def lado_a_lado(P, c, so=None):
+    """máxima chance de 14 × valor moderado, R$ 200 e R$ 2.592 (pares de combinações -> volantes de 1 duplo)."""
+    out = {}
+    try:
+        import combinacao_ideal as ci
+        import valor_moderado as vm
+    except Exception as e:  # pragma: no cover
+        print("lado a lado indisponivel:", e)
+        return out
+    for v in (200, 2592):
+        for tipo, f in ((f"max14_{v}", lambda v=v: ci.max_14(P.tolist(), v)),
+                        (f"moderado_{v}", lambda v=v: vm.montar(c, P.tolist(), v)["vols"] if c else None)):
+            if so is not None and tipo not in so:
+                continue
+            try:
+                vols = f()
+            except Exception as e:
+                print(f"{tipo}: {e}")
+                continue
+            if not vols:
+                continue
+            p14, p13 = ci.metricas(vols, P.tolist())
+            out[tipo] = {"vols": [[{ci.dig(a, i), ci.dig(b, i)} for i in range(14)] for a, b in vols],
+                         "custo": 4 * len(vols), "p14": p14, "p13": p13}
     return out
 
 
@@ -96,12 +130,15 @@ def ler_indicados():
 
 
 def gravar_indicados(c, prev, fonte):
-    ja = {(r["concurso"], r["previsao_em_utc"]) for r in ler_indicados()}
-    if (str(c), prev["em"]) in ja:
+    ja = {r["tipo"] for r in ler_indicados() if r["concurso"] == str(c) and r["previsao_em_utc"] == prev["em"]}
+    faltam = {t for t, _ in TIPOS} - ja
+    if not faltam:
         return 0
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     linhas = []
-    for tipo, x in montar(prev["P"]).items():
+    for tipo, x in montar(prev["P"], c, None if not ja else faltam).items():
+        if tipo in ja:
+            continue
         linhas.append({"concurso": c, "tipo": tipo, "versao": prev["versao"], "previsao_em_utc": prev["em"],
                        "custo": x["custo"], "p14": round(x["p14"], 6), "p13": round(x["p13"], 6),
                        "marcas": "|".join(txt(v) for v in x["vols"]), "fonte": fonte, "congelado_em_utc": agora})
@@ -173,9 +210,8 @@ def registrar():
 
 def ao_vivo(res, prov, rat):
     reg = ler_registro()
-    congelados = {int(r["concurso"]) for r in ler_indicados()}
-    for c in sorted(reg):  # previsao registrada antes dos jogos e ainda nao congelada (ex.: 1285, 1286)
-        if c in res and c not in congelados:
+    for c in sorted(reg):  # previsao registrada antes dos jogos: congela o que faltar (ex.: 1285, 1286, tipos novos)
+        if c in res:
             gravar_indicados(c, reg[c], "reconstruído da previsão registrada antes dos jogos")
     por = defaultdict(dict)
     for r in ler_indicados():  # a ultima previsao congelada de cada concurso
