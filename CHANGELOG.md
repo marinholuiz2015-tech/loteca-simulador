@@ -1,5 +1,8 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H8: proteção por motivação na montagem — pré-registrado)
+- `motor/lab_protecao.py` → `motor/lab_protecao.md`: jogo com alerta de motivação (sem nada em jogo / luta contra o rebaixamento) deixa de ser seco e vira duplo, trocando com o duplo mais tranquilo (mesmo custo). 82 trocas em concursos antigos: 13 ganhos × 21 perdas (p = 0,94). **Descartada**: nada muda na montagem; o alerta continua aparecendo no painel como informação.
+
 ## Estudo — 04/12/2026 (H7: existe um tipo de semana em que o sistema se paga? — pré-registrado)
 - `motor/lab_tipo_semana.py` → `motor/lab_tipo_semana.md`: 8 tipos de semana (prêmio alto, público concentrado, grade difícil e combinações), escolhidos no treino (60%) e provados no teste (40%), na Loteca (233 semanas) e na Suécia (656 rodadas). **Sem caminho**: o escolhido no treino não se destacou no teste em nenhuma das bases (Loteca 11% × 12% de todas; Suécia 35% × 45%).
 - Leitura complementar: na Loteca o sistema acertou o 14 perto do previsto (7 × 10), mas os 14 caíram em semanas fáceis e pagaram pouco: retorno realizado 9% (esperado 38%), contra ~30% do apostador médio. Nada muda no motor.
