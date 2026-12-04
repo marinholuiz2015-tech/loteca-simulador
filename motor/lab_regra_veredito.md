@@ -11,9 +11,11 @@ Números completos em `motor/lab_regra.md` (`python motor/lab_regra.py`); pré-r
 3. **Jogar só nessas semanas é a única regra com saldo médio positivo** (+R$ 11 mil por ano pelo modelo), mas com
    cauda longa: só 17% de chance de lucro no ano, perda mediana de ~R$ 5 mil e, em 1 de cada 20 anos, ganho de
    ~R$ 98 mil ou mais.
-4. **O modelo ainda promete mais do que entrega nessas semanas:** nas 14 semanas escolhidas esperava R$ 80 mil e
-   vieram R$ 17 mil. Com tão poucos 14, isso pode ser azar — mas o critério pré-registrado de calibração não está
-   atendido. Por isso a regra vai **em prova**, não como certeza.
+4. **Atualização 04/12 (teste H6, `motor/lab_premio_alto.md`): o modelo está calibrado nessas semanas.** Nas 14
+   semanas escolhidas ele esperava R$ 80 mil (93% vindo do 14) e vieram R$ 17 mil, o que tem 48% de chance de acontecer
+   por sorte: esperava ~1,2 catorze e saíram 2, mas em semanas muito divididas (no 1210, 868 ganhadores). Ganhadores
+   do 14 e do 13 calibrados em todas as faixas de prêmio, e também nas rodadas suecas com prêmio acumulado. O
+   resultado é muito concentrado: em 14 semanas boas, a mediana pelo modelo é ~R$ 19 mil, de R$ 170 a R$ 380 mil.
 5. **A meta do Luiz (prêmio toda semana ou > R$ 5 mil todo mês) não é atingível sem perder dinheiro.** Para 50% dos
    meses acima de R$ 5 mil seriam necessários ~R$ 125 mil por mês de aposta (perda mediana de ~R$ 1,8 milhão no
    ano); 80% dos meses não chega nem com R$ 224 mil por mês.
@@ -24,6 +26,6 @@ Números completos em `motor/lab_regra.md` (`python motor/lab_regra.py`); pré-r
 - Concurso 1287 (prêmio estimado R$ 600 mil): retorno esperado 21% → **semana comum**.
 
 ## Próximo passo
-Medir a regra ao vivo (conferência do motor + decisão gravada a cada concurso) e recalibrar o modelo de ganhadores
-nas semanas de prêmio alto, onde ele mais erra. Critério de aceite: depois de 10 semanas boas ao vivo, o recebido
-dentro do intervalo previsto pelo modelo.
+Medir a regra ao vivo (conferência do motor + decisão gravada a cada concurso). Critério de aceite: depois de 10
+semanas boas ao vivo, o recebido dentro do intervalo previsto pelo modelo. O modelo de ganhadores já foi conferido
+nas semanas de prêmio alto (H6, 04/12/2026) e não precisou de ajuste.

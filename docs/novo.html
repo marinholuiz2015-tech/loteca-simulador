@@ -116,7 +116,7 @@ function telaSemana() {
       '<div class="chips"><span class="chip">Prêmio estimado <b>' + brl(DS.premio_estimado) + '</b></span><span class="chip">Retorno esperado <b>' + pc(DS.retorno_esperado_moderado) + '</b> (joga a partir de 100%)</span>' +
       '<span class="chip">Chance de 14 <b>' + pc(DS.acao.p14, 2) + '</b></span><span class="chip">13 ou 14 <b>' + pc(DS.acao.p13, 1) + '</b></span></div>' +
       (DS.volantes_marcas && DS.volantes_marcas.length ? '<button class="btn claro" id="baixarDS">Baixar ' + DS.volantes_marcas.length + ' volantes · ' + brl(DS.acao.valor) + '</button>' : '') +
-      '<div class="aviso">Regra em prova: nas semanas boas do histórico o modelo prometeu mais do que entregou. O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.</div></section>';
+      '<div class="aviso">' + esc(DS.aviso || 'O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.') + '</div></section>';
   }
   h += '<section class="cartao"><h2>Os 14 jogos</h2><div class="sub" style="margin-bottom:8px">Chance de cada resultado pelo motor (odds do mercado). Verde = mandante, cinza = empate, azul = visitante. ⚠ = fato da semana com efeito comprovado contra o favorito.</div>' +
     S.jogos.map(function (j) {

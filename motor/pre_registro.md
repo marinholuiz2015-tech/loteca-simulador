@@ -231,3 +231,33 @@ líquido de IR entrando como mais um ganhador.
 - Critérios para ir ao vivo lado a lado (sem dinheiro a mais): ganhadores previstos (M3) menores que os da máxima
   chance E retorno realizado da redução não menor que o da máxima chance (diferença média ≥ 0 nos dois orçamentos).
   Sem poder para provar ganho na Loteca: a prova continua sendo a base sueca (H4c) mais a conferência ao vivo.
+
+---
+
+# Pré-registro H6 — o modelo de ganhadores nas semanas de prêmio alto (04/12/2026, 11h50)
+
+Escrito antes do teste. Já visto (diagnóstico, registrado aqui por transparência): na Loteca, o resíduo do M3 para os
+ganhadores do 14, no tempo, fica dentro do erro nos quatro quartis de prêmio estimado (quartil de cima, R$ 1,5–12,5
+mi: +0,08 ± 0,29), e as apostas sobem ~25% nessas semanas. A suspeita é que o "prometeu R$ 80 mil, vieram R$ 17 mil"
+da Fase 2 seja sorte (o valor esperado vem quase todo de 14 raros), e não erro do modelo.
+
+## Loteca (`motor/lab_premio_alto.py`, mesma base e montagem da Fase 2: valor moderado R$ 2.592, concursos 1000+)
+- H6a: nas semanas com retorno esperado ≥ 100%, separar o esperado em parte do 14 e parte do 13; número esperado de 14
+  e chance de zero 14; chance, pelo modelo (sorteios independentes por semana), de o total recebido ficar no realizado
+  ou abaixo (valor-p unilateral).
+- H6b (com poder): parte do 13 — recebido × esperado em todas as semanas e no quartil de prêmio mais alto, com o
+  percentil do realizado na distribuição do modelo.
+- H6c: resíduo do log dos ganhadores do 14 e do 13 por quartil de prêmio estimado.
+
+## Base sueca (`coleta/dados/svenska_rodadas.jsonl`, modelo do H4b no tempo)
+- "Prêmio alto" = rodada logo depois de uma rodada do mesmo produto sem ganhador do 13 (o prêmio acumulou), informação
+  conhecida antes. H6d: resíduo dos ganhadores do 13 nessas rodadas × nas outras; acertos de 13 da intermediária
+  esperados × feitos nessas rodadas.
+
+## Critérios e consequências
+- Modelo mantido nas semanas de prêmio alto se: valor-p do H6a ≥ 0,05 E realizado do 13 (H6b) dentro do intervalo de
+  95% do modelo no quartil de cima E resíduos (H6c e H6d) dentro do erro. Aí a regra seletiva continua, com o aviso
+  do painel trocado pelo resultado deste teste.
+- Se falhar: M4 = M3 + indicador de prêmio alto (quartil de cima, aprendido só com o passado), testado do mesmo jeito.
+  Se o M4 também falhar, ou se com ele nenhuma semana passar de 100%, a regra seletiva sai do painel como
+  recomendação e fica só em observação.

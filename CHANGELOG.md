@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H6: modelo de ganhadores nas semanas de prêmio alto, pré-registrado)
+- `motor/lab_premio_alto.py` → `motor/lab_premio_alto.md`: o "R$ 80 mil prometidos × R$ 17 mil recebidos" das 14 semanas boas da Fase 2 cabe na sorte (chance de 48%): 93% do esperado vem do 14; esperava ~1,2 catorze e saíram 2, em semanas muito divididas. Ganhadores do 14 e do 13 calibrados nas quatro faixas de prêmio da Loteca e nas rodadas suecas com prêmio acumulado; prêmio do 13 calibrado no quartil de prêmio alto. **Modelo mantido, sem ajuste.**
+- Decisão da semana: o aviso "regra em prova, o modelo prometeu mais do que entregou" foi trocado pelo resultado do teste, com a faixa provável (14 semanas boas: mediana ~R$ 19 mil, de R$ 170 a R$ 380 mil). O texto vem de `motor/lab_premio_alto.json`.
+
 ## Estudo — 04/12/2026 (H4: loterias externas como banco de prova, pré-registrado)
 - `coleta/svenska.py`: Stryktipset e Europatipset (Svenska Spel) rodada a rodada — distribuição oficial do público, odds, placar e rateio das faixas de 13 a 10 acertos. 776 rodadas (2021–2026) em `coleta/dados/svenska_rodadas.jsonl`; a coleta de terça acrescenta as novas.
 - `motor/lab_externas.py` (H4, 656 rodadas no tempo): o viés do público é o mesmo da Loteca (favorito supermarcado +5 pontos, azarão −2,8; z +59 e −65) e o modelo de ganhadores do tipo M3 fica calibrado. Com o mesmo dinheiro, a redução "contra o público" (linhas com ≥ m resultados fora do favorito do público, perdendo no máximo 20% da chance) ganhou da máxima chance: +6,1% de retorno (IC +0,3% a +13,6%), mesmos 41 treze. A intermediária (+9,5%) e a escolha da rodada pelo retorno esperado (98% × 48%) foram na direção certa, sem prova.
