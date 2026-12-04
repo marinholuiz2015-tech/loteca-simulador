@@ -78,6 +78,8 @@ jobs:
         timeout-minutes: 6
         run: |
           timeout 300 python coleta/resultados_espn.py || echo "resultados de reserva - sem atualizacao"
+          timeout 300 python coleta/rateio_caixa.py || echo "rateio caixa - sem atualizacao"
+          timeout 120 python coleta/rateio_mega.py || echo "rateio de reserva - sem atualizacao"
 
       - name: Assertividade do Lotequeiros
         id: avaliar
@@ -168,6 +170,13 @@ jobs:
         continue-on-error: true
         run: python motor/camada1.py
 
+      - name: Desafiante IA (Opus 5.5 da sua probabilidade; so conferido, nao entra no motor)
+        id: desafiante
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          timeout 420 python coleta/desafiante_ia.py || echo "desafiante IA - sem resposta nesta rodada"
+
       - name: Camada 2 - jogo por valor (rateio)
         id: camada2
         continue-on-error: true
@@ -206,6 +215,8 @@ jobs:
           python motor/rodizio.py || echo "rodizio: sem ajuste nesta rodada"
           timeout 240 python motor/motivacao.py > /dev/null && echo "teste de motivacao pela tabela atualizado (motor/motivacao.md)"
           python motor/camada3.py conferir > /dev/null && echo "placar financeiro conferido (motor/placar_financeiro.md)"
+          python motor/monitor_h1b.py > /dev/null || echo "monitor H1b - sem atualizacao"
+          python motor/desafiante.py > /dev/null || echo "desafiantes - sem atualizacao"
           python motor/pilares.py --placar || echo "placar por pilar: sem dados"
           timeout 180 python coleta/pesquisa/fechamento.py > /dev/null && echo "odd de quinta x fechamento atualizado (motor/fechamento.md)"
 
@@ -214,7 +225,7 @@ jobs:
           git config user.name "loteca-coleta-bot"
           git config user.email "actions@github.com"
           # adiciona so o que existe: um caminho ausente faria o "git add" inteiro falhar e nada seria gravado
-          for p in data/historico_cef.json coleta/dados/*.csv coleta/dados/*.txt coleta/ocr/arena_ocr.jsonl motor/saida motor/registro_previsoes.csv motor/placar.md motor/kpis.md motor/kpis_modelo.json motor/nuances.json motor/nuances.md motor/confronto_sites.md motor/sinal_especialista.md motor/motivacao.md motor/motivacao.json motor/fechamento.md motor/apostas motor/camada3_historico.csv motor/camada3_config.json motor/placar_financeiro.md motor/conferencia.md motor/rodizio.json motor/historico_desdobre.csv motor/pilares_registro.csv motor/chancedegol_teste.md motor/lab_sabado.md docs/dados; do
+          for p in data/historico_cef.json coleta/dados/*.csv coleta/dados/*.txt coleta/ocr/arena_ocr.jsonl motor/saida motor/registro_previsoes.csv motor/placar.md motor/kpis.md motor/kpis_modelo.json motor/nuances.json motor/nuances.md motor/confronto_sites.md motor/sinal_especialista.md motor/motivacao.md motor/motivacao.json motor/fechamento.md motor/apostas motor/camada3_historico.csv motor/camada3_config.json motor/placar_financeiro.md motor/conferencia.md motor/monitor_h1b.md motor/desafiante.md motor/rodizio.json motor/historico_desdobre.csv motor/pilares_registro.csv motor/chancedegol_teste.md motor/lab_sabado.md docs/dados; do
             if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
           done
           git diff --cached --quiet && exit 0
