@@ -1,0 +1,55 @@
+# Pré-registro — ineficiências da Loteca (03/12/2026)
+
+Escrito **antes** de olhar qualquer resultado dos testes abaixo. Só foram usados, para o cálculo de poder, os
+tamanhos das amostras (quantos jogos por grupo), nunca os resultados. Qualquer mudança depois de ver os
+resultados fica registrada como desvio no fim deste arquivo.
+
+## Base comum
+- Jogos com odds de quinta da Arena e resultado oficial: 5.204 jogos, 383 concursos (895–1286).
+- Probabilidade de referência = a do motor: `camada2.prob_mercado` (bet365 sem margem + gama 1,04).
+- Grupo de liga: pela liga do jogo na sentinela (FotMob/ESPN). 4.504 jogos com liga identificada.
+
+## Poder estatístico (efeito mínimo detectável, 80% de poder, 5% bilateral: 2,8 × erro-padrão)
+
+| Grupo | Jogos | Diferença mínima detectável no acerto do favorito |
+|---|---|---|
+| Série A (Brasil) | 1.631 | 3,5 pontos |
+| Série B (Brasil) | 735 | 5,2 pontos |
+| Europa (ligas principais) | 666 | 5,4 pontos |
+| Continentais | 401 | 7,0 pontos |
+| Estaduais e regionais | 395 | 7,0 pontos |
+| Copa do Brasil | 145 | 11,6 pontos |
+| Série C (Brasil) | 127 | 12,4 pontos |
+| Outros / sem liga | 1.104 | 4,2 pontos |
+
+## Hipóteses e prioridade
+
+| # | Hipótese | Magnitude plausível | Dado | Poder | Prioridade |
+|---|---|---|---|---|---|
+| H1 | Eficiência por liquidez: a odd de quinta é menos calibrada em ligas de pouco volume (Série B/C, estaduais, copas), com viés favorito-azarão ou empate mal precificado | 2–5 pontos por faixa | sim (5.204 jogos) | bom na Série A/B e no total; fraco em Série C e Copa do Brasil | **1** |
+| H5 | Efeito de rodada: os resultados de um concurso não são independentes (zebras e empates em série na mesma rodada) | dispersão 1,1–1,3 | sim (383 concursos) | detecta dispersão ≥ 1,23 | **2** |
+| H2 | Movimento quinta → fechamento prevê o resultado além da odd final; dispersão entre casas indica onde proteger | pequeno | parcial (football-data fora do repositório; Odds API só desde nov/2026) | médio | 3 |
+| H3 | Popularidade por combinação (rateio): combinações com chance alta e popularidade baixa pagam mais | grande no dinheiro, raro | parcial (enquete em ~300 concursos) | **sem poder no dinheiro realizado**: ~9 catorzes em 300 concursos; só dá para medir o viés do público jogo a jogo | 4 |
+| H4 | Escolha da semana: prever concursos "fácil + prêmio alto + poucos ganhadores" | grande, raro | sim | sem poder no dinheiro realizado (poucos eventos) | 5 |
+
+## Testes pré-registrados
+
+### H1 — `motor/lab_liquidez.py`
+1. **Descritivo por grupo** (acerto do favorito × prometido; empate × prometido): diferença e valor-p;
+   correção de Benjamini-Hochberg sobre todos os grupos × medidas (FDR 10%).
+2. **Teste no tempo (o que decide)**: recalibração por grupo, `p'_k ∝ p_k^γ · e^{δ·[k=X]}`
+   (γ = viés favorito-azarão, δ = empate), com encolhimento para o global (penalidade quadrática), aprendida
+   só com concursos anteriores em blocos de 20, a partir do concurso 995.
+   Métrica: ganho de log-loss sobre o motor, erro agrupado por concurso. **Sucesso: força > 2 no total e
+   acerto do favorito não pior.** Também RPS e Brier.
+
+### H5 — `motor/lab_rodada.py`
+1. Dispersão dos favoritos que falham por concurso: D = Σ(X−E)² / ΣVar, com X = favoritos que não
+   venceram, E e Var pela distribuição de Poisson-binomial do motor. Valor-p por simulação (10.000 concursos
+   simulados com as mesmas probabilidades, independentes). Mesma coisa para o número de empates.
+2. Correlação dos resíduos entre jogos do mesmo concurso (permutação entre concursos).
+3. Consequência prática: frequência observada de concursos com ≥ 12 e ≤ 6 favoritos × prevista.
+   **Sucesso (dependência real): valor-p < 0,05 na dispersão de favoritos ou de empates, com D ≥ 1,15.**
+
+## Desvios em relação ao pré-registro
+(nenhum até aqui)
