@@ -121,3 +121,42 @@ Escrito antes dos testes. Mesma base do H3 (153 concursos com enquete, odds e ra
   chance de 14 da montagem por chance.
 - Critérios para ir ao vivo (lado a lado, sem dinheiro a mais): M3 calibrado (acima) E retorno esperado (pelo M3)
   da intermediária maior que o da por chance. O dinheiro realizado é relatado, não decide.
+
+---
+
+# Pré-registro Fase 2 — regra semanal de jogo e meta do Luiz (04/12/2026, 00h30)
+
+Escrito antes de rodar. Base: 231 concursos de teste (1000–1284) com odds dos 14 jogos e rateio oficial; tudo
+aprendido só com concursos anteriores. Popularidade: enquete quando existe; senão, modelo da massa pelas odds
+(ajustado só com concursos anteriores ao teste). Ganhadores: modelo M3 (H3d), reaprendido em blocos de 20.
+
+## Sinais conhecidos antes do fechamento
+Prêmio estimado (ou acumulado) do concurso, apostas do concurso anterior, final zero/cinco, dificuldade da grade
+(derrotas esperadas do favorito) e ganhadores previstos pelo M3 para cada combinação.
+
+## Montagens e valores
+Máxima chance (as combinações mais prováveis) e valor moderado (H3d, perda máxima de 20% na chance de 14), em
+R$ 200, 1.000, 2.592, 10.368 e 51.840 por semana; cartela 6+4+4 (R$ 2.592) como referência.
+
+## Regras testadas
+- A. Não jogar.
+- B. R$ 200 toda semana, máxima chance.
+- C. R$ 2.592 toda semana, cartela 6+4+4.
+- D. Seletiva: R$ 2.592 no valor moderado só quando o retorno esperado do 14 pelo modelo for ≥ 100%; senão, nada.
+- E. Seletiva + mínimo: como D, e R$ 50 de máxima chance nas outras semanas.
+- F. Kelly com cofrinho: guarda R$ 200 por semana; cada semana escolhe o valor (0 a 51.840, máxima chance ou
+  valor moderado) que maximiza o crescimento esperado do log do cofrinho (Kelly cheio e Kelly 1/4).
+
+## Medidas
+- Realizado (rateio oficial, IR de 30% acima da isenção, entrando como mais um ganhador): semanas jogadas, gasto,
+  recebido, retorno, % de semanas com prêmio, % de meses (4 concursos) acima de R$ 5.000, prêmio do mês típico
+  (mediana), maior mês, custo mensal. Intervalo por bootstrap de concursos.
+- Pelo modelo (Monte Carlo com resultados sorteados das probabilidades calibradas e ganhadores pelo M3, para o 14
+  e para o 13): as mesmas medidas, chance de lucro em 52 semanas e pior caminho provável (5%).
+- Meta do Luiz (pergunta 6): custo mensal para chegar a 50% e a 80% dos meses acima de R$ 5.000, por montagem.
+
+## Critérios
+- Regra recomendada: a de maior crescimento esperado do cofrinho, desde que o retorno esperado das semanas
+  jogadas seja ≥ 100% e o modelo de ganhadores siga calibrado nas semanas escolhidas.
+- Meta do Luiz atingida se alguma regra tiver ≥ 50% dos meses acima de R$ 5.000 com retorno esperado ≥ 100%.
+  Senão, reportar a regra mais próxima com menor custo e risco.
