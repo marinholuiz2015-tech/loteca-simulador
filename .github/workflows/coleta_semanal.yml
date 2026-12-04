@@ -221,12 +221,7 @@ jobs:
           done
           git diff --cached --quiet && exit 0
           git commit -m "Coleta semanal de fontes (automatico)"
-          for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 10
-          done
-          exit 1
+          bash scripts/push_seguro.sh
 
       - name: Marcar falha se algum passo falhou
         if: steps.guia.outcome == 'failure' || steps.lotequeiros.outcome == 'failure' || steps.caixa.outcome == 'failure' || steps.avaliar.outcome == 'failure' || steps.arena.outcome == 'failure' || steps.vovoteca.outcome == 'failure' || steps.vovoteca_aberto.outcome == 'failure' || steps.massa.outcome == 'failure' || steps.motor.outcome == 'failure' || steps.placar.outcome == 'failure' || steps.sentinela.outcome == 'failure' || steps.sentinela_treino.outcome == 'failure'

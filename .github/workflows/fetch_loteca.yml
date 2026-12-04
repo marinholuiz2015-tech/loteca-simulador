@@ -40,12 +40,14 @@ jobs:
           git config user.name "loteca-cache-bot"
           git config user.email "actions@github.com"
           git add data/cef_cache.json docs/dados/resultados.json
-          git diff --cached --quiet || git commit -m "Atualiza cache Loteca (automatico)"
-          git pull --rebase -X theirs origin main || true
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza cache Loteca (automatico)"
+          bash scripts/push_seguro.sh
 
       - name: Marcar job como falho se a busca da Caixa falhou
         if: steps.fetch.outcome == 'failure'
         run: |
-          echo "A busca na Caixa falhou -- ver o passo 'Buscar dado da Caixa' acima pro status HTTP exato."
-          exit 1
+          # aviso, nao falha: a Caixa bloqueia o GitHub desde 27/11/2026 e a reserva cobre; o alarme diario confere
+          # se o resultado chegou por alguma fonte (scripts/saude.py)
+          echo "::warning::A busca na Caixa falhou (bloqueio do GitHub); resultado e rateio vem da reserva."
+

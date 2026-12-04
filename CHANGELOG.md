@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.23.0 — 04/12/2026 (gravação segura e alarme que distingue bloqueio de falta de dado)
+- `scripts/push_seguro.sh`, usado pelas 7 rotinas que gravam no repositório. Antes, quando duas rotinas gravavam ao mesmo tempo e o conflito não se resolvia sozinho, as tentativas seguintes também falhavam e a rodada inteira se perdia (coleta de quinta, 03/12 23:43 UTC). Agora junta as mudanças e, em conflito de arquivo gerado, fica a versão da rodada atual. Testado com edição simultânea e com apagar × alterar.
+- O bloqueio da Caixa deixa de deixar vermelhas "Baixar histórico completo" e "Atualizar cache" (a reserva cobre): vira aviso. Assim o alarme diário volta a mostrar só problemas novos.
+- Alarme (`scripts/saude.py`): avisa quando o **resultado** (36 h depois do último jogo) ou o **rateio** (60 h) de um concurso encerrado não chegou por nenhuma fonte. A data de vencimento da chave da IA saiu do código para `coleta/dados/chave_ia_vence.txt`.
+
 ## v11.22.0 — 04/12/2026 (rateio de reserva ligado)
 - A Caixa recusa pedidos dos servidores do GitHub desde 27/11, e o rateio parou no 1284. O coletor de reserva `coleta/rateio_mega.py` (Mega Loterias, conferido com a Caixa em 24 concursos: todos os números iguais) existia, mas não estava em nenhuma rotina. Agora roda na conferência de resultados (antes do placar e da conferência), na coleta de quinta (antes das camadas 2 e 3 e da decisão da semana) e no sábado. Também grava o prêmio estimado do concurso aberto (`coleta/dados/premio_estimado.csv`), que a decisão da semana já lia.
 - 1285 e 1286 entraram (1285: sem ganhador do 14, acumulou R$ 1,4 mi; 1286: 1.328 ganhadores do 14). A conferência do motor passa a mostrar os prêmios: no 1286, os jogos de R$ 200 fizeram 13 (R$ 11) e a máxima chance de R$ 2.592 fez 14 (R$ 1.953, prêmio muito dividido).
