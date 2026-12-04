@@ -426,8 +426,8 @@ var MCTODOS = false;
 function abaMotorConf() {
   var el = document.getElementById('motorconf'), C = D.conferencia;
   if (!C) { el.innerHTML = '<div class="card vazio"><b>Conferência ainda não gerada.</b>Aparece na próxima atualização do painel.</div>'; return; }
-  var T = ['minima', 'simples_200', 'espalhado_200', 'cartela_644', 'base_4d5t'];
-  var CUSTO = { minima: 'R$ 4', simples_200: 'até R$ 200', espalhado_200: 'R$ 200', cartela_644: 'R$ 2.592', base_4d5t: 'R$ 7.776' };
+  var T = ['minima', 'simples_200', 'espalhado_200', 'max14_200', 'moderado_200', 'cartela_644', 'max14_2592', 'moderado_2592', 'base_4d5t'];
+  var CUSTO = { minima: 'R$ 4', simples_200: 'até R$ 200', espalhado_200: 'R$ 200', max14_200: 'R$ 200', moderado_200: 'R$ 200', cartela_644: 'R$ 2.592', max14_2592: 'R$ 2.592', moderado_2592: 'R$ 2.592', base_4d5t: 'R$ 7.776' };
   var nomeT = function (t) { return C.tipos[t] || t; };
   var pt = function (p, extra) { return p == null ? '<span class="sub">—</span>' : '<b class="' + (p === 14 ? 'ok' : p >= 13 ? 'ok' : '') + '"' + (p === 14 ? ' style="background:var(--ouro2);padding:0 4px;border-radius:4px"' : '') + '>' + p + '</b>' + (extra || ''); };
   var h = '<div class="card"><h2>Conferência do motor — ao vivo</h2><p class="sub">O jogo que o motor indicou fica <b>congelado</b> no momento da previsão (antes dos jogos) e é conferido aqui com o resultado. Esse é o fato a verificar: não muda depois.</p>' +
@@ -1497,7 +1497,7 @@ function idealHtml(S) {
   var vals = []; I.montagens.forEach(function (m) { if (vals.indexOf(m.valor) < 0) vals.push(m.valor); });
   return '<div class="card"><h2>Combinação ideal — maior chance pelo valor</h2><p class="sub" style="margin-top:-6px">Sem base fixa: entre as 4,8 milhões de combinações possíveis, o motor escolhe as mais prováveis e monta volantes de R$ 4 (1 duplo). ' +
     '<b>Máxima chance de 14</b> = a maior chance de 14 que existe para o dinheiro. <b>Máxima chance de 13 ou 14</b> = espalha para terminar perto do resultado mais vezes. Chances exatas (os 14 jogos são independentes). ' +
-    'Atenção: a montagem de maior chance acerta mais nas semanas "fáceis", em que muita gente também acerta e o prêmio é dividido; no histórico ela fez mais 14 que a 6+4+4 (11 × 9), mas recebeu menos.</p>' +
+    'Atenção: a montagem de maior chance acerta mais nas semanas "fáceis", em que muita gente também acerta e o prêmio é dividido; no histórico ela fez mais 14 que a 6+4+4 (11 × 9), mas recebeu menos. Por isso há também o <b>valor moderado</b>: perde no máximo 20% da chance de 14 e troca as combinações mais jogadas por outras quase tão prováveis e menos jogadas (teste H3d; medido ao vivo, lado a lado, na Conferência do motor).</p>' +
     '<div class="rolagem"><table><thead><tr><th>Valor</th><th>Montagem</th><th>Volantes</th><th>Chance de 14</th><th>Chance de 13 ou 14</th><th></th></tr></thead><tbody>' +
     I.montagens.map(function (m, n) {
       return '<tr><td>' + brl(m.valor) + '</td><td style="text-align:left">' + esc(m.montagem) + '</td><td>' + (m.volantes || 1) + '</td><td><b>' + pc(m.p14, 2) + '</b></td><td>' + pc(m.p13, 1) + '</td><td>' +
@@ -1508,7 +1508,7 @@ function ligaIdeal(el, S) {
   el.querySelectorAll('[data-ideal]').forEach(function (b) {
     b.onclick = function () { var m = S.ideal.montagens[Number(b.dataset.ideal)];
       var txt = m.volantes_marcas.map(function (v) { return v.map(function (x) { return x.toLowerCase().split('').join('.'); }).join(';'); }).join('\n') + '\n';
-      baixar('loteca_' + S.concurso + '_ideal_R' + m.valor + (/13/.test(m.montagem) ? '_13' : '_14') + '.txt', txt); };
+      baixar('loteca_' + S.concurso + '_ideal_R' + m.valor + (/^Valor/.test(m.montagem) ? '_valor' : /13/.test(m.montagem) ? '_13' : '_14') + '.txt', txt); };
   });
 }
 
