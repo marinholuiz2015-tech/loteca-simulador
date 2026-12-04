@@ -52,6 +52,7 @@ jobs:
           python motor/camada3.py conferir > /dev/null || echo "conferencia: sem atualizacao"
           timeout 300 python coleta/rateio_caixa.py || echo "rateio: sem atualizacao nesta rodada"
           python scripts/resultados_painel.py || echo "resultados do painel: sem atualizacao"
+          timeout 240 python motor/conferencia.py > /dev/null || echo "conferencia: sem atualizacao"
           timeout 420 python motor/painel_dados.py || echo "painel: sem atualizacao"
 
       - name: Commitar historico
@@ -59,7 +60,7 @@ jobs:
         run: |
           git config user.name "loteca-cache-bot"
           git config user.email "actions@github.com"
-          for p in data/historico_cef.json coleta/dados/rateio_caixa.csv docs/dados motor/placar.md motor/placar_financeiro.md; do
+          for p in data/historico_cef.json coleta/dados/rateio_caixa.csv docs/dados motor/placar.md motor/placar_financeiro.md motor/conferencia.md motor/apostas; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && exit 0

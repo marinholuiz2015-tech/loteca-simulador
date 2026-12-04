@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.16.0 — 03/12/2026 (Conferência do motor: o fato a verificar)
+- **Jogos indicados congelados** (`motor/conferencia.py registrar`, em toda previsão registrada): aposta mínima, jogo perfeito até R$ 200, desdobre espalhado R$ 200, cartela 6+4+4 e as marcas do painel (4 duplos + 5 triplos) ficam gravados em `motor/apostas/indicados.csv` antes dos jogos (só acrescenta, nunca reescreve). O 1285 e o 1286 foram reconstruídos das previsões registradas antes dos jogos.
+- **Conferência** (`motor/conferencia.py`, depois de cada resultado): pontos de cada jogo indicado, volantes com 13+, prêmio pelo rateio oficial. Mais o **simulado** do mesmo motor em 304 concursos antigos (só odds de antes do jogo): pontos médios, quantas vezes fez 13 e 14, gasto, prêmios líquidos (entrando como mais um ganhador, com IR) e retorno.
+- **Painel › Estudos › Conferência do motor**: ao vivo concurso a concurso + simulado (resumo e tabela de todos os concursos).
+
 ## v11.15.1 — 03/12/2026 (correções da primeira rodada real)
 - **Concurso aberto também pelo Guia da Loteria** (`camada1.concurso_aberto`): a Arena ainda não tinha o 1287 e o motor dizia "1286 já encerrado: nada a prever" — a previsão oficial do 1287 não saía. Agora vale o concurso mais novo entre Arena e Guia (odds da bolsa do Guia como fonte enquanto a Arena não publica). Sentinela, notícias, Cartola e influenciadores usam a mesma regra.
 - **Gravação sem conflito**: a coleta e o histórico gravaram o `historico_cef.json` ao mesmo tempo e a coleta perdeu tudo no `git pull --rebase`. Todos os robôs passam a usar `-X theirs` (fica a versão recém-gerada) e desfazem o rebase antes de tentar de novo.

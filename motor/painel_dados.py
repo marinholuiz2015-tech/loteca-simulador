@@ -281,7 +281,8 @@ def main():
     H = historico()
     dados = {"gerado": __import__("datetime").datetime.now().strftime("%d/%m/%Y %H:%M"), "semana": semana(),
              "historico": H, "aprendizado": aprendizado(H), "sites": sites(), "placar_sites": pls.placar(), "financeiro": financeiro(), "kpis": kpis(),
-             "financeiro_historico": financeiro_historico(H)}
+             "financeiro_historico": financeiro_historico(H),
+             "conferencia": ler_json(os.path.join(RAIZ, "docs", "dados", "conferencia.json"))}
     os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
     sem = dados["semana"]
     if sem and sem.get("desdobre"):
