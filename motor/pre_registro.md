@@ -364,3 +364,59 @@ pesos por grupo de competição com encolhimento para um peso comum.
 ## Critério (dois testes → correção de Bonferroni)
 - Entra no motor a variante com **força ≥ 2,24** e acerto do favorito ≥ o do mercado (mesma regra de ligar de
   `kpis.py`). Se as duas passarem, a de maior força. Senão, nada muda e o resultado vai para o placar de observação.
+
+---
+
+# Protocolo v2 — como as próximas frentes são decididas (04/12/2026, 20h40)
+
+Aprovado pelo Luiz. Vale daqui em diante; não muda nenhum veredito anterior.
+
+1. **Regra gravada antes** (como sempre).
+2. **Teste em escada:** quando uma sessão tem mais de uma ideia, a ordem é gravada antes; cada degrau só é testado
+   se o anterior passar (ou é testado com o modelo antigo, se assim estiver gravado). Cada degrau usa força ≥ 2,
+   sem correção de Bonferroni, porque a escada controla o erro.
+3. **Medida que sai toda semana:** o que decide é uma medida com poder (erro na previsão de ganhadores, log-loss,
+   retorno esperado no modelo calibrado, 13 feitos). O dinheiro realizado vai no relatório só como conferência.
+4. **Cofre:** os concursos a partir do **1287** não entram em nenhum ajuste nem em nenhuma escolha de regra. São a
+   confirmação final.
+5. **Três saídas:** **entra** (força ≥ 2 no histórico e confirmação no cofre, com pelo menos 10 concursos e
+   efeito no mesmo sentido); **sombra** (passou no histórico, cofre ainda curto: roda no painel ao lado da
+   montagem atual, sem dinheiro a mais); **descarta**.
+
+# Pré-registro H9 — índice de torcida por clube (04/12/2026, 20h40)
+
+Escrito antes de rodar. Primeiro degrau da escada H9 → H10 (H10 = montagem pelo retorno do 14 + 13; será testada
+com o modelo de popularidade que sair daqui: o de torcida se H9 ficar em sombra ou entrar, o atual se descartar).
+
+## Ideia
+O público não marca só o favorito; marca o time de massa. Hoje, nos jogos sem enquete, a popularidade vem só da
+odd (`camada2.massa_estimada`: q ∝ p^k · e^{b1 no 1, b2 no 2}). H9 acrescenta um índice por clube.
+
+## Modelos
+- **A (atual):** z = k·log p + (b1, 0, b2); q̂ = softmax(z).
+- **B (torcida):** z = k·log p + (b1 + t[mandante], 0, b2 + t[visitante]); um único índice t por nome de clube
+  (o mesmo em casa e fora), com penalidade L2 λ·Σt². λ escolhido em {1, 3, 10, 30, 100} em cada re-treino por
+  validação interna no tempo (últimos 25% dos concursos do treino) e re-ajuste com o λ escolhido em todo o treino.
+  Clube sem jogo no treino: t = 0. Nomes como na Arena (ATLETICO, BOTAFOGO etc. são ambíguos; fica como está).
+- Ajuste por entropia cruzada com a enquete como rótulo suave (Σ q·log q̂), L-BFGS.
+
+## Degrau 9a — prever a enquete jogo a jogo (portão)
+- Base: jogos com enquete Vovoteca, odds de quinta e resultado (3.702 jogos, 290 concursos), só concursos < 1287.
+- Teste no tempo: blocos de 20 concursos depois dos 40 primeiros; A e B reajustados só com concursos anteriores.
+- Medida: Δ = entropia cruzada(A) − entropia cruzada(B) por jogo; força = média ÷ erro-padrão agrupado por concurso.
+- **Passa se força ≥ 2.** Se não passar: H9 descartada e o 9b não roda.
+
+## Degrau 9b — prever quantos ganham (o que decide)
+- Base: concursos < 1287 com as 14 odds, resultado, rateio e prêmio/apostas do concurso anterior, em que **pelo
+  menos um jogo não tem enquete** (é só aí que A e B diferem). Popularidade de cada jogo: enquete quando existe;
+  senão A ou B (ajustados só com concursos anteriores).
+- Ganhadores: modelo M3 (`lab_rateio_h3d`), coeficientes ajustados só com concursos anteriores de enquete completa;
+  só testa concursos com pelo menos 40 desses no treino.
+- Medida: por concurso, d = média, no 14 e no 13, de [erro²(A) − erro²(B)] do log(ganhadores + 0,5);
+  força = média ÷ erro-padrão.
+- **Passa se força ≥ 2.** O 14 e o 13 separados vão no relatório.
+
+## Saída
+- 9a e 9b passam → **sombra** (o cofre a partir do 1287 ainda não tem 10 concursos com rateio); entra quando o
+  cofre confirmar.
+- Qualquer degrau falha → **descarta**; H10 roda com a popularidade atual.
