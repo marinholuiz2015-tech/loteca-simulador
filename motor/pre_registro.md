@@ -52,4 +52,14 @@ resultados fica registrada como desvio no fim deste arquivo.
    **Sucesso (dependência real): valor-p < 0,05 na dispersão de favoritos ou de empates, com D ≥ 1,15.**
 
 ## Desvios em relação ao pré-registro
-(nenhum até aqui)
+- 03/12/2026, depois dos testes: análise **exploratória** do grupo "Outros / sem liga" (o único com efeito que
+  sobreviveu ao controle de múltiplos testes). Achado: empate subprecificado nos jogos de clubes pequenos que a
+  FotMob não achava (26,1% → 31,1%, 697 jogos, consistente nos três períodos); no tempo, força +0,93 (não passa).
+  Registrado em `motor/lab_liquidez.md` como exploratório.
+
+## Confirmação pré-registrada para os próximos concursos (H1b)
+- Hipótese: em jogo de clube fora da Série A/B do Brasil e das ligas principais da Europa (Série C/D, estaduais
+  do interior, regionais), o empate acontece mais que a odd de quinta promete.
+- Medida: empate prometido × acontecido nesses jogos, a partir do concurso 1287, sem ajuste nenhum.
+- Critério: depois de 300 jogos novos (efeito mínimo detectável ~7 pontos), z > 2 → testar o ajuste de empate
+  no motor pelo framework de KPIs; senão, descartar.
