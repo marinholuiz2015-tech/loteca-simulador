@@ -166,3 +166,68 @@ R$ 200, 1.000, 2.592, 10.368 e 51.840 por semana; cartela 6+4+4 (R$ 2.592) como 
   jogadas seja ≥ 100% e o modelo de ganhadores siga calibrado nas semanas escolhidas.
 - Meta do Luiz atingida se alguma regra tiver ≥ 50% dos meses acima de R$ 5.000 com retorno esperado ≥ 100%.
   Senão, reportar a regra mais próxima com menor custo e risco.
+
+---
+
+# Pré-registro H4 — loterias externas como banco de prova (Svenska Spel) (04/12/2026, 10h40)
+
+Escrito antes de rodar qualquer teste, com a coleta ainda em andamento (só contagem de rodadas). Objetivo: testar
+nas loterias de prognóstico suecas, com amostra muito maior, as mesmas regras de rateio que na Loteca não tinham
+poder estatístico (H3c/H3d e a regra seletiva da Fase 2). Só o que passar lá fora E não piorar na Loteca entra.
+
+## Base
+- Stryktipset (rodadas 4720–4981, ~262) e Europatipset (2051–2630, ~580): 13 jogos 1X2, linha de 1 coroa, prêmios
+  para 13, 12, 11 e 10 acertos. API pública `api.spela.svenskaspel.se` (rodada e rateio).
+- Por jogo: distribuição OFICIAL do público no fechamento (`svenskaFolket`, ref), odds de abertura (`startOdds`),
+  placar final. Por rodada: arrecadação líquida e ganhadores/prêmio de cada faixa.
+- Chance real: odds sem margem pelo método de potência (o mesmo da camada 1). Jogo sem odds ou cancelado: rodada fora.
+- Teste no tempo: rodadas em ordem de fechamento (os dois produtos juntos), blocos de 40 depois das 120 primeiras;
+  tudo aprendido só com rodadas anteriores. Erro e intervalos por bootstrap de rodadas.
+
+## H4a — o viés do público é o mesmo da Loteca?
+- Público − chance por tipo de resultado (favorito mandante, favorito visitante, empate, azarão), erro agrupado por rodada.
+- Sucesso: |z| > 3 e mesmo sinal nos três terços. Replica a Loteca se o favorito mandante for supermarcado e o azarão
+  submarcado.
+
+## H4b — modelo de ganhadores (análogo ao M3)
+- log(ganhadores + 0,5) = f(log arrecadação, popularidade lq, mercado lp, lq², produto), ajustado junto para 13 e
+  12 acertos (as 26 combinações a 1 erro), com indicador de faixa e de produto.
+- Sucesso: resíduo médio do 13 dentro do erro de 95% nas três faixas de popularidade.
+
+## H4c — montagens com o mesmo dinheiro (1.296 linhas por rodada, universo completo de 3^13)
+1. Máxima chance: as 1.296 combinações mais prováveis.
+2. Intermediária (H3d): nota = log(chance) − β·log(ganhadores previstos + 1), maior β com chance de 13 ≥ 80% da máxima.
+3. Redução sueca "contra o público": das combinações em ordem de chance, só as que têm pelo menos m resultados
+   diferentes do favorito do público; maior m com chance de 13 ≥ 80% da máxima (mesmo piso da intermediária).
+- Prêmio realizado: em cada faixa acertada, prêmio da faixa × ganhadores ÷ (ganhadores + 1) (entra como mais um
+  ganhador); faixa sem ganhador usa a fração mediana da arrecadação que essa faixa recebeu nas rodadas anteriores.
+- Medida principal (com poder aqui, porque 10 a 12 acertos pagam com frequência): retorno realizado por coroa;
+  diferença intermediária − máxima e sueca − máxima, intervalo de 95% por bootstrap.
+- Sucesso de uma montagem: diferença > 0 com intervalo de 95% acima de zero.
+
+## H4d — escolher a rodada pelo retorno esperado funciona?
+- Retorno esperado pelo modelo (H4b) da montagem intermediária em cada rodada. Compara o retorno realizado no quartil
+  de maior retorno esperado contra os outros três quartis, e a inclinação realizado × esperado.
+- Sucesso: quartil de cima com retorno realizado maior, intervalo de 95% da diferença acima de zero.
+
+## O que volta para a Loteca
+- H4c com sucesso para a intermediária → o valor moderado passa de "lado a lado" para montagem recomendada nas
+  semanas jogadas. Sucesso para a sueca e ela melhor que a intermediária → entra como montagem nova, testada na
+  base da Loteca (não pode piorar o retorno realizado nem a chance de 14 além do piso).
+- H4d com sucesso → reforça a regra seletiva da Fase 2; fracasso → a regra seletiva fica só em prova, sem destaque.
+
+## Desvio H4 (04/12/2026, 11h15) — registro de transparência
+- Antes da coleta terminar, o teste foi rodado uma vez com 558 rodadas, só para depurar o código. Critérios, base e
+  montagens não mudaram depois disso; o resultado oficial é o da base completa (776 rodadas).
+- 60 rodadas têm jogo adiado/interrompido decidido por sorteio (sem placar final): ficam fora, como "jogo cancelado".
+
+# Pré-registro H4e — a redução "contra o público" na Loteca (04/12/2026, 11h20)
+
+Escrito depois do H4 (a redução ganhou da máxima chance lá fora, sem ganhar da intermediária) e antes de rodar na
+Loteca. Base e medida idênticas ao H3d (`motor/lab_rateio_h3d.py`): 113 concursos no tempo, universo 3^14, prêmio
+líquido de IR entrando como mais um ganhador.
+- Montagem: das combinações em ordem de chance, só as com pelo menos m resultados diferentes do favorito do público
+  (enquete); maior m com chance de 14 ≥ 80% da máxima. Orçamentos R$ 2.592 (1.296 combinações) e R$ 200 (100).
+- Critérios para ir ao vivo lado a lado (sem dinheiro a mais): ganhadores previstos (M3) menores que os da máxima
+  chance E retorno realizado da redução não menor que o da máxima chance (diferença média ≥ 0 nos dois orçamentos).
+  Sem poder para provar ganho na Loteca: a prova continua sendo a base sueca (H4c) mais a conferência ao vivo.

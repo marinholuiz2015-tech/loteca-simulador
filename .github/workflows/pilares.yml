@@ -32,12 +32,16 @@ jobs:
         run: timeout 30m python motor/pilares.py || echo "teste dos pilares falhou nesta rodada"
       - name: Pilares do concurso aberto
         run: timeout 300 python motor/pilares.py --aberto || echo "sem concurso aberto com dados"
+      - name: Loterias externas (Svenska Spel) - coleta e banco de prova H4
+        run: |
+          timeout 20m python coleta/svenska.py || echo "Svenska Spel indisponivel nesta rodada"
+          timeout 30m python motor/lab_externas.py > /dev/null || echo "H4 nao rodou nesta rodada"
       - name: Gravar
         run: |
           git config user.name "loteca-bot"
           git config user.email "loteca-bot@users.noreply.github.com"
           # adiciona so o que existe: um caminho ausente faria o "git add" inteiro falhar e nada seria gravado
-          for p in coleta/dados/fotmob_jogos.csv motor/pilares.md motor/pilares.json motor/pilares_registro.csv docs/dados/pilares.json docs/dados/placar_pilares.json; do
+          for p in coleta/dados/fotmob_jogos.csv motor/pilares.md motor/pilares.json motor/pilares_registro.csv docs/dados/pilares.json docs/dados/placar_pilares.json coleta/dados/svenska_rodadas.jsonl motor/lab_externas.md motor/lab_externas.json; do
             if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
           done
           git diff --cached --quiet && exit 0
