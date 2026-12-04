@@ -70,7 +70,8 @@ def semana():
     return {"concurso": c, "jogos": jogos,
             "sabado": ler_json(os.path.join(SAIDA, f"concurso_{c}_sabado.json")),
             "decisao": ler_json(os.path.join(SAIDA, f"concurso_{c}_decisao.json")),
-            "desdobre": ler_json(os.path.join(SAIDA, f"concurso_{c}_desdobre_R200.json"))}
+            "desdobre": ler_json(os.path.join(SAIDA, f"concurso_{c}_desdobre_R200.json")),
+            "ideal": ler_json(os.path.join(SAIDA, f"concurso_{c}_ideal.json"))}
 
 
 def pontos(cart, res):

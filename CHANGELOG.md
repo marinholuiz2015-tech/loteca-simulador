@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.18.0 — 03/12/2026 (combinação ideal)
+- `motor/combinacao_ideal.py`: para cada valor (R$ 200, 500, 1.000, 2.592), o conjunto de volantes de R$ 4 de **máxima chance de 14** (as combinações mais prováveis entre as 4,8 milhões, sem base fixa) e o de **máxima chance de 13 ou 14**, com chances exatas e arquivo TXT para o SpeedLoto. Roda na coleta e no sábado; painel › Semana › "Combinação ideal" (com botão de baixar).
+- No 1287: R$ 2.592 → 6,19% de chance de 14 (a 6+4+4 tem 3,73%); R$ 200 → 1,04% (a cartela única tem 0,74%).
+- Histórico (`motor/combinacao_ideal_historico.md`): R$ 2.592 de máxima chance fez 11 catorzes e 51 treze-ou-catorze (6+4+4: 9 e 47), mas recebeu menos (11% × 60%): acerta nas semanas de prêmio dividido. Ganhar dinheiro exige pesar o rateio (próximo estudo).
+
 ## Estudo — 03/12/2026 (ineficiências da Loteca, pré-registrado)
 - `motor/pre_registro.md` (gravado antes dos testes), `motor/lab_liquidez.py` (H1, eficiência por liga), `motor/lab_rodada.py` (H5, dependência dentro do concurso) e o resumo `motor/lab_ineficiencias.md`.
 - H1 não vale (força +0,31): a odd é tão calibrada na Série B e nos estaduais quanto na Série A. H5 não vale: os 14 jogos são independentes (a chance de 14 do motor está certa). Exploratório: empate +5 pontos em jogos de clubes pequenos, em confirmação ao vivo (H1b). Nada muda no motor.
