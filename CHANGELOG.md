@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H7: existe um tipo de semana em que o sistema se paga? — pré-registrado)
+- `motor/lab_tipo_semana.py` → `motor/lab_tipo_semana.md`: 8 tipos de semana (prêmio alto, público concentrado, grade difícil e combinações), escolhidos no treino (60%) e provados no teste (40%), na Loteca (233 semanas) e na Suécia (656 rodadas). **Sem caminho**: o escolhido no treino não se destacou no teste em nenhuma das bases (Loteca 11% × 12% de todas; Suécia 35% × 45%).
+- Leitura complementar: na Loteca o sistema acertou o 14 perto do previsto (7 × 10), mas os 14 caíram em semanas fáceis e pagaram pouco: retorno realizado 9% (esperado 38%), contra ~30% do apostador médio. Nada muda no motor.
+
 ## v11.24.0 — 04/12/2026 (painel enxuto como padrão + banca)
 - `/painel` passa a abrir o painel enxuto (Semana, Ao vivo, Desempenho, Banca, Histórico). O painel antigo, com todas as ferramentas, fica em `/painel/completo` ("Painel completo →"). Links antigos (`#enviar` do Marcador Loteca, `#conferencia`) vão para o painel completo.
 - Aba **Banca** nova: investido, recebido (prêmio líquido de IR, pela cota) e lucro; cada aposta conferida sozinha pelo resultado e pelo rateio (pontos, jogos errados, prêmio, saldo). Usa a mesma banca do servidor (`/painel/api/banca`).
