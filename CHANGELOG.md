@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (frente C: sinais fracos somados com encolhimento — pré-registrado)
+- `motor/lab_encolhimento.py` → `motor/lab_encolhimento.md`: os 17 KPIs medidos somados com encolhimento escolhido só com o passado (C1) e com pesos por grupo de competição (C2), 3.512 jogos no tempo. Força −0,67 e −0,93; Brier, RPS e acerto seletivo iguais aos do mercado. A validação interna escolheu o encolhimento máximo em 20 e 24 de 27 re-treinos: o melhor peso desses sinais é quase zero. **Não entra.**
+- Frente A do prompt de melhoria já estava no ótimo (combinação ideal = combinações mais prováveis) e a B já tinha sido testada (H1, H1b): registrado no pré-registro.
+
 ## v11.26.0 — 04/12/2026 (gaps de dados que travavam o amadurecimento)
 - **Fatos dos jogos encerrados voltaram a entrar** (base dos indicadores e das ideias em observação, parada no 1284 desde a queda da FotMob). `coletar_sentinela.py` testa a FotMob uma vez no início e, fora do ar, vai direto pela ESPN; a altitude reaproveita a dos estádios já conhecidos e não espera quando o Open-Meteo limita; com `SEM_CLIMA=1` o clima fica para o passo próprio. Resultado: 28 jogos (1285 e 1286) em menos de 2 min (antes: 11 em 2,5 min). Agora roda também todo dia na rotina de resultados.
 - **Enquete da massa antes do fechamento:** o coletor reconhece o concurso aberto pelo motor (antes podia gravar a enquete de um concurso encerrado) e aceita a final quando o site não publica parcial; as três rodadas de sábado (até 12h23, a Loteca fecha às 15h) procuram parcial nova antes de refazer a decisão; a decisão usa a parcial mais nova do concurso aberto.
