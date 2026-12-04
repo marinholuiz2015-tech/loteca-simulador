@@ -1,33 +1,33 @@
 # Loteca 1287 — Camada 1 (motor de previsão)
 
-Gerado em 2026-12-04T08:26:01Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
+Gerado em 2026-12-04T11:17:41Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
 
 | Jogo | Confronto | 1 | X | 2 | Favorito | Confiança | Ordem | Classe | Duplo |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | GRÊMIO/RS x PALMEIRAS/SP | 13% | 24% | 62% | 2 | 62% | 5º | SECO | X2 (87%) |
+| 1 | GRÊMIO/RS x PALMEIRAS/SP | 13% | 24% | 62% | 2 | 62% | 6º | SECO | X2 (87%) |
 | 2 | BRENTFORD x MANCHESTER CITY | 28% | 23% | 49% | 2 | 49% | 9º | TRIPLO | X2 (73%) |
-| 3 | BARCELONA x CELTA DE VIGO | 86% | 8% | 6% | 1 | 86% | 1º | SECO | 1X (94%) |
+| 3 | BARCELONA x CELTA DE VIGO | 87% | 8% | 5% | 1 | 87% | 1º | SECO | 1X (95%) |
 | 4 | GENOA x TORINO | 44% | 30% | 26% | 1 | 44% | 12º | DUPLO | 1X (75%) |
-| 5 | OSASUNA x ELCHE FC | 48% | 27% | 25% | 1 | 48% | 11º | DUPLO | 1X (75%) |
+| 5 | OSASUNA x ELCHE FC | 49% | 26% | 25% | 1 | 49% | 10º | DUPLO | 1X (76%) |
 | 6 | EVERTON x FULHAM | 41% | 28% | 31% | 1 | 41% | 13º | TRIPLO | 1X (70%) |
-| 7 | NEW CASTLE x SUNDERLAND | 54% | 25% | 20% | 1 | 54% | 7º | DUPLO | 1X (80%) |
-| 8 | LAZIO x ATALANTA BERGAMAS | 49% | 24% | 27% | 1 | 49% | 10º | TRIPLO | 1X (74%) |
+| 7 | NEW CASTLE x SUNDERLAND | 55% | 25% | 20% | 1 | 55% | 7º | DUPLO | 1X (80%) |
+| 8 | LAZIO x ATALANTA BERGAMAS | 49% | 24% | 27% | 1 | 49% | 11º | TRIPLO | 1X (74%) |
 | 9 | ATHLETIC BILBAO x REAL MADRID | 17% | 19% | 64% | 2 | 64% | 4º | SECO | X2 (83%) |
 | 10 | TOTTENHAM x ARSENAL | 23% | 26% | 51% | 2 | 51% | 8º | DUPLO | X2 (78%) |
 | 11 | JUVENTUS x UDINESE | 70% | 19% | 11% | 1 | 70% | 3º | SECO | 1X (89%) |
 | 12 | GETAFE x VALENCIA CLUB | 38% | 33% | 29% | 1 | 38% | 14º | TRIPLO | 1X (71%) |
 | 13 | MILAN x PARMA | 83% | 11% | 6% | 1 | 83% | 2º | SECO | 1X (94%) |
-| 14 | ATLÉTICO MADRID x REAL BETIS | 61% | 21% | 19% | 1 | 61% | 6º | SECO | 1X (82%) |
+| 14 | ATLÉTICO MADRID x REAL BETIS | 62% | 20% | 18% | 1 | 62% | 5º | SECO | 1X (83%) |
 
 Top 4: jogo 3 (1), jogo 13 (1), jogo 11 (1), jogo 9 (2)
-Top 8: jogo 3 (1), jogo 13 (1), jogo 11 (1), jogo 9 (2), jogo 1 (2), jogo 14 (1), jogo 7 (1), jogo 10 (2)
+Top 8: jogo 3 (1), jogo 13 (1), jogo 11 (1), jogo 9 (2), jogo 14 (1), jogo 1 (2), jogo 7 (1), jogo 10 (2)
 
 ## Alertas de nuance (onde as odds costumam errar)
 
 Nuances confirmadas no período que a busca nunca viu (lista completa: `motor/nuances.md`). Use para escolher o lado do duplo ou subir para triplo.
 
-- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: visitante sem nada em jogo (2º, 1 jogos restantes): no histórico o visitante nessa situação vence menos do que a odd indica (Brasileirão 14% × 20%, Europa 22% × 25%) — favorece duplo 1X; teste no tempo: força +1.8
-- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: mandante na luta contra o rebaixamento (17º, 41 pts, 1 restantes)
+- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: mandante já está livre do rebaixamento (15º, 44 pts)
+- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: os dois sem nada em jogo
 - **Jogo 3** (BARCELONA x CELTA DE VIGO): Rodízio previsto: visitante com 50% de chance de poupar titulares (costume + descanso; mandante 28%) — quando o visitante poupa e o mandante não, o mercado costuma superestimar o visitante; favorece duplo 1X (efeito pequeno, ainda não comprovado no tempo)
 - **Jogo 4** (GENOA x TORINO): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
 - **Jogo 5** (OSASUNA x ELCHE FC): Rodízio previsto: visitante com 50% de chance de poupar titulares (costume + descanso; mandante 27%) — quando o visitante poupa e o mandante não, o mercado costuma superestimar o visitante; favorece duplo 1X (efeito pequeno, ainda não comprovado no tempo)
@@ -60,18 +60,18 @@ Notas positivas favorecem o mandante (no clássico, o empate). Placar completo d
 
 | Jogo | Mandante: desfalque / reservas / crise / retorno | Visitante: desfalque / reservas / crise / retorno | Nota do leitor |
 |---|---|---|---|
-| 1 | 13 / 0 / 2 / 3 (153 manchetes) | 47 / 6 / 0 / 4 (233) | 1 Desfalque confirmado de Piquerez no Palmeiras ajuda o Grêmio, e a permanência na Série A dá alívio ao mandante. Pesam contra o Grêmio a possível punição do STJD e a indefinição de Renato. O foco do Palmeiras no Mundial é um fator incerto, sem indicação de poupança de titulares. |
-| 2 | 5 / 0 / 4 / 0 (240 manchetes) | 6 / 0 / 3 / 0 (169) | 0  |
-| 3 | 17 / 0 / 2 / 3 (333 manchetes) | 1 / 0 / 2 / 0 (111) | 1 O Celta chega em crise, com quatro derrotas seguidas, eliminação na Copa e nova lesão grave, o que favorece o Barcelona em casa. Porém, o rodízio anunciado por Flick e a ausência de Christensen e a dúvida sobre outro zagueiro reduzem parte dessa vantagem, por isso a nota é positiva mas moderada. |
-| 4 | 2 / 0 / 0 / 0 (149 manchetes) | 0 / 0 / 0 / 0 (16) | -1 O mandante perde Colombo (principal atacante, fora da temporada) e Ostigard (zagueiro operado), o que pesa contra. O visitante vive má fase (1 ponto em 5 jogos) e incerteza com a venda do clube, o que atenua parcialmente a desvantagem. Saldo levemente negativo para o Genoa. |
-| 5 | 2 / 0 / 0 / 0 (121 manchetes) | 1 / 0 / 0 / 0 (18) | 1 O mandante chega classificado na Copa, com vitória convincente e sem desfalques apontados. O visitante foi eliminado na Copa, o que lhe deixa mais tempo de preparação, mas tem possíveis ausências por suspensão (Anselmi e Buonanotte, ainda incertas) e clima de polêmica por arbitragem. No conjunto, o  |
-| 6 | 3 / 0 / 0 / 0 (222 manchetes) | 1 / 0 / 0 / 0 (177) | -1 Não há desfalques ou suspensões confirmadas nas manchetes. O Everton vem de derrota em casa para o Aston Villa e tem turbulência fora de campo (venda do clube em negociação), com pressão de Moyes e promessa de reação. O Fulham chega com moral após o empate fora contra o Tottenham e alívio na briga c |
-| 7 | 0 / 0 / 0 / 0 (23 manchetes) | 3 / 0 / 0 / 1 (187) | -1 O Sunderland chega em crise de resultados, com técnico pressionado, possíveis desfalques por lesão e clima interno abalado após derrota com gol no fim. Nenhuma manchete relevante sobre o Newcastle: as notícias sobre 'New Castle' referem-se a cidades, condados e casos locais dos EUA, sem relação com  |
-| 8 | 1 / 0 / 3 / 0 (122 manchetes) | 0 / 0 / 0 / 2 (105) | 1 A Lazio chega em boa fase, na liderança da Serie A, com a volta de Taylor e Tavares ao grupo, enquanto a Atalanta tem dois desfalques confirmados e um atacante em risco. A dúvida de Raspadori e a possível ameaça de bloqueio no mercado pesam um pouco contra o mandante, então o saldo fica em +1. |
-| 9 | 1 / 0 / 0 / 0 (45 manchetes) | 9 / 0 / 1 / 0 (300) | -1 O visitante chega em boa fase, com vitória por 4 a 0 e sequência de resultados positivos, além de possível retorno de Rodrygo. O mandante tem poucas notícias relevantes: classificou-se na Copa e enfrenta episódios de racismo contra os irmãos Williams, que não afetam diretamente o desempenho. Dúvida  |
-| 10 | 2 / 0 / 0 / 0 (195 manchetes) | 11 / 0 / 2 / 0 (300) | 0 Não há desfalques confirmados nem mudanças de técnico ou status na tabela. O mandante tem clima de crítica interna (De Zerbi, gol anulado, revolta da torcida) e a poupança de Maddison não tem impacto confirmado no clássico. O visitante vem de três empates seguidos e pressão por liderança, o que equi |
-| 11 | 13 / 0 / 4 / 4 (263 manchetes) | 1 / 0 / 0 / 0 (49) | -1 A suspensão de Kolo Muani tira o principal finalizador da Juventus para o jogo, o que pesa contra o mandante. O Udinese também perde Piotrowski e está sem atacantes, então a desvantagem para o visitante é parecida, mas o mandante perde um jogador de nível superior. A vitória na Copa e o desgaste de  |
-| 12 | 1 / 0 / 0 / 0 (172 manchetes) | 0 / 0 / 0 / 0 (51) | 1 O mandante foi eliminado da Copa por um time de quarta divisão, com críticas públicas do técnico e menções a problema econômico, o que pesa no moral. Por outro lado, a eliminação libera foco total no Campeonato. O visitante avançou na Copa com vitória convincente e clima positivo, mas tem pendência  |
-| 13 | 4 / 0 / 0 / 2 (259 manchetes) | 1 / 0 / 0 / 2 (85) | 0 Os cinco desfalques do Milan pesam contra, mas a recuperação de Pavlovic e Bartesaghi e a possível volta de Modric compensam. O Parma, na luta contra o rebaixamento, também tem problemas, e a vantagem do mandante já é esperada. Sem mudança relevante em relação ao que se esperava. |
-| 14 | 0 / 0 / 0 / 0 (182 manchetes) | 1 / 0 / 0 / 0 (88) | -1 Não há desfalques confirmados do Atlético nem mudança de técnico. O mandante chega abalado pela derrota para o Barcelona e pelo desgaste público de Simeone, o que pesa levemente contra ele. Do lado do Betis, há distração com a saída de um dirigente e possíveis ausências, mas sem impacto claro e conf |
+| 1 | 12 / 0 / 2 / 2 (158 manchetes) | 49 / 6 / 0 / 4 (233) | 1 O Grêmio já está garantido na Série A, o que tira pressão do time. O Palmeiras perde Piquerez, um desfalque confirmado. Do lado gremista há distração com o caso do Mirassol e a indefinição sobre Renato, que pesam pouco no jogo em si. Ficou um saldo levemente favorável ao mandante. |
+| 2 | 4 / 0 / 5 / 0 (141 manchetes) | 4 / 0 / 3 / 0 (240) | 1 As manchetes não citam desfalques nem poupanças relevantes para nenhum dos lados. O principal fator é a crise extracampo do Manchester City (possível sanção do governo britânico e o caso da curtida contra o técnico), que pode gerar distração e leve desgaste ao visitante. Isso favorece levemente o Br |
+| 3 | 19 / 0 / 3 / 4 (348 manchetes) | 2 / 0 / 2 / 0 (135) | -1 O Barcelona segue líder isolado com seis pontos de vantagem, o que mantém o favoritismo. Porém, há lesão confirmada de Lamine Yamal, dúvidas sobre Christensen e Bernal, possível baixa de uma estrela e rodízio pesado pensando no Manchester City, o que reduz a força do time titular esperada para este  |
+| 4 | 2 / 0 / 0 / 0 (168 manchetes) | 1 / 0 / 0 / 0 (39) | 1 O mandante perde seu principal centroavante (Colombo) e foi eliminado da Copa Itália, o que pesa contra. Porém, o visitante vive crise maior: treinador pressionado com um ponto em cinco jogos, venda do clube, lesão de Cacciamani e derrota para a Lazio. Com mais problemas no Torino, o saldo leva a um |
+| 5 | 2 / 0 / 0 / 0 (114 manchetes) | 0 / 0 / 0 / 0 (15) | 1 O mandante chega em boa fase, com vitória tranquila na Copa. O visitante perdeu a Copa e pode ficar sem dois jogadores, embora a eliminação libere o foco para a Liga. A possível suspensão de Anselmi e Buonanotte ainda não está confirmada, por isso a nota é só levemente favorável ao Osasuna. |
+| 6 | 2 / 0 / 0 / 0 (215 manchetes) | 2 / 0 / 0 / 0 (190) | -1 O Everton vem de derrota em casa para o Aston Villa, está em queda na tabela e com discurso de reação, enquanto o Fulham saiu de um empate fora com gol de Muniz e se distanciou do rebaixamento. Não há lesões confirmadas, suspensões nem indícios de poupança de titulares nas manchetes, então o ajuste  |
+| 7 | 0 / 0 / 0 / 0 (34 manchetes) | 2 / 0 / 0 / 1 (190) | -1 O visitante chega em má fase, com lesões e luta contra o rebaixamento, enquanto o mandante vem de vitória e de pressão para vencer o rival; não há notícia de desfalque confirmado no mandante, por isso a vantagem é moderada. |
+| 8 | 1 / 0 / 3 / 0 (124 manchetes) | 1 / 0 / 0 / 0 (113) | 1 A Lazio aparece como líder e tem apenas uma dúvida relevante (Tavares, com Taylor perto de voltar). A Atalanta chega com duas baixas confirmadas e mais um possível desfalque importante, o que favorece levemente o mandante. |
+| 9 | 1 / 0 / 0 / 0 (41 manchetes) | 4 / 1 / 1 / 1 (221) | 1 Sem grandes desfalques ou crise confirmados no Athletic; o mandante aparece bem físico e com vitórias recentes. O Real Madrid tem Rodrygo fora e Konaté em dúvida, além de uma possível distração com Endrick, mas está em ótima sequência e com elenco reforçado pela renovação de Valverde. O saldo é um l |
+| 10 | 3 / 0 / 0 / 0 (220 manchetes) | 11 / 0 / 2 / 0 (286) | -1 Mandante com momento ruim (empate frustrante com o Fulham, críticas públicas do técnico e torcida, possível ausência de Maddison). O visitante também tem sinais de irregularidade e pressão do título, mas com treinador em evidência e sem desfalques relatados nas manchetes. Efeito líquido levemente ne |
+| 11 | 13 / 0 / 5 / 4 (244 manchetes) | 2 / 0 / 0 / 0 (50) | 1 A suspensão de Kolo Muani tira um atacante titular do mandante, mas o retorno de Milik compensa parte da perda. O visitante fica ainda mais sem opções no ataque com a lesão de Piotrowski, e a vitória recente sobre a Fiorentina dá algum ânimo. No saldo, a Juventus sai levemente melhor em relação ao e |
+| 12 | 1 / 0 / 0 / 0 (170 manchetes) | 0 / 0 / 0 / 0 (63) | —  |
+| 13 | 2 / 0 / 0 / 2 (255 manchetes) | 1 / 0 / 0 / 1 (84) | -1 O Milan tem cinco desfalques no provável onze (manchete mais recente), o que enfraquece o mandante, mas a volta de Pavlovic e Bartesaghi atenua o impacto. O Parma está ameaçado pelo rebaixamento, o que não muda o jogo de forma relevante. Como o Milan já é favorito, a queda fica em -1. |
+| 14 | 0 / 0 / 0 / 0 (181 manchetes) | 0 / 0 / 0 / 0 (81) | -1 O mandante tem desgaste interno (atrito de Simeone com o clube e incerteza sobre seu contrato) e vem de derrota para o Barcelona, o que pesa levemente contra ele. O visitante ganha reforços de volta ao elenco (Firpo, Abde, Antony), mas as notícias sobre o Betis são pouco decisivas. Não há desfalques |
 Jogos com fonte reserva (a Arena não trouxe odd válida): 2 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 3 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 5 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 6 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 7 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 9 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 10 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 12 (odds mais recentes (The Odds API, Pinnacle ou média das casas)), 14 (odds mais recentes (The Odds API, Pinnacle ou média das casas))
