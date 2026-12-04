@@ -44,6 +44,19 @@ def ler_json(arq):
         return None
 
 
+def inicios(c):
+    """horario de inicio (UTC) de cada jogo do concurso, pela ultima coleta da sentinela."""
+    out = {}
+    arq = os.path.join(RAIZ, "coleta", "dados", "sentinela_aberto.csv")
+    try:
+        for r in csv.DictReader(open(arq, encoding="utf-8")):
+            if r.get("concurso") == str(c) and r.get("inicio_utc"):
+                out[int(r["jogo"])] = r["inicio_utc"]
+    except Exception:
+        pass
+    return out
+
+
 def semana():
     feitos = sorted(int(os.path.basename(a)[9:-4]) for a in glob.glob(os.path.join(SAIDA, "concurso_*.csv"))
                     if os.path.basename(a)[9:-4].isdigit())
@@ -61,6 +74,9 @@ def semana():
               "p": [round(float(r["p1"]), 4), round(float(r["px"]), 4), round(float(r["p2"]), 4)],
               "favorito": r.get("favorito"), "classe": r.get("classe"), "duplo": duplo_regra(r),
               "alertas": alertas.get(int(r["jogo"]), [])} for r in linhas]
+    ini = inicios(c)  # horario de cada jogo (o Diario do Luiz so aceita anotacao antes do inicio)
+    for j in jogos:
+        j["inicio_utc"] = ini.get(j["jogo"])
     try:  # ficha de cada jogo: camadas do mapa mental, score 0-100 e confianca A-E
         fi = fch.fichas(c, jogos)
         for j in jogos:
@@ -285,7 +301,8 @@ def main():
              "historico": H, "aprendizado": aprendizado(H), "sites": sites(), "placar_sites": pls.placar(), "financeiro": financeiro(), "kpis": kpis(),
              "financeiro_historico": financeiro_historico(H),
              "conferencia": ler_json(os.path.join(RAIZ, "docs", "dados", "conferencia.json")),
-             "regra": ler_json(os.path.join(AQUI, "regra_historico.json"))}
+             "regra": ler_json(os.path.join(AQUI, "regra_historico.json")),
+             "observacao": ler_json(os.path.join(AQUI, "observacao.json"))}
     os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
     sem = dados["semana"]
     if sem and sem.get("desdobre"):

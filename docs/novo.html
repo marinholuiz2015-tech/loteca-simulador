@@ -70,6 +70,17 @@ tr.linha{cursor:pointer}tr.linha:hover td{background:#FAFBF9}
 .aviso{background:var(--ouro2);color:#6B4D12;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:12px}
 .heroi .aviso{background:rgba(255,255,255,.12);color:#fff}
 details summary{cursor:pointer;font-weight:700}
+.leit{display:block;font-size:12.5px;color:var(--suave);font-weight:400;margin-top:2px}
+.leit a{color:var(--verde);cursor:pointer;font-weight:600;text-decoration:none}
+.leit b{color:var(--tinta)}
+.ed{background:#FAFBF9;border-radius:12px;padding:12px 14px;margin:2px 0 10px 40px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ed .op{border:1px solid var(--linha);background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.ed .op[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.ed input[type=text]{flex:1;min-width:200px;border:1px solid var(--linha);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+.prog{height:8px;background:var(--linha);border-radius:6px;overflow:hidden;width:140px;display:inline-block;vertical-align:middle}
+.prog i{display:block;height:100%;background:var(--verde)}
+.selo{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--fundo);color:var(--suave)}
+.selo.prom{background:var(--verde2);color:var(--verde)}.selo.ruim{background:var(--vermelho2);color:var(--vermelho)}
 .vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vermelho);margin-right:6px;animation:pis 1.2s infinite}
 @keyframes pis{50%{opacity:.25}}
 </style>
@@ -81,6 +92,7 @@ details summary{cursor:pointer;font-weight:700}
     <button role="tab" data-t="semana" aria-selected="true">Semana</button>
     <button role="tab" data-t="vivo" aria-selected="false">Ao vivo</button>
     <button role="tab" data-t="desempenho" aria-selected="false">Desempenho</button>
+    <button role="tab" data-t="diario" aria-selected="false">Diário</button>
     <button role="tab" data-t="banca" aria-selected="false">Banca</button>
     <button role="tab" data-t="historico" aria-selected="false">Histórico</button>
     <a href="completo">Painel completo →</a>
@@ -91,7 +103,7 @@ details summary{cursor:pointer;font-weight:700}
 // links antigos que pertencem ao painel completo (o Marcador Loteca abre /painel/#enviar para puxar os volantes)
 if (['#enviar', '#conferencia'].indexOf(location.hash) >= 0) location.replace('completo' + location.hash);
 var D = null, V = null, TELA = 'semana', GR = {}, H_FILTRO = 'todos', H_BUSCA = '', H_ABERTO = null, H_LIM = 30, D_TIPO = 'cartela_644';
-var R = '1X2', RES = null, BANCA = { lista: null, erro: '' }, ISENCAO = 2428.80, IR = 0.30;
+var R = '1X2', RES = null, BANCA = { lista: null, erro: '' }, DIARIO = { lista: null, erro: '' }, DI_ABERTO = null, DI_ED = null, ISENCAO = 2428.80, IR = 0.30;
 var TIPOS = { minima: 'Aposta mínima (R$ 4)', simples_200: 'Jogo perfeito até R$ 200', espalhado_200: 'Desdobre R$ 200', cartela_644: 'Cartela 6+4+4 (R$ 2.592)', base_4d5t: '4 duplos + 5 triplos (R$ 7.776)' };
 var CUSTO = { minima: 4, simples_200: 162, espalhado_200: 200, cartela_644: 2592, base_4d5t: 7776 };
 var CORES = ['#0F7A55', '#2F5D8A', '#B07D1E', '#B4372B', '#6B4FA0', '#13201A'];
@@ -126,10 +138,10 @@ function telaSemana() {
     S.jogos.map(function (j) {
       var p = j.p, f = p.indexOf(Math.max.apply(null, p)), at = (j.ficha && j.ficha.atencao) || [];
       return '<div class="jogo"><div class="n">' + j.jogo + '</div><div class="t">' + esc(nome(j.mandante)) + ' × ' + esc(nome(j.visitante)) +
-        (at.length ? ' <span class="alerta" title="' + esc(at.join(' · ')) + '">⚠</span>' : '') + '</div>' +
+        (at.length ? ' <span class="alerta" title="' + esc(at.join(' · ')) + '">⚠</span>' : '') + linhaLeitura(S.concurso, j) + '</div>' +
         '<div class="pb"><div class="barra"><i class="b1" style="width:' + 100 * p[0] + '%"></i><i class="bx" style="width:' + 100 * p[1] + '%"></i><i class="b2" style="width:' + 100 * p[2] + '%"></i></div>' +
         '<div class="pcts">' + p.map(function (x, k) { return k === f ? '<b>' + pc(x) + '</b>' : '<span>' + pc(x) + '</span>'; }).join('') + '</div></div>' +
-        '<div class="fav" title="favorito do motor">' + R[f] + '</div></div>';
+        '<div class="fav" title="favorito do motor">' + R[f] + '</div></div>' + (DI_ABERTO === j.jogo ? editorLeitura(S.concurso, j) : '');
     }).join('') + '</section>';
   var I = S.ideal && S.ideal.concurso === S.concurso ? S.ideal : null;
   if (I) {
@@ -143,6 +155,7 @@ function telaSemana() {
 function ligaSemana() {
   var S = D.semana, b = document.getElementById('baixarDS');
   if (b) b.onclick = function () { baixar('loteca_' + S.concurso + '_decisao.txt', txtVol(S.decisao_semana.volantes_marcas)); };
+  ligaLeituras();
   var pg = document.getElementById('pagueiDS');
   if (pg) pg.onclick = function () {
     if (!confirm('Registrar na banca o jogo da decisão do concurso ' + S.concurso + ' (' + brl(S.decisao_semana.acao.valor) + ') como pago?')) return;
@@ -200,7 +213,19 @@ function telaDesempenho() {
   h += '<section class="cartao"><h2>Saldo acumulado se tivesse usado o modelo</h2><div class="sub">Prêmios líquidos menos o que foi apostado, concurso a concurso (rateio oficial). Mostra se a regra se paga.</div><div class="graf" style="height:320px"><canvas id="gsaldo"></canvas></div></section>';
   h += '<div class="grade g2"><section class="cartao"><h2>Prometido × entregue</h2><div class="sub">Quando o motor dá X% ao favorito, ele acerta X%? (calibração)</div><div class="graf"><canvas id="gcal"></canvas></div></section>' +
     '<section class="cartao"><h2>Motor × sites</h2><div class="sub">Pontos por concurso, mesmos jogos e mesma estrutura.</div><div class="graf"><canvas id="gsites"></canvas></div></section></div>';
-  return h;
+  return h + telaObservacao();
+}
+function telaObservacao() {
+  var O = D.observacao; if (!O || !O.ideias) return '';
+  var lim = O.limite || 2;
+  return '<section class="cartao"><h2>Ideias em observação</h2><div class="sub" style="margin-bottom:8px">Tudo o que foi testado e ainda não entrou no motor, medido de novo a cada semana. ' +
+    'A barra mostra quanto falta para a força chegar a ' + String(lim).replace('.', ',') + ' (o critério); quando chega, o próprio teste liga a ideia. Atualizado em ' + esc(String(O.atualizado_utc || '').replace('T', ' ')) + '.</div>' +
+    '<div class="rolagem"><table><thead><tr><th>Ideia</th><th>Grupo</th><th>Força</th><th class="cen">Situação</th><th>Observação</th></tr></thead><tbody>' +
+    O.ideias.map(function (x) {
+      var f = x.forca, sit = x.situacao || '', cls = /passou|promissora|confirmada|ganha/.test(sit) ? 'prom' : (/atrapalha|descartada|sem caminho/.test(sit) ? 'ruim' : '');
+      var bar = f == null ? '<span class="sub">—</span>' : '<span class="prog"><i style="width:' + Math.max(0, Math.min(1, f / lim)) * 100 + '%"></i></span> ' + String(f).replace('.', ',');
+      return '<tr><td><b>' + esc(x.nome) + '</b></td><td class="sub">' + esc(x.grupo) + '</td><td style="white-space:nowrap">' + bar + '</td><td class="cen"><span class="selo ' + cls + '">' + esc(sit) + '</span></td><td class="sub">' + esc(x.nota || '') + (x.jogos ? ' · ' + Number(x.jogos).toLocaleString('pt-BR') + ' jogos' : '') + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
 }
 function ligaDesempenho() {
   var C = D.conferencia; if (!C) return;
@@ -236,6 +261,84 @@ function ligaDesempenho() {
     { label: 'Site', data: grupos.map(function (g) { var x = Sx.filter(function (s) { return s.comparacao === g && !/^Nosso/.test(s.quem); })[0]; return x ? x.pontos : null; }), backgroundColor: '#A9B1AC', borderRadius: 6 },
     { label: 'Motor', data: grupos.map(function (g) { var x = Sx.filter(function (s) { return s.comparacao === g && /^Nosso/.test(s.quem); })[0]; return x ? x.pontos : null; }), backgroundColor: '#0F7A55', borderRadius: 6 }] },
     options: { maintainAspectRatio: false } });
+}
+
+// ---------------------------------------------------------------- DIÁRIO DO LUIZ
+function diarioCarrega() {
+  return fetch('api/diario', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.ok) throw new Error(j.erro || 'falhou'); DIARIO.lista = j.leituras || []; DIARIO.erro = ''; })
+    .catch(function (e) { DIARIO.lista = DIARIO.lista || []; DIARIO.erro = e.message === 'sem_chave' ? 'o servidor está sem a chave para gravar' : 'não consegui ler o diário (' + e.message + ')'; });
+}
+function diarioAcao(obj) {
+  return fetch('api/diario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) })
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.erro || 'falhou'); DIARIO.lista = j.leituras; DI_ABERTO = null; mostrar(); })
+    .catch(function (e) { alert('Não consegui gravar no diário: ' + e.message); });
+}
+function leituraDe(c, n) { return (DIARIO.lista || []).filter(function (x) { return x.concurso === c && x.jogo === n; })[0]; }
+function comecou(j) { return !!(j.inicio_utc && Date.now() >= Date.parse(j.inicio_utc.replace('Z', ':00Z'))); }
+function linhaLeitura(c, j) {
+  if (DIARIO.lista === null) return '';
+  var l = leituraDe(c, j.jogo), trava = comecou(j);
+  if (l) return '<span class="leit">Sua leitura: <b>' + l.palpite + (l.forte ? ' (forte)' : '') + '</b>' + (l.nota ? ' · ' + esc(l.nota) : '') +
+    (trava ? ' · <span title="o jogo já começou">🔒</span>' : ' · <a data-leit="' + j.jogo + '">trocar</a>') + '</span>';
+  return trava ? '' : '<span class="leit"><a data-leit="' + j.jogo + '">+ anotar minha leitura</a></span>';
+}
+function editorLeitura(c, j) {
+  var l = leituraDe(c, j.jogo) || {}, E = DI_ED || { palpite: l.palpite || '', forte: !!l.forte, nota: l.nota || '' };
+  DI_ED = E;
+  return '<div class="ed"><span class="sub">Quem vence?</span>' + R.split('').map(function (k) {
+      return '<button class="op" data-pal="' + k + '" aria-pressed="' + (E.palpite === k) + '">' + k + '</button>'; }).join('') +
+    '<label class="sub"><input type="checkbox" id="diforte"' + (E.forte ? ' checked' : '') + '> tenho certeza (forte)</label>' +
+    '<input type="text" id="dinota" maxlength="280" placeholder="Por quê? Ex.: já é campeão e vai poupar" value="' + esc(E.nota) + '">' +
+    '<button class="btn" id="disalvar">Salvar</button>' + (l.palpite ? '<button class="btn leve" id="diapagar">Apagar</button>' : '') +
+    '<button class="btn leve" id="dicancelar">Cancelar</button></div>';
+}
+function ligaLeituras() {
+  var S = D.semana;
+  document.querySelectorAll('[data-leit]').forEach(function (a) { a.onclick = function () { DI_ABERTO = +a.dataset.leit; DI_ED = null; mostrar(); }; });
+  document.querySelectorAll('[data-pal]').forEach(function (b) { b.onclick = function () { DI_ED.palpite = b.dataset.pal; DI_ED.nota = document.getElementById('dinota').value; DI_ED.forte = document.getElementById('diforte').checked; mostrar(); }; });
+  var sv = document.getElementById('disalvar');
+  if (sv) sv.onclick = function () {
+    if (!DI_ED.palpite) { alert('Escolha 1, X ou 2.'); return; }
+    diarioAcao({ concurso: S.concurso, jogo: DI_ABERTO, palpite: DI_ED.palpite, forte: document.getElementById('diforte').checked, nota: document.getElementById('dinota').value });
+  };
+  var ap = document.getElementById('diapagar'); if (ap) ap.onclick = function () { diarioAcao({ concurso: S.concurso, jogo: DI_ABERTO, acao: 'apagar' }); };
+  var cc = document.getElementById('dicancelar'); if (cc) cc.onclick = function () { DI_ABERTO = null; DI_ED = null; mostrar(); };
+}
+function placarDiario(L) {
+  var g = { todas: { n: 0, a: 0, e: 0, v: 0 }, contra: { n: 0, a: 0, e: 0, v: 0 }, forte: { n: 0, a: 0, e: 0, v: 0 } };
+  L.forEach(function (x) {
+    var r = RES && RES[String(x.concurso)]; if (!r || !r.res || r.res.length !== 14 || !x.p_mercado) return;
+    var k = R.indexOf(x.palpite), p = x.p_mercado[k], ok = r.res[x.jogo - 1] === x.palpite;
+    var fav = x.p_mercado.indexOf(Math.max.apply(null, x.p_mercado)) !== k;
+    [['todas', true], ['contra', fav], ['forte', x.forte]].forEach(function (t) { if (!t[1]) return; var a = g[t[0]]; a.n++; a.a += ok ? 1 : 0; a.e += p; a.v += p * (1 - p); });
+  });
+  return g;
+}
+function telaDiario() {
+  if (DIARIO.lista === null) return '<div class="cartao vazio">Carregando o diário…</div>';
+  var L = DIARIO.lista.slice().sort(function (a, b) { return b.concurso - a.concurso || a.jogo - b.jogo; });
+  var g = placarDiario(L);
+  var cel = function (a, nome, desc) {
+    var z = a.v > 0 ? (a.a - a.e) / Math.sqrt(a.v) : 0;
+    return '<div class="kpi"><span>' + nome + '</span><b>' + (a.n ? a.a + ' de ' + a.n : '—') + '</b><small>' +
+      (a.n ? 'o mercado esperava ' + a.e.toFixed(1).replace('.', ',') + ' · ' + (a.a - a.e >= 0 ? '+' : '') + (a.a - a.e).toFixed(1).replace('.', ',') + (a.n >= 30 ? ' (z ' + z.toFixed(1).replace('.', ',') + ')' : '') : desc) + '</small></div>';
+  };
+  var h = (DIARIO.erro ? '<div class="cartao aviso">Atenção: ' + esc(DIARIO.erro) + '.</div>' : '') +
+    '<section class="cartao"><h2>Diário do Luiz</h2><div class="sub">A sua leitura de cada jogo, anotada antes do início (na aba Semana) e conferida sozinha com o resultado. ' +
+    'A pergunta é se você acerta mais do que o mercado espera, principalmente quando vai <b>contra</b> o favorito. Com umas 100 leituras contra o mercado já dá para saber; o z acima de 2 é sinal de que não é sorte.</div></section>' +
+    '<div class="grade g4" style="margin-bottom:18px">' + cel(g.todas, 'Todas as leituras', 'nenhuma conferida ainda') + cel(g.contra, 'Contra o favorito', 'o que mais interessa') +
+    cel(g.forte, 'Marcadas como forte', 'quando você tem certeza') + '<div class="kpi"><span>Anotadas</span><b>' + L.length + '</b><small>' + (L.length - g.todas.n) + ' aguardando resultado</small></div></div>';
+  h += '<section class="cartao"><h2>Leituras</h2>';
+  if (!L.length) return h + '<div class="vazio">Nenhuma leitura ainda. Na aba Semana, clique em "+ anotar minha leitura" no jogo que quiser.</div></section>';
+  h += '<div class="rolagem"><table><thead><tr><th>Concurso</th><th>Jogo</th><th class="cen">Sua leitura</th><th class="cen">Mercado</th><th>Por quê</th><th class="cen">Deu</th></tr></thead><tbody>' +
+    L.map(function (x) {
+      var r = RES && RES[String(x.concurso)], deu = r && r.res && r.res.length === 14 ? r.res[x.jogo - 1] : null, k = R.indexOf(x.palpite);
+      var pm = x.p_mercado ? pc(x.p_mercado[k]) + ' para o ' + x.palpite : '—';
+      return '<tr><td><b>' + x.concurso + '</b></td><td>' + x.jogo + '. ' + esc(nome(x.mandante)) + ' × ' + esc(nome(x.visitante)) + '</td><td class="cen"><b>' + x.palpite + '</b>' + (x.forte ? ' <span class="selo prom">forte</span>' : '') + '</td>' +
+        '<td class="cen">' + pm + '</td><td>' + esc(x.nota || '') + '</td><td class="cen">' + (deu ? '<b>' + deu + '</b> ' + (deu === x.palpite ? '<span class="ok">✓</span>' : '<span class="erro">✗</span>') : '<span class="sub">aguardando</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+  return h;
 }
 
 // ---------------------------------------------------------------- BANCA
@@ -350,7 +453,7 @@ function ligaHistorico() {
 // ---------------------------------------------------------------- navegação
 function mostrar() {
   var el = document.getElementById('tela');
-  var f = { semana: [telaSemana, ligaSemana], vivo: [telaVivo, null], desempenho: [telaDesempenho, ligaDesempenho], banca: [telaBanca, ligaBanca], historico: [telaHistorico, ligaHistorico] }[TELA];
+  var f = { semana: [telaSemana, ligaSemana], vivo: [telaVivo, null], desempenho: [telaDesempenho, ligaDesempenho], diario: [telaDiario, null], banca: [telaBanca, ligaBanca], historico: [telaHistorico, ligaHistorico] }[TELA];
   try { el.innerHTML = f[0](); if (f[1]) f[1](); } catch (e) { el.innerHTML = '<div class="cartao vazio">Não consegui montar esta tela: ' + esc(e.message) + '</div>'; console.error(e); }
 }
 document.querySelectorAll('nav button').forEach(function (b) {
@@ -358,7 +461,7 @@ document.querySelectorAll('nav button').forEach(function (b) {
 });
 function peloHash() {
   var hs = (location.hash || '').slice(1);
-  if (['semana', 'vivo', 'desempenho', 'banca', 'historico'].indexOf(hs) < 0 || hs === TELA && D) return false;
+  if (['semana', 'vivo', 'desempenho', 'diario', 'banca', 'historico'].indexOf(hs) < 0 || hs === TELA && D) return false;
   TELA = hs; document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === hs); });
   return true;
 }
@@ -371,7 +474,7 @@ fetch('dados/painel.json?t=' + Date.now()).then(function (r) { return r.json(); 
   mostrar();
   var res = fetch('dados/resultados.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (x) { RES = (x && x.concursos) || {}; });
-  return Promise.all([res, bancaCarrega()]).then(function () { if (TELA === 'banca' || TELA === 'semana') mostrar(); return carregaVivo(); });
+  return Promise.all([res, bancaCarrega(), diarioCarrega()]).then(function () { if (['banca', 'semana', 'diario'].indexOf(TELA) >= 0) mostrar(); return carregaVivo(); });
 }).catch(function (e) { document.getElementById('tela').innerHTML = '<div class="cartao vazio">Não consegui carregar os dados: ' + esc(e.message) + '</div>'; });
 setInterval(carregaVivo, 60000);
 </script>

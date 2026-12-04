@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.25.0 — 04/12/2026 (Diário do Luiz + placar das ideias em observação)
+- **Diário do Luiz** (aba Diário; anotação na aba Semana): para cada jogo, a leitura do Luiz (1, X ou 2), se é "forte" e o porquê. Só pode ser anotada, trocada ou apagada **antes do início do jogo** (o servidor recusa depois; horário de cada jogo agora em `painel.json`). Grava em `apostas/diario.json` no ramo `banca`, com a chance que o mercado dava no momento. A aba confere sozinha com o resultado: acertos × o que o mercado esperava, em todas as leituras, nas contra o favorito e nas marcadas como forte, com z a partir de 30 leituras.
+- **Ideias em observação** (aba Desempenho): `motor/observacao.py` junta tudo o que foi testado e não entrou no motor (18 indicadores, motivação, pilares, empate de clube pequeno, nuances, redução sueca, proteção, tipo de semana) com a força mais recente e quanto falta para o critério (2). Atualiza toda semana na coleta, depois dos testes de segunda. Nada aqui muda a previsão.
+- `app.py`: leitura e gravação no ramo `banca` generalizadas (`_ramo_ler`, `_ramo_gravar`); banca inalterada.
+
 ## Estudo — 04/12/2026 (H8: proteção por motivação na montagem — pré-registrado)
 - `motor/lab_protecao.py` → `motor/lab_protecao.md`: jogo com alerta de motivação (sem nada em jogo / luta contra o rebaixamento) deixa de ser seco e vira duplo, trocando com o duplo mais tranquilo (mesmo custo). 82 trocas em concursos antigos: 13 ganhos × 21 perdas (p = 0,94). **Descartada**: nada muda na montagem; o alerta continua aparecendo no painel como informação.
 
