@@ -98,3 +98,8 @@ Acesso com senha: o painel abre em `/painel/` do app do Render (rotas em `app.py
 
 ## Conferência do motor (03/12/2026)
 `motor/conferencia.py registrar` congela os jogos indicados da última previsão do concurso aberto (`motor/apostas/indicados.csv`); `motor/conferencia.py` confere com o resultado (oficial ou provisório) e o rateio, e roda o simulado em todo o histórico → `motor/conferencia.md`, `docs/dados/conferencia.json` e a aba "Conferência do motor" do painel.
+
+## Reservas e desafiantes (04/12/2026)
+- Rateio: Caixa (`coleta/rateio_caixa.py`) → reserva Mega Loterias (`coleta/rateio_mega.py`), mesmos números oficiais.
+- `motor/monitor_h1b.md`: confirmação ao vivo do empate em clubes pequenos (pré-registro H1b).
+- `motor/desafiante.md`: IA (Opus 5.5) e odd de sábado × motor, nos mesmos jogos; regra de entrada: força > 2 em 20+ concursos.

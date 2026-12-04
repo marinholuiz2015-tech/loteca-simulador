@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.20.0 — 04/12/2026 (rateio de reserva, H1b ao vivo, desafiante IA)
+- **Rateio de reserva** (`coleta/rateio_mega.py`): com a Caixa bloqueando o GitHub, ganhadores e prêmios do 14 e do 13, arrecadação, acumulados e prêmio estimado do próximo concurso vêm da página de resultados da Mega Loterias. Conferido com a Caixa em 24 concursos (1261–1284): 0 diferença. Preenche só o que falta em `rateio_caixa.csv` e grava o prêmio estimado do concurso aberto em `premio_estimado.csv` (1287: R$ 600 mil). Destrava a camada 3 (quanto apostar), o valor moderado e o placar financeiro. Roda todo dia e na coleta.
+- **H1b ao vivo** (`motor/monitor_h1b.py`): conta, desde o 1287, o empate em jogos de clubes pequenos contra a previsão registrada — critério pré-registrado em 300 jogos.
+- **Desafiante IA** (`coleta/desafiante_ia.py` + `motor/desafiante.py`): a cada previsão, o Opus 5.5 recebe a chance do motor e os fatos da semana (notícias, Cartola, descanso, forma) e dá a sua probabilidade; o placar compara com o motor nos mesmos jogos (e também a odd de sábado). Só entra no motor com força > 2 em 20+ concursos. Usa a chave ANTHROPIC_API_KEY (vence em 24/12/2026).
+
 ## Estudo — 03/12/2026 (H3, rateio, pré-registrado)
 - `motor/lab_rateio.py` → `motor/lab_rateio.md`. O público marca o mandante favorito +6,5 pontos acima da chance e o azarão −3,1 (z +28 e −19, estável): a ineficiência da Loteca está no público. A enquete prevê os ganhadores do 13 bem além do mercado (força +4,0). O fechamento por valor puro foge demais da massa (chance de 14 de 4,4% para 1,3%) e o modelo de ganhadores ainda não está calibrado nas zebras: não recomendado ainda. Próximo: montagem intermediária + recalibração (H3d). Nada muda no motor.
 
