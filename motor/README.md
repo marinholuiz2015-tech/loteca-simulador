@@ -98,3 +98,13 @@ Acesso com senha: o painel abre em `/painel/` do app do Render (rotas em `app.py
 
 ## Conferência do motor (03/12/2026)
 `motor/conferencia.py registrar` congela os jogos indicados da última previsão do concurso aberto (`motor/apostas/indicados.csv`); `motor/conferencia.py` confere com o resultado (oficial ou provisório) e o rateio, e roda o simulado em todo o histórico → `motor/conferencia.md`, `docs/dados/conferencia.json` e a aba "Conferência do motor" do painel.
+
+## Banco de prova externo — Svenska Spel (H4, 04/12/2026)
+A Loteca tem pouca amostra para provar regras de rateio (~110 concursos com enquete, poucos 14). As loterias suecas
+de prognóstico têm o mesmo formato (1X2, prêmio dividido entre os acertadores) e publicam o que o público marcou.
+- Coleta: `coleta/svenska.py` → `coleta/dados/svenska_rodadas.jsonl` (Stryktipset desde 4720, Europatipset desde 2051;
+  terça, no workflow dos pilares).
+- Teste: `motor/lab_externas.py` → `motor/lab_externas.md` (pré-registro H4). Resultado oficial de 04/12/2026: viés do
+  público igual ao da Loteca; redução "contra o público" ganha da máxima chance lá fora (+6,1%), mas empata na
+  Loteca (`motor/lab_externas_loteca.md`, H4e) e por isso não entrou. A rodada semanal do H4 é acompanhamento: uma
+  mudança de veredito com mais dados vira um pré-registro novo antes de mexer no motor.

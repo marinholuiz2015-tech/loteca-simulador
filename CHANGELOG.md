@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H4: loterias externas como banco de prova, pré-registrado)
+- `coleta/svenska.py`: Stryktipset e Europatipset (Svenska Spel) rodada a rodada — distribuição oficial do público, odds, placar e rateio das faixas de 13 a 10 acertos. 776 rodadas (2021–2026) em `coleta/dados/svenska_rodadas.jsonl`; a coleta de terça acrescenta as novas.
+- `motor/lab_externas.py` (H4, 656 rodadas no tempo): o viés do público é o mesmo da Loteca (favorito supermarcado +5 pontos, azarão −2,8; z +59 e −65) e o modelo de ganhadores do tipo M3 fica calibrado. Com o mesmo dinheiro, a redução "contra o público" (linhas com ≥ m resultados fora do favorito do público, perdendo no máximo 20% da chance) ganhou da máxima chance: +6,1% de retorno (IC +0,3% a +13,6%), mesmos 41 treze. A intermediária (+9,5%) e a escolha da rodada pelo retorno esperado (98% × 48%) foram na direção certa, sem prova.
+- `motor/lab_externas_loteca.py` (H4e): na Loteca a redução empatou com a máxima chance (mesmos 14 e 13; retorno −0,4 e −0,6 ponto, dentro do acaso) → pelo critério pré-registrado **não entra**. Nada muda no motor nem no painel.
+
 ## v11.21.0 — 04/12/2026 (Fase 2: regra semanal e "Decisão da semana")
 - `motor/lab_regra.py` (pré-registrado): 231 concursos, regras A–F e a meta do Luiz. Numa semana comum toda forma de jogar perde (~3% de chance de lucro no ano); só jogar nas ~3 semanas por ano de retorno esperado ≥ 100% (prêmio estimado ~R$ 3,5 mi) tem saldo médio positivo (+R$ 11 mil/ano pelo modelo, 17% de chance de lucro no ano). Nessas semanas o modelo prometeu mais do que entregou (R$ 80 mil × R$ 17 mil): regra em prova. Meta de > R$ 5 mil todo mês: inatingível sem perder (50% dos meses custaria ~R$ 125 mil/mês). Veredito em `motor/lab_regra_veredito.md`.
 - `motor/decisao_semana.py` + card "Decisão da semana" no topo da Semana: semana boa → R$ 2.592 no valor moderado; semana comum → não jogar (no máximo ~R$ 50 na máxima chance). Roda na coleta e no sábado.
