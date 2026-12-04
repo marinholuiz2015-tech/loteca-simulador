@@ -37,6 +37,7 @@ jobs:
         run: |
           timeout 300 python motor/camada1.py || echo "camada 1 - sem atualizacao (fora da janela ou sem dados)"
           timeout 240 python motor/desdobre.py || echo "desdobre - sem atualizacao"
+          timeout 300 python motor/combinacao_ideal.py || echo "combinacao ideal - sem atualizacao"
           timeout 120 python motor/sabado.py || echo "sabado - sem odds novas"
           timeout 60 python motor/lab_sabado.py > motor/lab_sabado.md || true
           timeout 240 python motor/conferencia.py registrar || echo "conferencia - nada congelado"

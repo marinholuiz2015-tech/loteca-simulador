@@ -1491,6 +1491,27 @@ function cartelasSemana(S) {
   return lista;
 }
 
+// ---------------------------------------------------------------- COMBINAÇÃO IDEAL
+function idealHtml(S) {
+  var I = S.ideal; if (!I || !I.montagens || I.concurso !== S.concurso) return '';
+  var vals = []; I.montagens.forEach(function (m) { if (vals.indexOf(m.valor) < 0) vals.push(m.valor); });
+  return '<div class="card"><h2>Combinação ideal — maior chance pelo valor</h2><p class="sub" style="margin-top:-6px">Sem base fixa: entre as 4,8 milhões de combinações possíveis, o motor escolhe as mais prováveis e monta volantes de R$ 4 (1 duplo). ' +
+    '<b>Máxima chance de 14</b> = a maior chance de 14 que existe para o dinheiro. <b>Máxima chance de 13 ou 14</b> = espalha para terminar perto do resultado mais vezes. Chances exatas (os 14 jogos são independentes). ' +
+    'Atenção: a montagem de maior chance acerta mais nas semanas "fáceis", em que muita gente também acerta e o prêmio é dividido; no histórico ela fez mais 14 que a 6+4+4 (11 × 9), mas recebeu menos.</p>' +
+    '<div class="rolagem"><table><thead><tr><th>Valor</th><th>Montagem</th><th>Volantes</th><th>Chance de 14</th><th>Chance de 13 ou 14</th><th></th></tr></thead><tbody>' +
+    I.montagens.map(function (m, n) {
+      return '<tr><td>' + brl(m.valor) + '</td><td style="text-align:left">' + esc(m.montagem) + '</td><td>' + (m.volantes || 1) + '</td><td><b>' + pc(m.p14, 2) + '</b></td><td>' + pc(m.p13, 1) + '</td><td>' +
+        (m.volantes_marcas ? '<button class="btn" data-ideal="' + n + '">Baixar volantes (SpeedLoto)</button>' : (m.cartela ? '<span class="sub" style="font-family:ui-monospace,monospace">' + esc(m.cartela.join(' ')) + '</span>' : '')) + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="sub" style="margin-bottom:0">Previsão ' + esc(I.previsao) + '. O arquivo tem um volante por linha (ex.: 1;2.x;1;...) e abre no SpeedLoto e no Marcador.</p></div>';
+}
+function ligaIdeal(el, S) {
+  el.querySelectorAll('[data-ideal]').forEach(function (b) {
+    b.onclick = function () { var m = S.ideal.montagens[Number(b.dataset.ideal)];
+      var txt = m.volantes_marcas.map(function (v) { return v.map(function (x) { return x.toLowerCase().split('').join('.'); }).join(';'); }).join('\n') + '\n';
+      baixar('loteca_' + S.concurso + '_ideal_R' + m.valor + (/13/.test(m.montagem) ? '_13' : '_14') + '.txt', txt); };
+  });
+}
+
 // ---------------------------------------------------------------- SEMANA
 function fichaHtml(j) {
   var f = j.ficha; if (!f) return '';
@@ -1552,7 +1573,9 @@ function pagSemana() {
         '<td style="width:120px">' + (fi || lm ? '<button class="conf" data-ficha="' + i + '" aria-expanded="false" title="Abrir a ficha do jogo"><i class="' + letra + '">' + letra + '</i><b>' + num + '</b>' + (fi && fi.atencao.length ? '<span class="at">⚠ ' + fi.atencao.length + '</span>' : '') + '</button>' : '') + '</td>' +
         '<td class="pbc" style="width:170px">' + pbar(probsSemana(S)[i]) + '</td><td style="width:100px;text-align:right">' + (simp ? mk(simp[i], null) : '') + '</td></tr>';
     }).join('') + '</tbody></table></div><p class="sub" style="margin-bottom:0">Clique na letra de cada jogo para abrir a ficha. Quer mudar algum jogo? <a href="#" data-ir="p-estudos" data-sub="volante">Montar o seu volante</a>.</p></div>';
+  h += idealHtml(S);
   el.innerHTML = h;
+  ligaIdeal(el, S);
   var cbs = document.getElementById('usasab'); if (cbs) cbs.onchange = function () { SAB = cbs.checked; pagSemana(); };
   el.querySelectorAll('[data-ficha]').forEach(function (b) {
     b.onclick = function () {

@@ -176,6 +176,7 @@ jobs:
           timeout 420 python motor/camada2.py || echo "camada 2 sem dados suficientes nesta rodada"
           timeout 300 python motor/camada3.py || echo "camada 3 sem dados suficientes nesta rodada"
           timeout 240 python motor/desdobre.py || echo "desdobre sem dados nesta rodada"
+          timeout 300 python motor/combinacao_ideal.py || echo "combinacao ideal - sem atualizacao"
           timeout 240 python motor/conferencia.py registrar || echo "conferencia - nada congelado nesta rodada"
           timeout 240 python motor/conferencia.py > /dev/null || echo "conferencia - sem atualizacao"
           timeout 300 python motor/pilares.py --aberto || echo "pilares do concurso aberto: sem dados nesta rodada"
