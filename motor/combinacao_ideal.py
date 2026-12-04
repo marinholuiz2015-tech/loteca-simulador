@@ -184,6 +184,22 @@ def gerar(c, valores):
                                      "p14": p14, "p13": p13, "arquivo": arq,
                                      "volantes_marcas": [txt_volante(par) for par in vols]})
             linhas.append(f"| R$ {v:,} | {nome} | {len(vols)} | {p14:.2%} | {p13:.1%} |".replace(",", "."))
+        try:  # lado a lado (H3d): prêmio menos dividido, perdendo no máximo 20% da chance de 14
+            import valor_moderado as vm
+            mm = vm.montar(c, P, v)
+            nome = (f"Valor moderado (prêmio menos dividido: ~{mm['ganhadores_valor']:,.0f} ganhadores se acertar "
+                    f"× ~{mm['ganhadores_chance']:,.0f} na máxima chance)").replace(",", ".")
+            arq = f"concurso_{c}_ideal_R{v}_valor.txt"
+            with open(os.path.join(SAIDA, arq), "w", encoding="utf-8") as fh:
+                for par in mm["vols"]:
+                    fh.write(";".join(".".join(ch.lower() for ch in m) for m in txt_volante(par)) + "\n")
+            out["montagens"].append({"valor": v, "montagem": nome, "volantes": len(mm["vols"]), "custo": 4 * len(mm["vols"]),
+                                     "p14": mm["p14"], "p13": mm["p13"], "arquivo": arq, "beta": mm["beta"],
+                                     "popularidade": mm["popularidade"],
+                                     "volantes_marcas": [txt_volante(par) for par in mm["vols"]]})
+            linhas.append(f"| R$ {v:,} | {nome} | {len(mm['vols'])} | {mm['p14']:.2%} | {mm['p13']:.1%} |".replace(",", "."))
+        except Exception as e:
+            print("valor moderado indisponivel:", e)
         s = dd.cartela_simples(P, v)
         p14, p13 = cartela_metricas(s["sel"], P)
         linhas.append(f"| R$ {v:,} | Cartela única ({s['estrutura']} — R$ {s['custo']}) | 1 | {p14:.2%} | {p13:.1%} |".replace(",", "."))
