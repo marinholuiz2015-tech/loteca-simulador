@@ -1,5 +1,11 @@
 # CHANGELOG — loteca-simulador
 
+## v11.24.0 — 04/12/2026 (painel enxuto como padrão + banca)
+- `/painel` passa a abrir o painel enxuto (Semana, Ao vivo, Desempenho, Banca, Histórico). O painel antigo, com todas as ferramentas, fica em `/painel/completo` ("Painel completo →"). Links antigos (`#enviar` do Marcador Loteca, `#conferencia`) vão para o painel completo.
+- Aba **Banca** nova: investido, recebido (prêmio líquido de IR, pela cota) e lucro; cada aposta conferida sozinha pelo resultado e pelo rateio (pontos, jogos errados, prêmio, saldo). Usa a mesma banca do servidor (`/painel/api/banca`).
+- Decisão da semana: botão **"Já paguei este jogo"** registra os volantes da decisão na banca como pagos.
+- Decisão do 1287 gerada (não saía desde a pane da Caixa por falta do prêmio estimado; corrigido pelo rateio de reserva): semana comum, retorno esperado 21%.
+
 ## v11.23.0 — 04/12/2026 (gravação segura e alarme que distingue bloqueio de falta de dado)
 - `scripts/push_seguro.sh`, usado pelas 7 rotinas que gravam no repositório. Antes, quando duas rotinas gravavam ao mesmo tempo e o conflito não se resolvia sozinho, as tentativas seguintes também falhavam e a rodada inteira se perdia (coleta de quinta, 03/12 23:43 UTC). Agora junta as mudanças e, em conflito de arquivo gerado, fica a versão da rodada atual. Testado com edição simultânea e com apagar × alterar.
 - O bloqueio da Caixa deixa de deixar vermelhas "Baixar histórico completo" e "Atualizar cache" (a reserva cobre): vira aviso. Assim o alarme diário volta a mostrar só problemas novos.
