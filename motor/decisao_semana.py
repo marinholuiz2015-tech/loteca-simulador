@@ -7,8 +7,9 @@ Regra (a que o estudo deixou de pé, medida ao vivo):
   - Semana comum: não jogar. Se quiser manter a chance, no máximo R$ 50 na máxima chance de 14 (custa ~R$ 2.600
     por ano e quase nunca paga).
 Retorno esperado pelo modelo: prêmios do 14 e do 13 sorteados das probabilidades calibradas, ganhadores pelo M3,
-IR de 30% acima da isenção, entrando como mais um ganhador. ATENÇÃO (lab_regra.md): nas semanas escolhidas o modelo
-prometeu mais do que entregou no histórico (R$ 80 mil × R$ 17 mil em 14 semanas) — a regra está em prova.
+IR de 30% acima da isenção, entrando como mais um ganhador. Teste H6 (motor/lab_premio_alto.md, 04/12/2026): o modelo
+de ganhadores está calibrado nas semanas de prêmio alto (Loteca e base sueca); o "R$ 80 mil prometidos × R$ 17 mil
+recebidos" das 14 semanas escolhidas cabe na sorte (chance de 48%). O resultado é muito concentrado: poucos 14 grandes.
 Saída: motor/saida/concurso_N_decisao_semana.json
 """
 import csv
@@ -30,6 +31,22 @@ import lab_rateio_h3d as h3d  # noqa: E402
 import valor_moderado as vm  # noqa: E402
 
 N_SIM = 4000
+
+
+def aviso_h6():
+    """texto do aviso a partir do teste H6 (motor/lab_premio_alto.json)."""
+    try:
+        h = json.load(open(os.path.join(AQUI, "lab_premio_alto.json"), encoding="utf-8"))
+    except Exception:
+        return "O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco."
+    br = lambda v: f"R$ {v:,.0f}".replace(",", ".")  # noqa: E731
+    return (f"Modelo conferido nas semanas de prêmio alto: nas {h['semanas']} semanas boas do histórico esperava "
+            f"{br(h['esperado'])} e vieram {br(h['recebido'])}, o que cabe na sorte (chance de {h['p_valor']:.0%}). "
+            f"O resultado é muito concentrado: em {h['semanas']} semanas boas o normal é receber perto de "
+            f"{br(h['mediana'])}, mas pode ir de {br(h['faixa_5'])} a {br(h['faixa_95'])}.")
+
+
+AVISO = aviso_h6()
 POTV = np.array(h3.POTV)
 
 
@@ -109,8 +126,7 @@ def main():
            "premio_estimado": pool, "fonte_premio": fonte_pool, "popularidade": fonte_q, "dificuldade": dific,
            "acao": {k: v for k, v in acao.items() if k != "vols"},
            "volantes_marcas": [ci.txt_volante(par) for par in acao["vols"]],
-           "aviso": "Regra em prova: no histórico, nas semanas escolhidas o modelo prometeu R$ 80 mil e vieram R$ 17 mil "
-                    "(14 semanas). O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco."}
+           "aviso": AVISO}
     json.dump(out, open(os.path.join(AQUI, "saida", f"concurso_{c}_decisao_semana.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(texto)
     print(f"prêmio estimado R$ {pool:,.0f} ({fonte_pool}) · dificuldade {dific:.2f} · popularidade: {fonte_q}")

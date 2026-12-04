@@ -108,3 +108,8 @@ de prognóstico têm o mesmo formato (1X2, prêmio dividido entre os acertadores
   público igual ao da Loteca; redução "contra o público" ganha da máxima chance lá fora (+6,1%), mas empata na
   Loteca (`motor/lab_externas_loteca.md`, H4e) e por isso não entrou. A rodada semanal do H4 é acompanhamento: uma
   mudança de veredito com mais dados vira um pré-registro novo antes de mexer no motor.
+
+## Semanas de prêmio alto (H6, 04/12/2026)
+`motor/lab_premio_alto.py` → `motor/lab_premio_alto.md`: o modelo de ganhadores (M3) está calibrado nas semanas de
+prêmio alto, na Loteca e na base sueca. A diferença entre o prometido e o recebido nas semanas boas da Fase 2 cabe na
+sorte. O aviso da "Decisão da semana" é gerado de `motor/lab_premio_alto.json`.
