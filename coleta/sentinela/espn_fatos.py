@@ -122,16 +122,37 @@ def cidade_coord(venue, pegar):
     cidade = end.get("city")
     if not cidade:
         return None
-    d = pegar(f"https://geocoding-api.open-meteo.com/v1/search?name={requests.utils.quote(cidade)}&count=5",
-              f"geo_{E.norm(cidade).replace(' ', '_')}.json") or {}
-    res = d.get("results") or []
     pais = E.norm(end.get("country") or "")
     pais = {"england": "united kingdom", "scotland": "united kingdom", "wales": "united kingdom",
             "northern ireland": "united kingdom", "usa": "united states"}.get(pais, pais)
-    for r in res:  # so aceita a cidade do pais certo (ha "Brentford" no Canada, "Santos" em varios lugares)
-        if pais and E.norm(r.get("country") or "") == pais:
-            return float(r["latitude"]), float(r["longitude"])
-    return None
+    iso = ISO.get(pais, "")
+    q = requests.utils.quote(cidade)
+    res = list((pegar(f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=10",
+                      f"geo_{E.norm(cidade).replace(' ', '_')}_10.json") or {}).get("results") or [])
+    if iso:  # a ESPN escreve a cidade na lingua local ("Milano", "Genova"): busca tambem dentro do pais
+        lang = LINGUA.get(iso, "en")
+        res += (pegar(f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=10&countryCode={iso}&language={lang}",
+                      f"geo_{E.norm(cidade).replace(' ', '_')}_{iso}_{lang}.json") or {}).get("results") or []
+    # so aceita a cidade do pais certo (ha "Brentford" no Canada, "Santos" em varios lugares) e, entre as do pais,
+    # fica com a mais populosa (antes pegava a primeira: "Milano" virava um vilarejo de 42 habitantes na Umbria)
+    ok = [r for r in res if (iso and r.get("country_code") == iso) or (pais and E.norm(r.get("country") or "") == pais)]
+    if not ok:
+        return None
+    r = max(ok, key=lambda r: r.get("population") or 0)
+    return float(r["latitude"]), float(r["longitude"])
+
+
+ISO = {"brazil": "BR", "united kingdom": "GB", "spain": "ES", "italy": "IT", "germany": "DE", "france": "FR",
+       "portugal": "PT", "netherlands": "NL", "argentina": "AR", "belgium": "BE", "turkey": "TR", "united states": "US",
+       "mexico": "MX", "uruguay": "UY", "chile": "CL", "colombia": "CO", "paraguay": "PY", "ecuador": "EC",
+       "peru": "PE", "bolivia": "BO", "venezuela": "VE", "saudi arabia": "SA", "qatar": "QA", "japan": "JP",
+       "switzerland": "CH", "austria": "AT", "greece": "GR", "denmark": "DK", "sweden": "SE", "norway": "NO",
+       "scotland": "GB", "russia": "RU", "ukraine": "UA", "poland": "PL", "croatia": "HR", "serbia": "RS",
+       "czech republic": "CZ", "czechia": "CZ", "canada": "CA", "south korea": "KR", "morocco": "MA"}
+LINGUA = {"BR": "pt", "PT": "pt", "ES": "es", "AR": "es", "MX": "es", "UY": "es", "CL": "es", "CO": "es", "PY": "es",
+          "EC": "es", "PE": "es", "BO": "es", "VE": "es", "IT": "it", "DE": "de", "AT": "de", "CH": "de", "FR": "fr",
+          "BE": "fr", "MA": "fr", "NL": "nl", "TR": "tr", "GR": "el", "DK": "da", "SE": "sv", "NO": "no", "PL": "pl",
+          "HR": "hr", "RS": "sr", "CZ": "cs", "RU": "ru", "UA": "uk", "JP": "ja", "KR": "ko", "SA": "ar", "QA": "ar"}
 
 
 def quando(s):
