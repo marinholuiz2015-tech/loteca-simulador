@@ -1,146 +1,146 @@
 {
  "concurso": 1287,
- "atualizado_utc": "2026-12-04T00:42Z",
+ "atualizado_utc": "2026-12-04T08:33Z",
  "jogos": [
   {
    "jogo": 1,
    "mandante": "GRÊMIO/RS",
    "visitante": "PALMEIRAS/SP",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T19:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401913106"
   },
   {
    "jogo": 2,
    "mandante": "BRENTFORD",
    "visitante": "MANCHESTER CITY",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-05T20:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401879214"
   },
   {
    "jogo": 3,
    "mandante": "BARCELONA",
    "visitante": "CELTA DE VIGO",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-05T20:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401882783"
   },
   {
    "jogo": 4,
    "mandante": "GENOA",
    "visitante": "TORINO",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T11:30Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401875017"
   },
   {
    "jogo": 5,
    "mandante": "OSASUNA",
    "visitante": "ELCHE FC",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T13:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401882781"
   },
   {
    "jogo": 6,
    "mandante": "EVERTON",
    "visitante": "FULHAM",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T14:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401879212"
   },
   {
    "jogo": 7,
    "mandante": "NEW CASTLE",
    "visitante": "SUNDERLAND",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T14:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401878748"
   },
   {
    "jogo": 8,
    "mandante": "LAZIO",
    "visitante": "ATALANTA BERGAMAS",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T14:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401875029"
   },
   {
    "jogo": 9,
    "mandante": "ATHLETIC BILBAO",
    "visitante": "REAL MADRID",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T15:15Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401882785"
   },
   {
    "jogo": 10,
    "mandante": "TOTTENHAM",
    "visitante": "ARSENAL",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T16:30Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401879209"
   },
   {
    "jogo": 11,
    "mandante": "JUVENTUS",
    "visitante": "UDINESE",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T17:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401875006"
   },
   {
    "jogo": 12,
    "mandante": "GETAFE",
    "visitante": "VALENCIA CLUB",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T17:30Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401882782"
   },
   {
    "jogo": 13,
    "mandante": "MILAN",
    "visitante": "PARMA",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T19:45Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401874995"
   },
   {
    "jogo": 14,
    "mandante": "ATLÉTICO MADRID",
    "visitante": "REAL BETIS",
-   "inicio_utc": "",
+   "inicio_utc": "2026-12-06T20:00Z",
    "situacao": "não começou",
    "placar": null,
    "resultado": null,
-   "match_id": ""
+   "match_id": "espn:401882784"
   }
  ]
 }

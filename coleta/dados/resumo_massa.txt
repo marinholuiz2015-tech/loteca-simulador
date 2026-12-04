@@ -1,6 +1,6 @@
-== 3687 jogos com enquete final + odds + resultado (289 concursos) ==
-  acerto do favorito: massa 50.5% | mercado 52.5%
-  Brier: massa 0.6214 | mercado 0.5879 (menor = melhor)
+== 3700 jogos com enquete final + odds + resultado (290 concursos) ==
+  acerto do favorito: massa 50.6% | mercado 52.6%
+  Brier: massa 0.6203 | mercado 0.5872 (menor = melhor)
 
 == Favoritos diferentes: 713 jogos ==
   massa acerta 231 (32%) | mercado acerta 303 (42%)
@@ -8,25 +8,25 @@
 
 == Vies da massa por resultado (diferenca massa - mercado, em pontos) ==
   resultado 1:
-    subvotado >15      165 jogos | massa 20.1% | mercado 39.2% | real 41.2%
-    subvotado 5-15     767 jogos | massa 23.8% | mercado 33.3% | real 31.2%
-    alinhado +-5       894 jogos | massa 39.8% | mercado 39.9% | real 41.6%
-    supervotado 5-15   919 jogos | massa 61.7% | mercado 51.5% | real 54.4%
-    supervotado >15    942 jogos | massa 73.7% | mercado 52.5% | real 52.8%
+    subvotado >15      166 jogos | massa 20.3% | mercado 39.3% | real 41.6%
+    subvotado 5-15     769 jogos | massa 23.9% | mercado 33.3% | real 31.1%
+    alinhado +-5       895 jogos | massa 39.8% | mercado 39.9% | real 41.6%
+    supervotado 5-15   924 jogos | massa 61.8% | mercado 51.6% | real 54.7%
+    supervotado >15    946 jogos | massa 73.7% | mercado 52.5% | real 53.0%
   resultado X:
     subvotado >15       60 jogos | massa  9.3% | mercado 26.8% | real 25.0%
-    subvotado 5-15     977 jogos | massa 16.2% | mercado 25.0% | real 26.2%
-    alinhado +-5      1531 jogos | massa 26.4% | mercado 26.5% | real 26.8%
-    supervotado 5-15   954 jogos | massa 37.5% | mercado 28.5% | real 28.8%
+    subvotado 5-15     981 jogos | massa 16.2% | mercado 25.0% | real 26.2%
+    alinhado +-5      1538 jogos | massa 26.4% | mercado 26.5% | real 26.7%
+    supervotado 5-15   956 jogos | massa 37.5% | mercado 28.5% | real 28.9%
     supervotado >15    165 jogos | massa 47.7% | mercado 28.7% | real 37.6%
   resultado 2:
-    subvotado >15      502 jogos | massa 12.0% | mercado 30.8% | real 27.5%
-    subvotado 5-15    1858 jogos | massa 13.1% | mercado 23.2% | real 21.4%
-    alinhado +-5       745 jogos | massa 28.3% | mercado 29.1% | real 27.4%
-    supervotado 5-15   393 jogos | massa 53.7% | mercado 44.1% | real 45.0%
-    supervotado >15    189 jogos | massa 64.7% | mercado 43.1% | real 39.7%
+    subvotado >15      503 jogos | massa 12.0% | mercado 30.8% | real 27.4%
+    subvotado 5-15    1866 jogos | massa 13.1% | mercado 23.2% | real 21.3%
+    alinhado +-5       747 jogos | massa 28.3% | mercado 29.1% | real 27.4%
+    supervotado 5-15   394 jogos | massa 53.7% | mercado 44.0% | real 44.9%
+    supervotado >15    190 jogos | massa 64.7% | mercado 43.1% | real 39.5%
 
 == Agregado ==
-  coluna 1: massa 49.7% | mercado 44.6% | real 45.5%
-  coluna X: massa 27.3% | mercado 26.7% | real 27.6%
-  coluna 2: massa 23.0% | mercado 28.7% | real 26.9%
+  coluna 1: massa 49.8% | mercado 44.6% | real 45.6%
+  coluna X: massa 27.2% | mercado 26.7% | real 27.6%
+  coluna 2: massa 23.0% | mercado 28.7% | real 26.8%
