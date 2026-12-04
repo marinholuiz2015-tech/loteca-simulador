@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 03/12/2026 (ineficiências da Loteca, pré-registrado)
+- `motor/pre_registro.md` (gravado antes dos testes), `motor/lab_liquidez.py` (H1, eficiência por liga), `motor/lab_rodada.py` (H5, dependência dentro do concurso) e o resumo `motor/lab_ineficiencias.md`.
+- H1 não vale (força +0,31): a odd é tão calibrada na Série B e nos estaduais quanto na Série A. H5 não vale: os 14 jogos são independentes (a chance de 14 do motor está certa). Exploratório: empate +5 pontos em jogos de clubes pequenos, em confirmação ao vivo (H1b). Nada muda no motor.
+
 ## v11.17.0 — 03/12/2026 (odd mais recente perto do jogo)
 - **Perto do jogo, vale a odd mais recente** (`camada1.usar_odd_recente`): até 36 h antes do primeiro jogo e com retrato da The Odds API de menos de 12 h, a probabilidade sai da Pinnacle (ou da média das casas) e não mais da bet365 de quinta. É a única melhoria nos palpites comprovada no histórico (`motor/hora_da_odd.md`, 2.127 jogos): a média do fechamento acerta mais que a bet365 de quinta (força +2,85; nos 106 jogos em que o favorito muda, 42 acertos × 32).
 - **Sábado registra a atualização**: o workflow de sábado (3 rodadas até 12h23) passa a rodar a camada 1 e o desdobre com a odd nova, e o jogo indicado congelado na conferência é o da última odd antes dos jogos.
