@@ -1533,6 +1533,16 @@ function pagSemana() {
   var el = document.getElementById('p-semana'), S = D.semana;
   if (!S) { el.innerHTML = '<div class="card vazio"><b>Nenhum concurso aberto agora.</b>A grade nova aparece aqui assim que a Caixa publicar.</div>'; return; }
   var d = S.decisao, ds = S.desdobre, h = '';
+  var DS = S.decisao_semana;
+  if (DS && DS.concurso === S.concurso) {
+    h += '<div class="faixa' + (DS.boa ? ' jogar' : '') + '"><div><span>Concurso ' + S.concurso + ' · Decisão da semana (regra da Fase 2)</span><h2>' +
+      (DS.boa ? 'Semana boa: jogar ' + brl(DS.acao.valor) + ' no valor moderado' : 'Semana comum: a regra é não jogar') + '</h2><p>' + esc(DS.texto) + '</p>' +
+      '<p class="sub" style="margin:4px 0 0">Prêmio estimado ' + brl(DS.premio_estimado) + ' · retorno esperado do valor moderado ' + pc(DS.retorno_esperado_moderado, 0) +
+      ' (joga a partir de 100%) · ' + esc(DS.popularidade) + '. ' + esc(DS.aviso) + '</p>' +
+      (DS.volantes_marcas && DS.volantes_marcas.length ? '<p style="margin:8px 0 0"><button class="btn' + (DS.boa ? ' pri' : '') + '" id="dsbaixar">Baixar ' +
+        DS.volantes_marcas.length + ' volantes (' + brl(DS.acao.valor) + ', ' + esc(DS.acao.montagem) + ')</button> <span class="sub">chance de 14 ' + pc(DS.acao.p14, 2) + ' · 13 ou 14 ' + pc(DS.acao.p13, 1) + '</span></p>' : '') +
+      '</div></div>';
+  }
   if (d) {
     var jogar = d.apostar > 0;
     h += '<div class="faixa' + (jogar ? ' jogar' : '') + '"><div><span>Concurso ' + S.concurso + '</span><h2>' + (jogar ? 'Jogar ' + brl(d.apostar) + ' nesta semana' : 'Semana para jogar o mínimo') + '</h2><p>' +
@@ -1576,6 +1586,8 @@ function pagSemana() {
   h += idealHtml(S);
   el.innerHTML = h;
   ligaIdeal(el, S);
+  var dsb = document.getElementById('dsbaixar');
+  if (dsb) dsb.onclick = function () { baixar('loteca_' + S.concurso + '_decisao_semana.txt', S.decisao_semana.volantes_marcas.map(function (v) { return v.map(function (x) { return x.toLowerCase().split('').join('.'); }).join(';'); }).join('\n') + '\n'); };
   var cbs = document.getElementById('usasab'); if (cbs) cbs.onchange = function () { SAB = cbs.checked; pagSemana(); };
   el.querySelectorAll('[data-ficha]').forEach(function (b) {
     b.onclick = function () {
