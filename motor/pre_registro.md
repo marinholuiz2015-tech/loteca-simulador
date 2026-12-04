@@ -458,3 +458,9 @@ Então o retorno esperado é **somável por combinação**, e a montagem ótima 
 - Qualquer um falha → **descarta**; a intermediária atual continua.
 - Limite conhecido: o retorno esperado de V é otimista (é o próprio critério que ela maximiza). O critério 1 e o
   realizado são as defesas contra isso.
+
+## Desvio — H10 (04/12/2026, 21h10)
+H10 saiu em sombra pelas regras gravadas. A conferência dos 13 feitos (que o pré-registro mandava reportar) mostrou
+a chance do mercado inflada nas combinações pouco jogadas (H10: 47% dos 13 esperados, força −2,1; intermediária:
+58%, força −2,4). Decisão: a H10 fica em sombra **só no relatório**, sem card no painel, até o teste H11 (corrigir a
+chance das combinações pela popularidade). O veredito gravado não muda.
