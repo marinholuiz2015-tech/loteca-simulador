@@ -36,6 +36,9 @@ jobs:
         run: pip install requests numpy scipy
 
       - name: Baixar concursos da Caixa
+        # a Caixa bloqueia o GitHub desde 27/11/2026; a reserva (ESPN e Mega Loterias) cobre nos passos seguintes.
+        # O alarme diario confere se o resultado e o rateio chegaram por alguma fonte (scripts/saude.py).
+        continue-on-error: true
         env:
           LIMITE: ${{ github.event.inputs.limite }}
         run: python scripts/fetch_historico_cef.py
@@ -66,5 +69,4 @@ jobs:
           done
           git diff --cached --quiet && exit 0
           git commit -m "Atualiza historico completo da Loteca (manual)"
-          git pull --rebase -X theirs origin main
-          git push
+          bash scripts/push_seguro.sh
