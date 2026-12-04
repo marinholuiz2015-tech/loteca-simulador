@@ -230,7 +230,23 @@ def odds_odds_api(grade):
         usar = pin or casas
         if usar:
             out[k] = [float(np.mean([float(r[c]) for r in usar])) for c in ("odd_1", "odd_x", "odd_2")]
+            QUANDO_API[k] = datetime.strptime(ult, "%Y-%m-%dT%H:%M:%SZ")
     return out
+
+
+QUANDO_API = {}  # jogo -> horario (UTC) do retrato da The Odds API usado
+HORAS_ODD_RECENTE = 36  # perto do jogo, a odd mais recente vence a bet365 de quinta (motor/hora_da_odd.md)
+
+
+def usar_odd_recente(k, inicio, agora=None):
+    """Perto do primeiro jogo (<= 36 h) e com retrato da The Odds API de menos de 12 h, vale a odd mais
+    recente (Pinnacle ou media das casas): no historico, a media do fechamento acertou mais que a bet365 de
+    quinta (forca +2,85; nos 106 jogos em que o favorito mudou, 42 acertos x 32)."""
+    if k not in QUANDO_API or inicio is None:
+        return False
+    agora = (agora or datetime.now(timezone.utc)).replace(tzinfo=None)
+    return (inicio - agora).total_seconds() <= HORAS_ODD_RECENTE * 3600 and \
+        (agora - QUANDO_API[k]).total_seconds() <= 12 * 3600
 
 
 def pilares_abertos(concurso):
@@ -286,6 +302,8 @@ def prever(concurso):
         if odds_validas(o):
             odds_guia[int(r["jogo"])] = [float(x) for x in o]  # fica o retrato mais recente (arquivo em ordem)
     odds_api = odds_odds_api(grade)
+    import calendario
+    inicio_conc = calendario.primeiro_jogo(concurso)
     pil = pilares_abertos(concurso)
     if not odds_por_jogo and not odds_guia and not odds_api:
         raise SystemExit(f"Sem odds para o concurso {concurso} (Arena, Guia e The Odds API).")
@@ -300,7 +318,9 @@ def prever(concurso):
     for k in range(1, 15):
         mand, vis = grade.get(k, ("", ""))
         origem = None
-        if k in odds_por_jogo:
+        if k in odds_api and usar_odd_recente(k, inicio_conc):
+            origem = ("odds mais recentes (The Odds API, Pinnacle ou média das casas)", odds_api[k])
+        elif k in odds_por_jogo:
             origem = ("odds bet365 (Arena)", odds_por_jogo[k])
         elif k in odds_guia:
             origem = ("odds da bolsa (Guia da Loteria)", odds_guia[k])

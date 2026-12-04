@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.17.0 — 03/12/2026 (odd mais recente perto do jogo)
+- **Perto do jogo, vale a odd mais recente** (`camada1.usar_odd_recente`): até 36 h antes do primeiro jogo e com retrato da The Odds API de menos de 12 h, a probabilidade sai da Pinnacle (ou da média das casas) e não mais da bet365 de quinta. É a única melhoria nos palpites comprovada no histórico (`motor/hora_da_odd.md`, 2.127 jogos): a média do fechamento acerta mais que a bet365 de quinta (força +2,85; nos 106 jogos em que o favorito muda, 42 acertos × 32).
+- **Sábado registra a atualização**: o workflow de sábado (3 rodadas até 12h23) passa a rodar a camada 1 e o desdobre com a odd nova, e o jogo indicado congelado na conferência é o da última odd antes dos jogos.
+- **Painel monta as cartelas com a odd de sábado por padrão** quando ela existe (dá para desmarcar).
+
 ## v11.16.0 — 03/12/2026 (Conferência do motor: o fato a verificar)
 - **Jogos indicados congelados** (`motor/conferencia.py registrar`, em toda previsão registrada): aposta mínima, jogo perfeito até R$ 200, desdobre espalhado R$ 200, cartela 6+4+4 e as marcas do painel (4 duplos + 5 triplos) ficam gravados em `motor/apostas/indicados.csv` antes dos jogos (só acrescenta, nunca reescreve). O 1285 e o 1286 foram reconstruídos das previsões registradas antes dos jogos.
 - **Conferência** (`motor/conferencia.py`, depois de cada resultado): pontos de cada jogo indicado, volantes com 13+, prêmio pelo rateio oficial. Mais o **simulado** do mesmo motor em 304 concursos antigos (só odds de antes do jogo): pontos médios, quantas vezes fez 13 e 14, gasto, prêmios líquidos (entrando como mais um ganhador, com IR) e retorno.

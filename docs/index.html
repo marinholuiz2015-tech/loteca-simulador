@@ -1473,8 +1473,9 @@ function retornoAprox(d, valor) { // retorno esperado do motor para o orcamento 
   if (!d || !d.orcamentos || !d.orcamentos.length) return null;
   var o = d.orcamentos.slice().sort(function (a, b) { return Math.abs(a.valor - valor) - Math.abs(b.valor - valor); })[0]; return o.retorno;
 }
-var SAB = false; // usar as odds de sabado nas cartelas
-function probsSemana(S) { return (SAB && S.sabado) ? S.sabado.jogos.map(function (j) { return j.p_sabado; }) : S.jogos.map(function (j) { return j.p; }); }
+var SAB = null; // usar as odds de sabado nas cartelas (padrao: sim, quando houver odd nova - a mais recente acerta mais)
+function usaSab(S) { return SAB === null ? !!(S.sabado && S.sabado.com_odd_nova) : SAB; }
+function probsSemana(S) { return (usaSab(S) && S.sabado) ? S.sabado.jogos.map(function (j) { return j.p_sabado; }) : S.jogos.map(function (j) { return j.p; }); }
 function cartelasSemana(S) {
   var P = probsSemana(S), d = S.decisao || {};
   var base = otimo(P, 4, 5); if (!base) return [];
@@ -1539,7 +1540,7 @@ function pagSemana() {
         var f = function (p) { return p.map(function (x) { return pc(x, 0); }).join(' · '); };
         return '<tr><td>' + j.jogo + '</td><td style="text-align:left">' + nomeT(j.mandante) + ' × ' + nomeT(j.visitante) + '</td><td>' + f(j.p_quinta) + '</td><td><b>' + f(j.p_sabado) + '</b></td><td>' + (j.mudou_favorito ? '<span class="at">trocou o favorito</span>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p>Nenhum jogo mudou 4 pontos ou mais desde quinta.</p>') +
-      '<label class="escolha" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="usasab"' + (SAB ? ' checked' : '') + '> Montar as cartelas e as marcas com a odd de sábado</label></div>';
+      '<label class="escolha" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="usasab"' + (usaSab(S) ? ' checked' : '') + '> Montar as cartelas e as marcas com a odd de sábado</label></div>';
   }
   var bs = otimo(probsSemana(S), 4, 5), simp = bs ? bs.sel : null;
   h += '<div class="card"><h2>Os 14 jogos</h2><p class="sub" style="margin-top:-6px">As marcas são as da base das cartelas (4 duplos + 5 triplos nos jogos mais incertos). Letra e número são <b>da marca</b>: A/B = seco (A acerta 65%+), C/D = duplo (C cobre 80%+), E = triplo. Número = chance de a marca acertar. ⚠ = fato contra o favorito cujo indicador tem força comprovada no teste no tempo (os demais ficam só na ficha).</p><div class="rolagem"><table class="jogos"><tbody>' +
