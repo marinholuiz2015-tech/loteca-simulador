@@ -155,6 +155,15 @@ def painel_raiz():
 
 @app.route("/painel/")
 def painel_pagina():
+    # painel enxuto (decisao da semana, ao vivo, desempenho, banca, historico) — 04/12/2026
+    if not _painel_autorizado():
+        return _painel_pedir_senha()
+    return _painel_arquivo("novo.html", "text/html; charset=utf-8")
+
+
+@app.route("/painel/completo")
+def painel_completo():
+    # painel antigo, com todas as ferramentas (volante, filtros, estudos)
     if not _painel_autorizado():
         return _painel_pedir_senha()
     return _painel_arquivo("index.html", "text/html; charset=utf-8")
@@ -162,9 +171,7 @@ def painel_pagina():
 
 @app.route("/painel/novo")
 def painel_novo():
-    if not _painel_autorizado():
-        return _painel_pedir_senha()
-    return _painel_arquivo("novo.html", "text/html; charset=utf-8")
+    return redirect("/painel/", code=302)
 
 
 @app.route("/painel/dados/<nome>")

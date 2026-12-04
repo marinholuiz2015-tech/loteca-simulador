@@ -81,14 +81,17 @@ details summary{cursor:pointer;font-weight:700}
     <button role="tab" data-t="semana" aria-selected="true">Semana</button>
     <button role="tab" data-t="vivo" aria-selected="false">Ao vivo</button>
     <button role="tab" data-t="desempenho" aria-selected="false">Desempenho</button>
+    <button role="tab" data-t="banca" aria-selected="false">Banca</button>
     <button role="tab" data-t="historico" aria-selected="false">Histórico</button>
-    <a href="./">Painel completo →</a>
+    <a href="completo">Painel completo →</a>
   </nav>
 </header>
 <main id="tela"><div class="vazio">Carregando dados…</div></main>
 <script>
+// links antigos que pertencem ao painel completo (o Marcador Loteca abre /painel/#enviar para puxar os volantes)
+if (['#enviar', '#conferencia'].indexOf(location.hash) >= 0) location.replace('completo' + location.hash);
 var D = null, V = null, TELA = 'semana', GR = {}, H_FILTRO = 'todos', H_BUSCA = '', H_ABERTO = null, H_LIM = 30, D_TIPO = 'cartela_644';
-var R = '1X2';
+var R = '1X2', RES = null, BANCA = { lista: null, erro: '' }, ISENCAO = 2428.80, IR = 0.30;
 var TIPOS = { minima: 'Aposta mínima (R$ 4)', simples_200: 'Jogo perfeito até R$ 200', espalhado_200: 'Desdobre R$ 200', cartela_644: 'Cartela 6+4+4 (R$ 2.592)', base_4d5t: '4 duplos + 5 triplos (R$ 7.776)' };
 var CUSTO = { minima: 4, simples_200: 162, espalhado_200: 200, cartela_644: 2592, base_4d5t: 7776 };
 var CORES = ['#0F7A55', '#2F5D8A', '#B07D1E', '#B4372B', '#6B4FA0', '#13201A'];
@@ -115,7 +118,8 @@ function telaSemana() {
         'O retorno esperado está abaixo de 100%: apostar agora devolve, em média, menos do que custa. Se quiser manter a chance, no máximo ' + brl(DS.acao.valor) + '.') + '</div>' +
       '<div class="chips"><span class="chip">Prêmio estimado <b>' + brl(DS.premio_estimado) + '</b></span><span class="chip">Retorno esperado <b>' + pc(DS.retorno_esperado_moderado) + '</b> (joga a partir de 100%)</span>' +
       '<span class="chip">Chance de 14 <b>' + pc(DS.acao.p14, 2) + '</b></span><span class="chip">13 ou 14 <b>' + pc(DS.acao.p13, 1) + '</b></span></div>' +
-      (DS.volantes_marcas && DS.volantes_marcas.length ? '<button class="btn claro" id="baixarDS">Baixar ' + DS.volantes_marcas.length + ' volantes · ' + brl(DS.acao.valor) + '</button>' : '') +
+      (DS.volantes_marcas && DS.volantes_marcas.length ? '<button class="btn claro" id="baixarDS">Baixar ' + DS.volantes_marcas.length + ' volantes · ' + brl(DS.acao.valor) + '</button> ' +
+        (jaRegistrado(S.concurso, DS.volantes_marcas) ? '<span class="chip">✓ registrado na banca</span>' : '<button class="btn leve" id="pagueiDS">Já paguei este jogo</button>') : '') +
       '<div class="aviso">' + esc(DS.aviso || 'O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.') + '</div></section>';
   }
   h += '<section class="cartao"><h2>Os 14 jogos</h2><div class="sub" style="margin-bottom:8px">Chance de cada resultado pelo motor (odds do mercado). Verde = mandante, cinza = empate, azul = visitante. ⚠ = fato da semana com efeito comprovado contra o favorito.</div>' +
@@ -139,6 +143,11 @@ function telaSemana() {
 function ligaSemana() {
   var S = D.semana, b = document.getElementById('baixarDS');
   if (b) b.onclick = function () { baixar('loteca_' + S.concurso + '_decisao.txt', txtVol(S.decisao_semana.volantes_marcas)); };
+  var pg = document.getElementById('pagueiDS');
+  if (pg) pg.onclick = function () {
+    if (!confirm('Registrar na banca o jogo da decisão do concurso ' + S.concurso + ' (' + brl(S.decisao_semana.acao.valor) + ') como pago?')) return;
+    bancaAcao({ acao: 'adicionar', aposta: { concurso: S.concurso, vols: S.decisao_semana.volantes_marcas, origem: 'Decisão da semana', status: 'pago' } });
+  };
   document.querySelectorAll('[data-ideal]').forEach(function (x) { x.onclick = function () { var m = S.ideal.montagens[+x.dataset.ideal]; baixar('loteca_' + S.concurso + '_R' + m.valor + '.txt', txtVol(m.volantes_marcas)); }; });
 }
 
@@ -229,6 +238,74 @@ function ligaDesempenho() {
     options: { maintainAspectRatio: false } });
 }
 
+// ---------------------------------------------------------------- BANCA
+function liquido(x) { return x - IR * Math.max(0, x - ISENCAO); }
+function chaveVols(v) { return JSON.stringify(v.map(function (x) { return x.map(function (t) { return String(t).toUpperCase(); }); })); }
+function jaRegistrado(c, vols) { var k = chaveVols(vols); return (BANCA.lista || []).some(function (a) { return a.concurso === c && a.status !== 'cancelado' && chaveVols(a.vols) === k; }); }
+function bancaCarrega() {
+  return fetch('api/banca', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.ok) throw new Error(j.erro || 'falhou'); BANCA.lista = j.apostas || []; BANCA.erro = ''; })
+    .catch(function (e) { BANCA.lista = BANCA.lista || []; BANCA.erro = e.message === 'sem_chave' ? 'o servidor está sem a chave para gravar a banca' : 'não consegui ler a banca (' + e.message + ')'; });
+}
+function bancaAcao(obj) {
+  return fetch('api/banca', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) })
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.erro || 'falhou'); BANCA.lista = j.apostas; mostrar(); })
+    .catch(function (e) { alert('Não consegui gravar na banca: ' + e.message); });
+}
+function confere(a) {
+  // pontos, jogos errados e prêmio (líquido de IR, pela sua cota) de uma aposta, pelo resultado e rateio oficiais
+  var r = RES && RES[String(a.concurso)];
+  if (!r || !r.res || r.res.length !== 14) return null;
+  var melhor = -1, errosMelhor = [], premio = 0, n13 = 0, n14 = 0;
+  a.vols.forEach(function (v) {
+    var er = []; for (var i = 0; i < 14; i++) if (String(v[i]).toUpperCase().indexOf(r.res[i]) < 0) er.push(i + 1);
+    if (14 - er.length > melhor) { melhor = 14 - er.length; errosMelhor = er; }
+    var comb = v.reduce(function (x, t) { return x * String(t).length; }, 1);
+    if (!er.length) { n14 += 1; n13 += v.reduce(function (x, t) { return x + String(t).length - 1; }, 0); }
+    else if (er.length === 1) n13 += String(v[er[0] - 1]).length;
+  });
+  if (r.rateio) premio = n14 * liquido(r.premio14 || 0) + n13 * liquido(r.premio13 || 0);
+  premio *= (a.minhas || 1) / (a.total || 1);
+  return { pts: melhor, erros: errosMelhor, n14: n14, n13: n13, premio: r.rateio ? premio : null, rateio: !!r.rateio };
+}
+function telaBanca() {
+  if (BANCA.lista === null) return '<div class="cartao vazio">Carregando a banca…</div>';
+  var L = BANCA.lista.slice().sort(function (a, b) { return b.concurso - a.concurso || (b.registrado_utc > a.registrado_utc ? 1 : -1); });
+  var pagas = L.filter(function (a) { return a.status === 'pago'; });
+  var inv = 0, rec = 0, pend = 0, melhor = null;
+  pagas.forEach(function (a) {
+    var gasto = a.custo * (a.minhas || 1) / (a.total || 1), k = confere(a); inv += gasto;
+    if (k && k.premio != null) rec += k.premio; else pend++;
+    if (k) melhor = Math.max(melhor == null ? 0 : melhor, k.pts);
+  });
+  var saldo = rec - inv;
+  var h = (BANCA.erro ? '<div class="cartao aviso">Atenção: ' + esc(BANCA.erro) + '.</div>' : '') +
+    '<div class="grade g4"><div class="kpi"><span>Investido</span><b>' + brl(inv) + '</b><small>' + pagas.length + ' aposta(s) paga(s)</small></div>' +
+    '<div class="kpi"><span>Recebido</span><b>' + brl(rec) + '</b><small>prêmios já descontado o IR</small></div>' +
+    '<div class="kpi"><span>Lucro</span><b class="' + (saldo >= 0 ? 'ok' : 'erro') + '">' + (saldo > 0 ? '+' : '') + brl(saldo) + '</b><small>' + (pend ? pend + ' aguardando resultado ou rateio' : 'tudo conferido') + '</small></div>' +
+    '<div class="kpi"><span>Melhor resultado</span><b>' + (melhor == null ? '—' : melhor + ' pts') + '</b><small>num volante</small></div></div>';
+  h += '<section class="cartao" style="margin-top:18px"><h2>Minhas apostas</h2><div class="sub" style="margin-bottom:8px">Conferidas sozinhas assim que sai o resultado; o prêmio aparece quando sai o rateio. Para registrar, use "Já paguei este jogo" na aba Semana (ou o painel completo, para jogos montados à mão).</div>';
+  if (!L.length) return h + '<div class="vazio">Nenhuma aposta registrada ainda.</div></section>';
+  h += '<div class="rolagem"><table><thead><tr><th>Concurso</th><th>Jogo</th><th class="num">Valor</th><th class="cen">Situação</th><th class="cen">Pontos</th><th>Errou</th><th class="num">Prêmio</th><th class="num">Saldo</th><th></th></tr></thead><tbody>';
+  L.forEach(function (a) {
+    var k = confere(a), gasto = a.custo * (a.minhas || 1) / (a.total || 1), pago = a.status === 'pago';
+    var pts = k ? '<span class="' + (k.pts === 14 ? 'p14' : k.pts >= 13 ? 'p13' : '') + '">' + k.pts + '</span>' : '<span class="sub">aguardando</span>';
+    var erros = k ? (k.erros.length ? 'jogo ' + k.erros.join(', ') : '<span class="ok">nenhum</span>') : '';
+    var pr = !k ? '—' : (k.premio == null ? '<span class="sub">rateio pendente</span>' : brl(k.premio));
+    var sl = pago && k && k.premio != null ? k.premio - gasto : null;
+    h += '<tr><td><b>' + a.concurso + '</b></td><td>' + esc(a.origem || '') + '<br><span class="sub">' + a.vols.length + ' volante(s)' + (a.total > 1 ? ' · cota ' + a.minhas + '/' + a.total : '') + '</span></td>' +
+      '<td class="num">' + brl(gasto) + '</td><td class="cen">' + ({ pago: '<span class="ok">pago</span>', carrinho: 'no carrinho', cancelado: '<span class="sub">cancelado</span>' }[a.status] || esc(a.status)) + '</td>' +
+      '<td class="cen">' + pts + '</td><td>' + erros + '</td><td class="num">' + pr + '</td><td class="num">' + (sl == null ? '—' : '<span class="' + (sl >= 0 ? 'ok' : 'erro') + '">' + (sl > 0 ? '+' : '') + brl(sl) + '</span>') + '</td>' +
+      '<td class="num">' + (a.status !== 'pago' ? '<button class="btn leve" data-st="pago" data-id="' + esc(a.id) + '">Marcar pago</button> ' : '') +
+      '<button class="btn leve" data-apagar="' + esc(a.id) + '" title="apagar">✕</button></td></tr>';
+  });
+  return h + '</tbody></table></div></section>';
+}
+function ligaBanca() {
+  document.querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () { bancaAcao({ acao: 'status', id: b.dataset.id, status: b.dataset.st }); }; });
+  document.querySelectorAll('[data-apagar]').forEach(function (b) { b.onclick = function () { if (confirm('Apagar esta aposta da banca?')) bancaAcao({ acao: 'apagar', id: b.dataset.apagar }); }; });
+}
+
 // ---------------------------------------------------------------- HISTÓRICO
 function telaHistorico() {
   var C = D.conferencia || {}, M = {};
@@ -273,7 +350,7 @@ function ligaHistorico() {
 // ---------------------------------------------------------------- navegação
 function mostrar() {
   var el = document.getElementById('tela');
-  var f = { semana: [telaSemana, ligaSemana], vivo: [telaVivo, null], desempenho: [telaDesempenho, ligaDesempenho], historico: [telaHistorico, ligaHistorico] }[TELA];
+  var f = { semana: [telaSemana, ligaSemana], vivo: [telaVivo, null], desempenho: [telaDesempenho, ligaDesempenho], banca: [telaBanca, ligaBanca], historico: [telaHistorico, ligaHistorico] }[TELA];
   try { el.innerHTML = f[0](); if (f[1]) f[1](); } catch (e) { el.innerHTML = '<div class="cartao vazio">Não consegui montar esta tela: ' + esc(e.message) + '</div>'; console.error(e); }
 }
 document.querySelectorAll('nav button').forEach(function (b) {
@@ -281,7 +358,7 @@ document.querySelectorAll('nav button').forEach(function (b) {
 });
 function peloHash() {
   var hs = (location.hash || '').slice(1);
-  if (['semana', 'vivo', 'desempenho', 'historico'].indexOf(hs) < 0 || hs === TELA && D) return false;
+  if (['semana', 'vivo', 'desempenho', 'banca', 'historico'].indexOf(hs) < 0 || hs === TELA && D) return false;
   TELA = hs; document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === hs); });
   return true;
 }
@@ -292,7 +369,9 @@ fetch('dados/painel.json?t=' + Date.now()).then(function (r) { return r.json(); 
   D = d;
   document.getElementById('atual').textContent = (d.semana ? 'Concurso ' + d.semana.concurso + ' aberto · ' : '') + 'dados de ' + String(d.gerado || '').replace('T', ' ').slice(0, 16);
   mostrar();
-  return carregaVivo();
+  var res = fetch('dados/resultados.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (x) { RES = (x && x.concursos) || {}; });
+  return Promise.all([res, bancaCarrega()]).then(function () { if (TELA === 'banca' || TELA === 'semana') mostrar(); return carregaVivo(); });
 }).catch(function (e) { document.getElementById('tela').innerHTML = '<div class="cartao vazio">Não consegui carregar os dados: ' + esc(e.message) + '</div>'; });
 setInterval(carregaVivo, 60000);
 </script>
