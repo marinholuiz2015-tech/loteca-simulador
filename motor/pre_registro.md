@@ -99,3 +99,25 @@ Escrito antes de rodar os testes abaixo. Amostras (só contagem): 155 concursos 
   justamente nas combinações que o valor escolhe, o "valor" é ilusão).
 - Sucesso para recomendar teste ao vivo: H3b com sucesso + ganhadores bem calibrados nas combinações escolhidas
   + retorno esperado do valor maior que o da chance. O dinheiro realizado é relatado, não decide.
+
+---
+
+# Pré-registro H3d — modelo de ganhadores recalibrado e montagem intermediária (03/12/2026, 23h40)
+
+Escrito antes dos testes. Mesma base do H3 (153 concursos com enquete, odds e rateio; teste no tempo em blocos de
+20 depois dos 40 primeiros).
+
+## Recalibração do modelo de ganhadores (M3)
+- O M2 prevê ~1,8 vez ganhadores demais nos resultados pouco populares. Causa provável: o número de apostas entrava
+  como "deslocamento" fixo (coeficiente 1) e o preço/arrecadação mudaram no tempo.
+- M3: log(ganhadores + 0,5) com o log das apostas do concurso anterior como variável livre, mais popularidade
+  (lq), mercado (lp), lq², prêmio e prêmio × lq; ajustado JUNTO com os ganhadores do 13 (as 28 combinações a
+  1 erro), com um indicador de faixa — o 13 dá muito mais dado sobre a popularidade.
+- Critério: resíduo médio do 14 (real − previsto) dentro do erro de 95% nas três faixas de popularidade.
+
+## Montagem intermediária
+- Nota de cada combinação = log(chance) − β · log(ganhadores previstos + 1). β = 0 é a montagem por chance; β = 1, o
+  valor puro. Em cada concurso, usa o MAIOR β (grade 0; 0,05; ...; 1) cuja chance de 14 fique em pelo menos 80% da
+  chance de 14 da montagem por chance.
+- Critérios para ir ao vivo (lado a lado, sem dinheiro a mais): M3 calibrado (acima) E retorno esperado (pelo M3)
+  da intermediária maior que o da por chance. O dinheiro realizado é relatado, não decide.
