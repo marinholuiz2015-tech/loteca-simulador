@@ -4,6 +4,7 @@
 - **Perto do jogo, vale a odd mais recente** (`camada1.usar_odd_recente`): até 36 h antes do primeiro jogo e com retrato da The Odds API de menos de 12 h, a probabilidade sai da Pinnacle (ou da média das casas) e não mais da bet365 de quinta. É a única melhoria nos palpites comprovada no histórico (`motor/hora_da_odd.md`, 2.127 jogos): a média do fechamento acerta mais que a bet365 de quinta (força +2,85; nos 106 jogos em que o favorito muda, 42 acertos × 32).
 - **Sábado registra a atualização**: o workflow de sábado (3 rodadas até 12h23) passa a rodar a camada 1 e o desdobre com a odd nova, e o jogo indicado congelado na conferência é o da última odd antes dos jogos.
 - **Painel monta as cartelas com a odd de sábado por padrão** quando ela existe (dá para desmarcar).
+- **Sentinela não perde mais a rodada no limite de tempo**: grava jogo a jogo, espera no máximo 5 s quando a Open-Meteo limita pedidos e, perto do limite, segue sem clima/altitude. (Na coleta do 1287 a ESPN entrou, mas a rodada parou em 600 s e nada foi gravado; no teste local, 14/14 jogos em 81 s.)
 
 ## v11.16.0 — 03/12/2026 (Conferência do motor: o fato a verificar)
 - **Jogos indicados congelados** (`motor/conferencia.py registrar`, em toda previsão registrada): aposta mínima, jogo perfeito até R$ 200, desdobre espalhado R$ 200, cartela 6+4+4 e as marcas do painel (4 duplos + 5 triplos) ficam gravados em `motor/apostas/indicados.csv` antes dos jogos (só acrescenta, nunca reescreve). O 1285 e o 1286 foram reconstruídos das previsões registradas antes dos jogos.
