@@ -63,3 +63,39 @@ resultados fica registrada como desvio no fim deste arquivo.
 - Medida: empate prometido × acontecido nesses jogos, a partir do concurso 1287, sem ajuste nenhum.
 - Critério: depois de 300 jogos novos (efeito mínimo detectável ~7 pontos), z > 2 → testar o ajuste de empate
   no motor pelo framework de KPIs; senão, descartar.
+
+---
+
+# Pré-registro H3 — rateio: popularidade do público e fechamento por valor (03/12/2026, 23h30)
+
+Escrito antes de rodar os testes abaixo. Amostras (só contagem): 155 concursos com enquete completa do público
+(Vovoteca), odds dos 14 jogos e rateio oficial (898–1284); ~3.900 linhas de enquete jogo a jogo.
+
+## H3a — viés do público jogo a jogo (`motor/lab_rateio.py`, parte 1)
+- Medida: participação do público (enquete) − probabilidade do motor, por tipo de resultado: vitória do favorito
+  mandante, vitória do favorito visitante, empate, vitória do azarão. Erro agrupado por concurso.
+- Estabilidade: o mesmo sinal nos três terços do tempo.
+- Poder: com ~3.000 jogos, detecta diferenças de ~1 ponto.
+- Sucesso: |z| > 3 e mesmo sinal nos três terços → o viés do público é mensurável e estável.
+
+## H3b — o público prevê os ganhadores além do mercado? (parte 2)
+- Modelos do log(ganhadores por aposta), aprendidos só com o passado (blocos de 20 concursos):
+  M0 = só o mercado (soma do log da chance do resultado); M1 = M0 + popularidade do resultado na enquete;
+  M2 = M1 + concentração (lq²) + prêmio (o modelo atual da camada 2).
+- Alvos: ganhadores do 14 e ganhadores do 13 (o 13 tem muito mais dado: quase nunca é zero).
+  Para o 13, a popularidade é a das 28 combinações a 1 erro do resultado.
+- Métrica: erro quadrático médio do log, M1 e M2 contra M0, erro agrupado por concurso.
+- Sucesso: M1 melhor que M0 com força > 2 em pelo menos um dos alvos → a popularidade acrescenta informação
+  ao mercado e o fechamento por valor tem base.
+
+## H3c — fechamento por valor × por chance (parte 3)
+- R$ 2.592 (1.296 combinações), universo completo de 3^14 combinações, sem base fixa.
+- Por chance: as 1.296 combinações mais prováveis. Por valor: as 1.296 de maior
+  chance × prêmio ÷ (ganhadores previstos + 1), com ganhadores pelo modelo M2 aprendido só com o passado.
+- Medidas: 14 e 13 feitos × esperados; prêmio realizado líquido (IR), entrando como mais um ganhador; bootstrap
+  por concurso da diferença de retorno.
+- Poder: SEM poder para o dinheiro realizado (155 concursos, poucos 14). Por isso o veredito usa também uma
+  medida com poder: a calibração dos ganhadores previstos nas combinações escolhidas (se o modelo erra
+  justamente nas combinações que o valor escolhe, o "valor" é ilusão).
+- Sucesso para recomendar teste ao vivo: H3b com sucesso + ganhadores bem calibrados nas combinações escolhidas
+  + retorno esperado do valor maior que o da chance. O dinheiro realizado é relatado, não decide.
