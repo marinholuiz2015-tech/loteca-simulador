@@ -1,18 +1,18 @@
 
-=== Arena do AZ x nosso sistema: 359 concursos (mesmos jogos, mesma quantidade de secos/duplos/triplos) ===
+=== Arena do AZ x nosso sistema: 360 concursos (mesmos jogos, mesma quantidade de secos/duplos/triplos) ===
                            pontos/conc.  13 ou 14  fez 14  secos certos  duplos certos  retorno
-Arena do AZ                        9.20        14       1         51.4%          73.4%     3.3%
-Nosso (mesma estrutura)            9.90        19       3         59.7%          75.3%    37.2%
+Arena do AZ                        9.19        14       1         51.4%          73.3%     3.3%
+Nosso (mesma estrutura)            9.89        19       3         59.7%          75.3%    37.2%
 
-diferenca de pontos por concurso (nosso - Arena): +0.70 | erro 0.09 | z +7.9 | nosso melhor em 52% dos concursos, empate 26%, Arena melhor 21%
+diferenca de pontos por concurso (nosso - Arena): +0.70 | erro 0.09 | z +8.0 | nosso melhor em 52% dos concursos, empate 26%, Arena melhor 21%
 
-=== Vovoteca (matriz, 14 secos) x nosso sistema: 118 concursos (mesmos jogos, mesma quantidade de secos/duplos/triplos) ===
+=== Vovoteca (matriz, 14 secos) x nosso sistema: 119 concursos (mesmos jogos, mesma quantidade de secos/duplos/triplos) ===
                            pontos/conc.  13 ou 14  fez 14  secos certos  duplos certos  retorno
-Vovoteca (matriz, 14 secos)         6.80         0       0         48.5%           nan%     0.0%
-Nosso (mesma estrutura)            7.63         0       0         54.5%           nan%     0.0%
+Vovoteca (matriz, 14 secos)         6.78         0       0         48.4%           nan%     0.0%
+Nosso (mesma estrutura)            7.61         0       0         54.4%           nan%     0.0%
 
-diferenca (nosso - Vovoteca): +0.83 | erro 0.16 | z +5.3 | nosso melhor 53%, empate 24%, Vovo melhor 23%
-jogos em que discordam: 508 | nosso acerta 236 (46%) | Vovo acerta 138 (27%)
+diferenca (nosso - Vovoteca): +0.83 | erro 0.16 | z +5.3 | nosso melhor 54%, empate 24%, Vovo melhor 23%
+jogos em que discordam: 511 | nosso acerta 238 (47%) | Vovo acerta 139 (27%)
 
 === Boloes da Vovoteca x nosso sistema: 40 boloes em 22 concursos (mesma estrutura) ===
                            pontos/bolao  13 ou 14  fez 14  secos certos  duplos certos  retorno
