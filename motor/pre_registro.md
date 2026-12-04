@@ -334,3 +334,33 @@ rebaixado foi a opção retirada. Teste do sinal (binomial) entre ganhos e perda
 - Aprovada → entra na montagem do jogo da semana (aviso no painel em cada jogo protegido) e é medida ao vivo.
 - Ganhos > perdas sem significância → fica em observação, mostrada no painel como sugestão, sem mudar a cartela.
 - Caso contrário → descartada (documentada).
+
+---
+
+# Pré-registro C — sinais fracos somados com encolhimento (04/12/2026, 20h)
+
+Escrito antes de rodar. Frentes A e B do prompt de melhoria: A já está no ótimo (a combinação ideal escolhe as
+combinações mais prováveis; nenhuma montagem do mesmo valor tem chance de 14 maior — `motor/combinacao_ideal.py`);
+B já foi testada (H1: odd tão eficiente nos estaduais e na Série B quanto na Série A, força +0,31; H1b em contagem
+ao vivo). Esta é a frente C.
+
+## Por que de novo
+O teste "todos os KPIs juntos" (`motor/kpis.md`, força −2,5) usou ridge fixo e fraco (λ = 3) em todos os KPIs
+medidos, inclusive os que atrapalham. Nunca foi testado: intensidade do encolhimento escolhida só com o passado, nem
+pesos por grupo de competição com encolhimento para um peso comum.
+
+## Base e medida
+- Mesma base e mesmo teste no tempo de `motor/kpis.py` (arena_odds + sentinela_jogos; calibração da odd e pesos
+  reaprendidos a cada 10 concursos só com concursos anteriores; teste a partir de 1/3 dos concursos).
+- Grupo de competição pelo código da liga (sentinela): Brasileirão A/B/C; estaduais e copas nacionais; Europa;
+  copas internacionais e seleções; sem liga.
+- **C1:** todos os KPIs medidos, λ escolhido em {3, 30, 100, 300, 1000} em cada re-treino por validação interna
+  no tempo (últimos 25% dos concursos do treino), e re-ajuste com o λ escolhido em todo o treino.
+- **C2:** como C1, mais desvios por grupo (peso = comum + desvio do grupo), com o desvio encolhido pelo mesmo λ
+  escolhido × 3.
+- Medidas contra o mercado (odd de quinta calibrada): força (ganho de log-loss ÷ erro), acerto do favorito, Brier,
+  RPS e acerto seletivo (top 4, 6, 8 e 10 jogos mais confiáveis de cada concurso).
+
+## Critério (dois testes → correção de Bonferroni)
+- Entra no motor a variante com **força ≥ 2,24** e acerto do favorito ≥ o do mercado (mesma regra de ligar de
+  `kpis.py`). Se as duas passarem, a de maior força. Senão, nada muda e o resultado vai para o placar de observação.
