@@ -303,3 +303,34 @@ S0 todas · S1 prêmio alto · S2 público concentrado · S3 grade difícil · S
   painel (onde a semana se situa), sem mudar a regra.
 - **Sem caminho:** nenhuma das duas. → o teto fica documentado com números; a regra atual continua.
 - Os outros segmentos no teste são exploratórios (não decidem nada).
+
+---
+
+# Pré-registro H8 — proteção por motivação na montagem (04/12/2026, 14h10)
+
+Escrito antes de rodar. Pedido do Luiz: transformar em jogo a leitura de motivação (Flamengo já campeão, times na luta
+contra o rebaixamento). Não mexe na probabilidade do motor (o sinal tem força 1,8 < 2, `motor/motivacao.md`): muda só
+ONDE a cartela gasta a cobertura.
+
+## Regra
+- "Jogo com alerta" = pela tabela de antes do jogo (mesma lógica de `motor/motivacao.py`, football-data, 10 rodadas
+  ou menos): um time sem nada em jogo e o outro não, OU um time na luta contra o rebaixamento.
+- Proteção: jogo com alerta marcado como SECO vira DUPLO (favorito + empate; se o favorito for o empate, empate + o
+  mais provável dos outros). Para manter o preço, o DUPLO sem alerta de maior chance do favorito vira SECO no
+  favorito. Sem duplo sem alerta para trocar, aquele jogo fica como estava.
+- Cartelas testadas (estrutura fixa, mesmo custo): 6+4+4 (R$ 2.592) e 4 duplos + 5 triplos (R$ 7.776), montadas
+  como na conferência (`camada2.cartela`, odds de antes do jogo).
+
+## Base
+Concursos da Loteca com odds dos 14 jogos e resultado; cada jogo casado com o football-data pela data (±2 dias) e
+pelos nomes (semelhança ≥ 0,8 nos dois times). Só entram na medida os concursos em que a regra muda a cartela.
+
+## Medida principal (com poder: conta jogo a jogo)
+Em cada troca: GANHO se o resultado do jogo com alerta foi a opção acrescentada; PERDA se o resultado do jogo
+rebaixado foi a opção retirada. Teste do sinal (binomial) entre ganhos e perdas.
+- **Aprovada** se ganhos > perdas com p < 0,05 (unilateral) somando as duas cartelas sem contar a mesma troca duas
+  vezes (cada par de jogos conta uma vez), E o retorno realizado (rateio, líquido de IR) da cartela protegida não for
+  menor que o da original nos concursos alterados.
+- Aprovada → entra na montagem do jogo da semana (aviso no painel em cada jogo protegido) e é medida ao vivo.
+- Ganhos > perdas sem significância → fica em observação, mostrada no painel como sugestão, sem mudar a cartela.
+- Caso contrário → descartada (documentada).
