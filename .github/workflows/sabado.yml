@@ -35,6 +35,8 @@ jobs:
           timeout 180 python coleta/odds_api.py || echo "odds - falhou nesta rodada"
       - name: Recalculo de sabado e painel
         run: |
+          timeout 300 python motor/camada1.py || echo "camada 1 - sem atualizacao (fora da janela ou sem dados)"
+          timeout 240 python motor/desdobre.py || echo "desdobre - sem atualizacao"
           timeout 120 python motor/sabado.py || echo "sabado - sem odds novas"
           timeout 60 python motor/lab_sabado.py > motor/lab_sabado.md || true
           timeout 240 python motor/conferencia.py registrar || echo "conferencia - nada congelado"
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name "loteca-bot"
           git config user.email "loteca-bot@users.noreply.github.com"
-          for p in coleta/dados/odds_api.csv coleta/dados/odds_api_creditos.txt coleta/dados/odds_quinta_sabado.csv motor/saida motor/lab_sabado.md motor/apostas motor/conferencia.md docs/dados; do
+          for p in motor/registro_previsoes.csv coleta/dados/odds_api.csv coleta/dados/odds_api_creditos.txt coleta/dados/odds_quinta_sabado.csv motor/saida motor/lab_sabado.md motor/apostas motor/conferencia.md docs/dados; do
             if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
           done
           git diff --cached --quiet && exit 0

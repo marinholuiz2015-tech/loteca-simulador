@@ -157,8 +157,9 @@ def pegar(url, nome_cache):
                 if fot:
                     falha_fot()
                 return None
-            if r.status_code == 429:  # limite de pedidos: espera e tenta de novo
-                time.sleep(int(r.headers.get("Retry-After", "30") or 30))
+            if r.status_code == 429:  # limite de pedidos: espera e tenta de novo (pouco, para nao estourar o tempo)
+                print(f"  limite de pedidos (429): {url[:60]}", flush=True)
+                time.sleep(min(int(r.headers.get("Retry-After", "30") or 30), 30 if fot else 5))
         except Exception:
             time.sleep(3 * (tent + 1))
     if fot:
@@ -268,7 +269,7 @@ def clima(lat, lon, inicio, historico):
         return "", ""
 
 def altitude(lat, lon):
-    if lat in ("", None) or lon in ("", None):
+    if os.environ.get("CLIMA", "1") == "0" or lat in ("", None) or lon in ("", None):
         return ""
     d = pegar(f"https://api.open-meteo.com/v1/elevation?latitude={lat:.3f}&longitude={lon:.3f}",
               f"elev_{lat:.3f}_{lon:.3f}.json")
@@ -460,8 +461,12 @@ def aberto():
     arq = os.path.join(DADOS, "sentinela_aberto.csv")
     ok = 0
     fonte = {"espn": 0}
-    linhas = []
+    t0 = time.time()
+    prazo = float(os.environ.get("PRAZO", "420"))  # o workflow corta em 600 s: depois disto, sem clima/altitude
     for j in sorted(grade):
+        if time.time() - t0 > prazo and os.environ.get("CLIMA") != "0":
+            os.environ["CLIMA"] = "0"
+            print("  perto do limite de tempo: o resto vai sem clima e altitude", flush=True)
         mand, vis = grade[j]
         linha, st = None, "nao achado"
         # jogo da Loteca: entre hoje e os proximos 6 dias
@@ -475,8 +480,8 @@ def aberto():
             linha, st = pela_espn(c, j, mand, vis, [hoje + dt.timedelta(days=k) for k in range(-1, 7)], historico=False)
             fonte["espn"] += st == "ok"
         ok += st == "ok"
-        linhas.append(linha)
-    anexar(arq, CAMPOS, linhas)
+        anexar(arq, CAMPOS, [linha])  # grava jogo a jogo: se o tempo acabar, o que ja foi lido fica
+        print(f"  jogo {j}: {st} ({time.time() - t0:.0f} s)", flush=True)
     print(f"Concurso {c}: fatos de {ok}/14 jogos ({fonte['espn']} pela ESPN) -> {arq}")
 
 
