@@ -1,7 +1,10 @@
 # CHANGELOG — loteca-simulador
 
-## Estudo — 03/12/2026 (H3, rateio, pré-registrado)
-- `motor/lab_rateio.py` → `motor/lab_rateio.md`. O público marca o mandante favorito +6,5 pontos acima da chance e o azarão −3,1 (z +28 e −19, estável): a ineficiência da Loteca está no público. A enquete prevê os ganhadores do 13 bem além do mercado (força +4,0). O fechamento por valor puro foge demais da massa (chance de 14 de 4,4% para 1,3%) e o modelo de ganhadores ainda não está calibrado nas zebras: não recomendado ainda. Próximo: montagem intermediária + recalibração (H3d). Nada muda no motor.
+## v11.19.0 — 03/12/2026 (rateio: H3 + H3d pré-registrados, valor moderado ao vivo)
+- `motor/lab_rateio.py` (H3): o público marca o mandante favorito +6,5 pontos acima da chance e o azarão −3,1 (z +28 e −19, estável) — a ineficiência da Loteca está no público. A enquete prevê os ganhadores do 13 além do mercado (força +4,0). O valor puro derruba a chance de 14 para 1,2%.
+- `motor/lab_rateio_h3d.py` (H3d): modelo de ganhadores M3 calibrado nas três faixas de popularidade; montagem intermediária (perde no máximo 20% da chance de 14) dobra o retorno esperado (38% → 79%) e divide o prêmio com metade das pessoas. Passou nos critérios → vai ao vivo.
+- `motor/valor_moderado.py`: a montagem ao vivo. Conferência do motor congela e confere lado a lado máxima chance de 14 × valor moderado (R$ 200 e R$ 2.592); card "Combinação ideal" ganha a linha de valor moderado com download.
+- Corrigido erro de medida (0,5 somado duas vezes na calibração dos ganhadores), registrado como desvio no pré-registro.
 
 ## v11.18.0 — 03/12/2026 (combinação ideal)
 - `motor/combinacao_ideal.py`: para cada valor (R$ 200, 500, 1.000, 2.592), o conjunto de volantes de R$ 4 de **máxima chance de 14** (as combinações mais prováveis entre as 4,8 milhões, sem base fixa) e o de **máxima chance de 13 ou 14**, com chances exatas e arquivo TXT para o SpeedLoto. Roda na coleta e no sábado; painel › Semana › "Combinação ideal" (com botão de baixar).

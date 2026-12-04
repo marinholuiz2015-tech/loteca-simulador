@@ -121,3 +121,10 @@ Escrito antes dos testes. Mesma base do H3 (153 concursos com enquete, odds e ra
   chance de 14 da montagem por chance.
 - Critérios para ir ao vivo (lado a lado, sem dinheiro a mais): M3 calibrado (acima) E retorno esperado (pelo M3)
   da intermediária maior que o da por chance. O dinheiro realizado é relatado, não decide.
+
+## Desvio H3/H3d (03/12/2026, 23h55) — correção de erro de medida, não de critério
+Na calibração, o modelo prevê log(ganhadores + 0,5) e a comparação somava 0,5 de novo (log(W + 0,5)), o que cria um
+viés falso para baixo justamente nos resultados com poucos ganhadores (zebras). No retorno esperado, o divisor
+era W + 1 (≈ ganhadores + 1,5) em vez de ganhadores + 1. Corrigido nos dois testes (`lab_rateio.py` e
+`lab_rateio_h3d.py`) e rodado de novo; critérios, base e β iguais aos pré-registrados. Os números antigos ficam no
+histórico do git.
