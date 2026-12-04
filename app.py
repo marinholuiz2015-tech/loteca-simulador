@@ -217,28 +217,32 @@ def _banca_garante_ramo():
         c.raise_for_status()
 
 
-def _banca_ler():
-    """(dados, sha). sha None = arquivo ainda nao existe."""
-    local = os.environ.get("PAINEL_BANCA_LOCAL")
+def _ramo_ler(arq, local_env, vazio):
+    """(dados, sha) de um arquivo do ramo "banca". sha None = arquivo ainda nao existe."""
+    local = os.environ.get(local_env)
     if local:
         try:
             with open(local, encoding="utf-8") as f:
                 return json.load(f), "local"
         except FileNotFoundError:
-            return {"apostas": []}, None
+            return vazio, None
     if not os.environ.get("PAINEL_GITHUB_ESCRITA"):
         raise PermissionError("sem_chave")
-    r = requests.get(_BANCA_REPO + "/contents/" + _BANCA_ARQ, headers=_banca_hdr(), params={"ref": _BANCA_RAMO}, timeout=20)
+    r = requests.get(_BANCA_REPO + "/contents/" + arq, headers=_banca_hdr(), params={"ref": _BANCA_RAMO}, timeout=20)
     if r.status_code == 404:
-        return {"apostas": []}, None
+        return vazio, None
     r.raise_for_status()
     j = r.json()
     return json.loads(_b64.b64decode(j["content"]).decode("utf-8")), j["sha"]
 
 
-def _banca_gravar(dados, sha, msg):
+def _banca_ler():
+    return _ramo_ler(_BANCA_ARQ, "PAINEL_BANCA_LOCAL", {"apostas": []})
+
+
+def _ramo_gravar(arq, local_env, dados, sha, msg):
     corpo = json.dumps(dados, ensure_ascii=False, indent=1)
-    local = os.environ.get("PAINEL_BANCA_LOCAL")
+    local = os.environ.get(local_env)
     if local:
         with open(local, "w", encoding="utf-8") as f:
             f.write(corpo)
@@ -247,11 +251,16 @@ def _banca_gravar(dados, sha, msg):
     payload = {"message": msg, "branch": _BANCA_RAMO, "content": _b64.b64encode(corpo.encode("utf-8")).decode("ascii")}
     if sha:
         payload["sha"] = sha
-    r = requests.put(_BANCA_REPO + "/contents/" + _BANCA_ARQ, headers=_banca_hdr(), json=payload, timeout=30)
+    r = requests.put(_BANCA_REPO + "/contents/" + arq, headers=_banca_hdr(), json=payload, timeout=30)
     if r.status_code in (409, 422) and sha is not None:
         return False  # outra gravacao no meio: le de novo e refaz
     r.raise_for_status()
     return True
+
+
+
+def _banca_gravar(dados, sha, msg):
+    return _ramo_gravar(_BANCA_ARQ, "PAINEL_BANCA_LOCAL", dados, sha, msg)
 
 
 def _banca_vols(v):
@@ -353,6 +362,81 @@ def painel_banca():
         logging.exception("banca")
         return jsonify({"ok": False, "erro": "falha ao falar com o GitHub: " + type(e).__name__}), 502
 
+
+
+
+# ------------------------------------------------------------------ Diario do Luiz (leitura de cada jogo antes do inicio)
+# Fica em apostas/diario.json no ramo "banca". Uma leitura por jogo (a ultima vale); so pode ser anotada, trocada ou
+# apagada ANTES do inicio do jogo (horario em painel.json), para a conferencia contra o mercado ser honesta.
+# Desenvolvimento: PAINEL_DIARIO_LOCAL=/caminho/diario.json.
+_DIARIO_ARQ = "apostas/diario.json"
+
+
+def _diario_semana():
+    if os.environ.get("PAINEL_LOCAL_DIR"):
+        with open(os.path.join(os.environ["PAINEL_LOCAL_DIR"], "dados", "painel.json"), encoding="utf-8") as f:
+            return json.load(f).get("semana") or {}
+    r = _painel_arquivo("dados/painel.json", "application/json")
+    if r.status_code != 200:
+        raise RuntimeError("painel indisponivel")
+    return json.loads(r.get_data()).get("semana") or {}
+
+
+def _diario_comecou(jogo):
+    ini = jogo.get("inicio_utc")
+    if not ini:
+        return False
+    try:
+        t = datetime.strptime(ini.replace("Z", ""), "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return datetime.now(timezone.utc) >= t
+
+
+@app.route("/painel/api/diario", methods=["GET", "POST"])
+def painel_diario():
+    if not _painel_autorizado():
+        return _painel_pedir_senha()
+    try:
+        if request.method == "GET":
+            dados, _ = _ramo_ler(_DIARIO_ARQ, "PAINEL_DIARIO_LOCAL", {"leituras": []})
+            return jsonify({"ok": True, "leituras": dados.get("leituras", [])})
+        d = request.get_json(silent=True) or {}
+        S = _diario_semana()
+        conc, num = int(d.get("concurso")), int(d.get("jogo"))
+        if conc != S.get("concurso"):
+            return jsonify({"ok": False, "erro": "so da para anotar o concurso aberto"}), 400
+        jogo = next((j for j in S.get("jogos", []) if j.get("jogo") == num), None)
+        if not jogo:
+            return jsonify({"ok": False, "erro": "jogo nao encontrado"}), 400
+        if _diario_comecou(jogo):
+            return jsonify({"ok": False, "erro": "o jogo ja comecou: a leitura so vale se anotada antes"}), 409
+        for _ in range(3):
+            dados, sha = _ramo_ler(_DIARIO_ARQ, "PAINEL_DIARIO_LOCAL", {"leituras": []})
+            L = [x for x in dados.setdefault("leituras", []) if not (x["concurso"] == conc and x["jogo"] == num)]
+            if d.get("acao") == "apagar":
+                msg, item = "Diario: leitura do jogo %d do concurso %d apagada" % (num, conc), None
+            else:
+                palpite = str(d.get("palpite") or "").upper()
+                if palpite not in ("1", "X", "2"):
+                    return jsonify({"ok": False, "erro": "palpite precisa ser 1, X ou 2"}), 400
+                item = {"concurso": conc, "jogo": num, "mandante": jogo.get("mandante"), "visitante": jogo.get("visitante"),
+                        "palpite": palpite, "forte": bool(d.get("forte")), "nota": str(d.get("nota") or "")[:280],
+                        "p_mercado": jogo.get("p"), "inicio_utc": jogo.get("inicio_utc"),
+                        "registrado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
+                L.append(item)
+                msg = "Diario: leitura do jogo %d do concurso %d (%s)" % (num, conc, palpite)
+            dados["leituras"] = L
+            if _ramo_gravar(_DIARIO_ARQ, "PAINEL_DIARIO_LOCAL", dados, sha, msg):
+                return jsonify({"ok": True, "item": item, "leituras": L})
+        return jsonify({"ok": False, "erro": "conflito ao gravar; tente de novo"}), 409
+    except PermissionError:
+        return jsonify({"ok": False, "erro": "sem_chave"}), 503
+    except (ValueError, KeyError, TypeError) as e:
+        return jsonify({"ok": False, "erro": str(e)}), 400
+    except Exception as e:
+        logging.exception("diario")
+        return jsonify({"ok": False, "erro": "falha: " + type(e).__name__}), 502
 
 
 if __name__ == "__main__":

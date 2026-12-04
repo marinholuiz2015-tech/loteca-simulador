@@ -1,0 +1,276 @@
+{
+ "atualizado_utc": "2026-12-04T17:49Z",
+ "limite": 2.0,
+ "ideias": [
+  {
+   "grupo": "Motivação pela tabela",
+   "nome": "Visitante sem nada em jogo vence menos que a odd",
+   "forca": 1.81,
+   "limite": 2.0,
+   "jogos": 906,
+   "situacao": "promissora",
+   "nota": "reta final; mesmo sentido todos os anos de 2019 a 2026",
+   "fonte": "motor/motivacao.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Viagem do visitante",
+   "forca": 1.27,
+   "limite": 2.0,
+   "jogos": 2842,
+   "situacao": "promissora",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Rodizio / time reserva",
+   "forca": 0.96,
+   "limite": 2.0,
+   "jogos": 2651,
+   "situacao": "promissora",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Ineficiências do mercado",
+   "nome": "Empate em jogo de clube pequeno",
+   "forca": 0.93,
+   "limite": 2.0,
+   "jogos": 697,
+   "situacao": "promissora",
+   "nota": "medida de 03/12/2026 (+5 pontos acima do prometido no histórico; z +3,0); sem recálculo automático",
+   "fonte": "motor/lab_ineficiencias.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Altitude",
+   "forca": 0.67,
+   "limite": 2.0,
+   "jogos": 2929,
+   "situacao": "promissora",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Confronto direto (H2H)",
+   "forca": 0.57,
+   "limite": 2.0,
+   "jogos": 2719,
+   "situacao": "promissora",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Nuances (descoberta e conferência)",
+   "nome": "mandante perdeu o último jogo (equilibrado)",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 317,
+   "situacao": "confirmada, fora do motor",
+   "nota": "z na descoberta -3.06; confirmou o sentido na conferência; real 31% × odd 35%",
+   "fonte": "motor/nuances.md"
+  },
+  {
+   "grupo": "Nuances (descoberta e conferência)",
+   "nome": "visitante com 3+ dias a mais de descanso (todos)",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 438,
+   "situacao": "confirmada, fora do motor",
+   "nota": "z na descoberta -2.83; confirmou o sentido na conferência; real 17% × odd 20%",
+   "fonte": "motor/nuances.md"
+  },
+  {
+   "grupo": "Nuances (descoberta e conferência)",
+   "nome": "visitante poupa (5+ trocas) e mandante não (todos)",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 361,
+   "situacao": "confirmada, fora do motor",
+   "nota": "z na descoberta -2.53; confirmou o sentido na conferência; real 28% × odd 31%",
+   "fonte": "motor/nuances.md"
+  },
+  {
+   "grupo": "Rateio (loterias externas)",
+   "nome": "Redução contra o público",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": null,
+   "situacao": "ganha lá fora, empata aqui",
+   "nota": "ganhou da máxima chance na Suécia (+6,1%), empatou na Loteca (H4e)",
+   "fonte": "motor/lab_externas.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Descanso",
+   "forca": 0.47,
+   "limite": 2.0,
+   "jogos": 3048,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Chuva forte",
+   "forca": 0.26,
+   "limite": 2.0,
+   "jogos": 2930,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Especialista (Lotequeiros)",
+   "forca": 0.2,
+   "limite": 2.0,
+   "jogos": 2806,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Desfalques",
+   "forca": -0.02,
+   "limite": 2.0,
+   "jogos": 3051,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Classico / rivalidade local",
+   "forca": -0.07,
+   "limite": 2.0,
+   "jogos": 2842,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Sequencia sem perder",
+   "forca": -0.31,
+   "limite": 2.0,
+   "jogos": 3048,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Noticias: crise",
+   "forca": -0.34,
+   "limite": 2.0,
+   "jogos": 1834,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Noticias: desfalques",
+   "forca": -0.44,
+   "limite": 2.0,
+   "jogos": 1834,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Noticias: tecnico",
+   "forca": -0.45,
+   "limite": 2.0,
+   "jogos": 1834,
+   "situacao": "neutra",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Movimento da odd",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 14,
+   "situacao": "coletando",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Massa x mercado (manada)",
+   "forca": -0.58,
+   "limite": 2.0,
+   "jogos": 2497,
+   "situacao": "atrapalha",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Calendario apertado",
+   "forca": -1.56,
+   "limite": 2.0,
+   "jogos": 3048,
+   "situacao": "atrapalha",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Noticias: reservas",
+   "forca": -1.65,
+   "limite": 2.0,
+   "jogos": 1834,
+   "situacao": "atrapalha",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Indicadores do jogo",
+   "nome": "Forma (pontos nos ultimos 5)",
+   "forca": -1.66,
+   "limite": 2.0,
+   "jogos": 3048,
+   "situacao": "atrapalha",
+   "nota": "força sobre a odd no teste no tempo (testes de segunda)",
+   "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Pilares sem odds",
+   "nome": "Pilares (xG, domínio, viagem) somados às odds",
+   "forca": -2.65,
+   "limite": 2.0,
+   "jogos": 8746,
+   "situacao": "atrapalha",
+   "nota": "15% de peso nos pilares",
+   "fonte": "motor/pilares.md"
+  },
+  {
+   "grupo": "Montagem",
+   "nome": "Proteção por motivação (seco vira duplo)",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 82,
+   "situacao": "descartada",
+   "nota": "13 ganhos × 21 perdas",
+   "fonte": "motor/lab_protecao.md"
+  },
+  {
+   "grupo": "Escolha da semana",
+   "nome": "Tipo de semana em que o sistema se paga",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": null,
+   "situacao": "sem caminho",
+   "nota": "prêmio alto, público concentrado, grade difícil (H7)",
+   "fonte": "motor/lab_tipo_semana.md"
+  }
+ ]
+}
