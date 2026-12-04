@@ -1,0 +1,26 @@
+{
+ "atualizado_utc": "2026-12-04T19:05Z",
+ "pistas": [
+  {
+   "nome": "Empate em jogo de clube pequeno (ao vivo, desde o 1287)",
+   "jogos": 0,
+   "z": 0.0,
+   "empates": 0,
+   "esperado": 0.0,
+   "meta_jogos": 300,
+   "nota": "aguardando os primeiros jogos encerrados desde o 1287"
+  },
+  {
+   "nome": "Mandante na luta contra o rebaixamento, visitante favorito",
+   "jogos": 582,
+   "forca": -0.01,
+   "nota": "reta final; mandante venceu 28.4% × odd 25.4% (669 jogos)"
+  },
+  {
+   "nome": "Empate nos jogos equilibrados",
+   "jogos": 15621,
+   "forca": 0.1,
+   "nota": "empate 30.4% × odd 29.4% (16348 jogos, odd de fechamento)"
+  }
+ ]
+}

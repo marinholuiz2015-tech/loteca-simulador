@@ -3,7 +3,7 @@ Placar das ideias em observação: tudo o que foi testado e ainda não entrou no
 quanto falta para passar no critério. Nada aqui muda a previsão: quando uma ideia passa no teste dela (força ≥ 2 no
 teste no tempo, ou o critério do pré-registro), quem liga é o próprio teste.
 
-Lê:  motor/kpis_modelo.json, motor/motivacao.json, motor/pilares.json, motor/nuances.json, motor/lab_externas.json,
+Lê:  motor/kpis_modelo.json, motor/motivacao.json, motor/pistas.json, motor/pilares.json, motor/nuances.json, motor/lab_externas.json,
      motor/lab_protecao.json, motor/lab_tipo_semana.json
 Grava: motor/observacao.json (o painel mostra na aba Desempenho)
 Uso: python motor/observacao.py
@@ -50,9 +50,20 @@ def montar():
     if mix:
         out.append(item("Pilares sem odds", "Pilares (xG, domínio, viagem) somados às odds", mix[3],
                         (p.get("odds") or {}).get("jogos"), "15% de peso nos pilares", "motor/pilares.md"))
-    out.append(item("Ineficiências do mercado", "Empate em jogo de clube pequeno", 0.93, 697,
-                    "medida de 03/12/2026 (+5 pontos acima do prometido no histórico; z +3,0); sem recálculo automático",
-                    "motor/lab_ineficiencias.md"))
+    pi = ler("pistas.json") or {}
+    for x in pi.get("pistas") or []:
+        if "meta_jogos" in x:  # contagem ao vivo pré-registrada (H1b): decide com 300 jogos, z > 2
+            out.append(item("Pistas (medidas toda semana)", x["nome"], None, x.get("jogos"),
+                            x["nota"] + "; no histórico: +5 pontos, força +0,93 no tempo",
+                            "motor/pre_registro.md (H1b)",
+                            "passou" if x.get("jogos", 0) >= x["meta_jogos"] and x.get("z", 0) > 2 else
+                            f"contando ao vivo ({x.get('jogos', 0)} de {x['meta_jogos']})"))
+        else:
+            out.append(item("Pistas (medidas toda semana)", x["nome"], x.get("forca"), x.get("jogos"), x["nota"],
+                            "motor/pistas.py"))
+    if not pi:
+        out.append(item("Pistas (medidas toda semana)", "Empate em jogo de clube pequeno", 0.93, 697,
+                        "medida de 03/12/2026; o recálculo semanal ainda não rodou", "motor/lab_ineficiencias.md"))
     n = ler("nuances.json") or {}
     for x in n.get("confirmadas") or []:
         out.append(item("Nuances (descoberta e conferência)", f"{x['sinal']} ({x['segmento']})", None,
@@ -75,8 +86,9 @@ def montar():
                         "prêmio alto, público concentrado, grade difícil (H7)", "motor/lab_tipo_semana.md",
                         {"caminho": "aprovada", "melhora": "melhora sem fechar"}.get(ts.get("veredito"), "sem caminho")))
     ordem = {"passou": 0, "promissora": 1, "confirmada, fora do motor": 2, "ganha lá fora, empata aqui": 3,
+             "contando ao vivo": 3,
              "neutra": 4, "coletando": 5, "atrapalha": 6}
-    out.sort(key=lambda x: (ordem.get(x["situacao"], 7), -(x["forca"] if x["forca"] is not None else -9)))
+    out.sort(key=lambda x: (ordem.get(x["situacao"].split(" (")[0], 7), -(x["forca"] if x["forca"] is not None else -9)))
     return {"atualizado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "limite": LIMITE, "ideias": out}
 

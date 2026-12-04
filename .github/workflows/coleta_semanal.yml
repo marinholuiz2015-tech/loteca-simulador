@@ -200,7 +200,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 28
         run: |
-          timeout 420 python coleta/sentinela/coletar_sentinela.py historico || echo "historico: parou no limite de tempo (continua na proxima semana)"
+          SEM_CLIMA=1 timeout 420 python coleta/sentinela/coletar_sentinela.py historico || echo "historico: parou no limite de tempo (continua na proxima semana)"
           CLIMA_PRAZO=300 MAX_CLIMA=5000 timeout 360 python coleta/sentinela/coletar_sentinela.py clima || echo "clima: parou no limite de tempo"
           python motor/kpis.py medir > /dev/null && echo "placar de KPIs atualizado (motor/kpis.md)"
           python motor/varredura.py > /dev/null && echo "varredura de nuances atualizada (motor/nuances.md)"
@@ -211,6 +211,7 @@ jobs:
           python motor/camada3.py conferir > /dev/null && echo "placar financeiro conferido (motor/placar_financeiro.md)"
           python motor/pilares.py --placar || echo "placar por pilar: sem dados"
           timeout 180 python coleta/pesquisa/fechamento.py > /dev/null && echo "odd de quinta x fechamento atualizado (motor/fechamento.md)"
+          timeout 300 python motor/pistas.py > /dev/null && echo "pistas medidas de novo (motor/pistas.json)"
           python motor/observacao.py && echo "placar das ideias em observacao atualizado (motor/observacao.json)"
 
       - name: Gravar dados no repositorio
@@ -218,7 +219,7 @@ jobs:
           git config user.name "loteca-coleta-bot"
           git config user.email "actions@github.com"
           # adiciona so o que existe: um caminho ausente faria o "git add" inteiro falhar e nada seria gravado
-          for p in data/historico_cef.json coleta/dados/*.csv coleta/dados/*.txt coleta/ocr/arena_ocr.jsonl motor/saida motor/registro_previsoes.csv motor/placar.md motor/kpis.md motor/kpis_modelo.json motor/nuances.json motor/nuances.md motor/confronto_sites.md motor/sinal_especialista.md motor/motivacao.md motor/motivacao.json motor/observacao.json motor/fechamento.md motor/apostas motor/camada3_historico.csv motor/camada3_config.json motor/placar_financeiro.md motor/conferencia.md motor/rodizio.json motor/historico_desdobre.csv motor/pilares_registro.csv motor/chancedegol_teste.md motor/lab_sabado.md docs/dados; do
+          for p in data/historico_cef.json coleta/dados/*.csv coleta/dados/*.txt coleta/ocr/arena_ocr.jsonl motor/saida motor/registro_previsoes.csv motor/placar.md motor/kpis.md motor/kpis_modelo.json motor/nuances.json motor/nuances.md motor/confronto_sites.md motor/sinal_especialista.md motor/motivacao.md motor/motivacao.json motor/observacao.json motor/pistas.json motor/fechamento.md motor/apostas motor/camada3_historico.csv motor/camada3_config.json motor/placar_financeiro.md motor/conferencia.md motor/rodizio.json motor/historico_desdobre.csv motor/pilares_registro.csv motor/chancedegol_teste.md motor/lab_sabado.md docs/dados; do
             if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
           done
           git diff --cached --quiet && exit 0

@@ -51,6 +51,9 @@ jobs:
       - name: Rateio oficial (preenche concursos que faltam) e resultados do painel
         if: always()
         run: |
+          # fatos dos jogos encerrados (base dos indicadores e das ideias em observacao), todo dia: pela ESPN
+          # enquanto a FotMob estiver fora; o clima fica para o passo semanal
+          SEM_CLIMA=1 timeout 300 python coleta/sentinela/coletar_sentinela.py historico || echo "fatos dos jogos: continua amanha"
           timeout 300 python coleta/rateio_caixa.py || echo "rateio: sem atualizacao nesta rodada"
           timeout 120 python coleta/rateio_mega.py || echo "rateio de reserva (Mega Loterias): sem atualizacao"
           python motor/placar.py || echo "placar: sem atualizacao"
@@ -64,7 +67,7 @@ jobs:
         run: |
           git config user.name "loteca-cache-bot"
           git config user.email "actions@github.com"
-          for p in data/historico_cef.json coleta/dados/rateio_caixa.csv coleta/dados/premio_estimado.csv docs/dados motor/placar.md motor/placar_financeiro.md motor/conferencia.md motor/apostas; do
+          for p in data/historico_cef.json coleta/dados/rateio_caixa.csv coleta/dados/premio_estimado.csv coleta/dados/sentinela_jogos.csv docs/dados motor/placar.md motor/placar_financeiro.md motor/conferencia.md motor/apostas; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && exit 0

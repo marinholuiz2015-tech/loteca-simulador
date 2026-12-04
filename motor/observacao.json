@@ -1,5 +1,5 @@
 {
- "atualizado_utc": "2026-12-04T17:49Z",
+ "atualizado_utc": "2026-12-04T19:06Z",
  "limite": 2.0,
  "ideias": [
   {
@@ -31,16 +31,6 @@
    "situacao": "promissora",
    "nota": "força sobre a odd no teste no tempo (testes de segunda)",
    "fonte": "motor/kpis.md"
-  },
-  {
-   "grupo": "Ineficiências do mercado",
-   "nome": "Empate em jogo de clube pequeno",
-   "forca": 0.93,
-   "limite": 2.0,
-   "jogos": 697,
-   "situacao": "promissora",
-   "nota": "medida de 03/12/2026 (+5 pontos acima do prometido no histórico; z +3,0); sem recálculo automático",
-   "fonte": "motor/lab_ineficiencias.md"
   },
   {
    "grupo": "Indicadores do jogo",
@@ -93,6 +83,16 @@
    "fonte": "motor/nuances.md"
   },
   {
+   "grupo": "Pistas (medidas toda semana)",
+   "nome": "Empate em jogo de clube pequeno (ao vivo, desde o 1287)",
+   "forca": null,
+   "limite": 2.0,
+   "jogos": 0,
+   "situacao": "contando ao vivo (0 de 300)",
+   "nota": "aguardando os primeiros jogos encerrados desde o 1287; no histórico: +5 pontos, força +0,93 no tempo",
+   "fonte": "motor/pre_registro.md (H1b)"
+  },
+  {
    "grupo": "Rateio (loterias externas)",
    "nome": "Redução contra o público",
    "forca": null,
@@ -131,6 +131,26 @@
    "situacao": "neutra",
    "nota": "força sobre a odd no teste no tempo (testes de segunda)",
    "fonte": "motor/kpis.md"
+  },
+  {
+   "grupo": "Pistas (medidas toda semana)",
+   "nome": "Empate nos jogos equilibrados",
+   "forca": 0.1,
+   "limite": 2.0,
+   "jogos": 15621,
+   "situacao": "neutra",
+   "nota": "empate 30.4% × odd 29.4% (16348 jogos, odd de fechamento)",
+   "fonte": "motor/pistas.py"
+  },
+  {
+   "grupo": "Pistas (medidas toda semana)",
+   "nome": "Mandante na luta contra o rebaixamento, visitante favorito",
+   "forca": -0.01,
+   "limite": 2.0,
+   "jogos": 582,
+   "situacao": "neutra",
+   "nota": "reta final; mandante venceu 28.4% × odd 25.4% (669 jogos)",
+   "fonte": "motor/pistas.py"
   },
   {
    "grupo": "Indicadores do jogo",
