@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H9: índice de torcida por clube — protocolo v2, pré-registrado)
+- **Protocolo v2** gravado em `motor/pre_registro.md`: teste em escada, medida que sai toda semana (o dinheiro realizado só confere), cofre intocado a partir do 1287 e três saídas (entra, sombra, descarta).
+- `motor/lab_torcida.py` → `motor/lab_torcida.md`: índice por clube somado à popularidade pela odd. 9a (prever a enquete, 3.243 jogos no tempo): força +5,92, o efeito existe (Palmeiras, Flamengo, Fluminense, Corinthians acima da odd). 9b (prever quantos ganham, 107 concursos com jogos sem enquete): força +1,31 (14: −0,17; 13: +1,90). **Descarta** — o efeito é real, mas pequeno demais para mudar a conta dos ganhadores. Próximo degrau (H10, retorno do 14 + 13) roda com a popularidade atual.
+
 ## Estudo — 04/12/2026 (frente C: sinais fracos somados com encolhimento — pré-registrado)
 - `motor/lab_encolhimento.py` → `motor/lab_encolhimento.md`: os 17 KPIs medidos somados com encolhimento escolhido só com o passado (C1) e com pesos por grupo de competição (C2), 3.512 jogos no tempo. Força −0,67 e −0,93; Brier, RPS e acerto seletivo iguais aos do mercado. A validação interna escolheu o encolhimento máximo em 20 e 24 de 27 re-treinos: o melhor peso desses sinais é quase zero. **Não entra.**
 - Frente A do prompt de melhoria já estava no ótimo (combinação ideal = combinações mais prováveis) e a B já tinha sido testada (H1, H1b): registrado no pré-registro.
