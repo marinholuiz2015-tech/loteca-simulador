@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## v11.21.0 — 04/12/2026 (Fase 2: regra semanal e "Decisão da semana")
+- `motor/lab_regra.py` (pré-registrado): 231 concursos, regras A–F e a meta do Luiz. Numa semana comum toda forma de jogar perde (~3% de chance de lucro no ano); só jogar nas ~3 semanas por ano de retorno esperado ≥ 100% (prêmio estimado ~R$ 3,5 mi) tem saldo médio positivo (+R$ 11 mil/ano pelo modelo, 17% de chance de lucro no ano). Nessas semanas o modelo prometeu mais do que entregou (R$ 80 mil × R$ 17 mil): regra em prova. Meta de > R$ 5 mil todo mês: inatingível sem perder (50% dos meses custaria ~R$ 125 mil/mês). Veredito em `motor/lab_regra_veredito.md`.
+- `motor/decisao_semana.py` + card "Decisão da semana" no topo da Semana: semana boa → R$ 2.592 no valor moderado; semana comum → não jogar (no máximo ~R$ 50 na máxima chance). Roda na coleta e no sábado.
+
 ## v11.19.0 — 03/12/2026 (rateio: H3 + H3d pré-registrados, valor moderado ao vivo)
 - `motor/lab_rateio.py` (H3): o público marca o mandante favorito +6,5 pontos acima da chance e o azarão −3,1 (z +28 e −19, estável) — a ineficiência da Loteca está no público. A enquete prevê os ganhadores do 13 além do mercado (força +4,0). O valor puro derruba a chance de 14 para 1,2%.
 - `motor/lab_rateio_h3d.py` (H3d): modelo de ganhadores M3 calibrado nas três faixas de popularidade; montagem intermediária (perde no máximo 20% da chance de 14) dobra o retorno esperado (38% → 79%) e divide o prêmio com metade das pessoas. Passou nos critérios → vai ao vivo.
