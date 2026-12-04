@@ -86,8 +86,10 @@ def main():
     ini = max(dados) + 1 if dados else max(fim - 30, 1)
     # tambem preenche buracos no meio da serie (antes so pegava concursos depois do ultimo salvo)
     buracos = [n for n in range(min(dados), ini) if n not in dados] if dados else []
+    # reconfere os 10 últimos: se vieram da reserva (Mega Loterias) enquanto a Caixa bloqueava, o oficial substitui
+    recentes = [n for n in range(max(ini - 10, 1), ini) if n in dados] if dados else []
     novos = 0
-    for n in buracos + list(range(ini, fim + 1)):
+    for n in buracos + recentes + list(range(ini, fim + 1)):
         d = ultimo if ultimo and ultimo.get("numero") == n else pedir(n)
         li = linha(d) if d else None
         if li:

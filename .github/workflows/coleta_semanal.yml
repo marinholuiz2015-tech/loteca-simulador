@@ -173,6 +173,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 26
         run: |
+          timeout 120 python coleta/rateio_mega.py || echo "rateio de reserva (Mega Loterias): sem atualizacao"
           timeout 420 python motor/camada2.py || echo "camada 2 sem dados suficientes nesta rodada"
           timeout 300 python motor/camada3.py || echo "camada 3 sem dados suficientes nesta rodada"
           timeout 240 python motor/desdobre.py || echo "desdobre sem dados nesta rodada"
