@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loteca Elite Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --fundo:#F4F5F2;--cartao:#FFFFFF;--tinta:#13201A;--suave:#66716B;--linha:#E4E7E2;
+  --verde:#0F7A55;--verde2:#E3F2EA;--ouro:#B07D1E;--ouro2:#FBF1DC;--vermelho:#B4372B;--vermelho2:#FBE7E4;
+  --azul:#2F5D8A;--cinza:#A9B1AC;--sombra:0 1px 2px rgba(19,32,26,.05),0 4px 16px rgba(19,32,26,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:rgba(244,245,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo{max-width:1120px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.marca{font-weight:800;font-size:18px;letter-spacing:-.01em}.marca span{color:var(--verde)}
+.atual{color:var(--suave);font-size:13px}
+nav{max-width:1120px;margin:0 auto;padding:10px 20px 0;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;font:inherit;font-weight:600;color:var(--suave);padding:10px 14px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--tinta);border-bottom-color:var(--verde)}
+nav a{margin-left:auto;color:var(--suave);font-size:13px;padding:10px 4px;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+.cartao{background:var(--cartao);border-radius:18px;box-shadow:var(--sombra);padding:22px;margin-bottom:18px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--suave);font-size:13.5px}
+.heroi{padding:28px;background:linear-gradient(135deg,#13201A,#1F3A2E);color:#fff}
+.heroi.boa{background:linear-gradient(135deg,#0B5E41,#13865D)}
+.heroi .sub{color:rgba(255,255,255,.75)}
+.rotulo{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;opacity:.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip b{font-weight:700}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--tinta);color:#fff}
+.btn.claro{background:#fff;color:var(--tinta)}.btn.leve{background:var(--fundo);color:var(--tinta)}
+.grade{display:grid;gap:18px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}h1{font-size:24px}}
+.kpi{background:var(--cartao);border-radius:16px;box-shadow:var(--sombra);padding:16px 18px}
+.kpi span{display:block;color:var(--suave);font-size:12.5px}.kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
+.kpi small{color:var(--suave)}
+.jogo{display:grid;grid-template-columns:28px 1fr 210px 44px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--linha)}
+.jogo:first-of-type{border-top:0}
+.jogo .n{color:var(--suave);font-weight:700;text-align:center}
+.jogo .t{font-weight:600}.jogo .t small{display:block;color:var(--suave);font-weight:400;font-size:12.5px}
+.barra{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--linha)}
+.barra i{display:block}.b1{background:var(--verde)}.bx{background:var(--cinza)}.b2{background:var(--azul)}
+.pcts{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:4px;font-variant-numeric:tabular-nums}
+.pcts b{color:var(--tinta)}
+.fav{font-weight:800;text-align:center;border-radius:10px;padding:6px 0;background:var(--verde2);color:var(--verde)}
+.alerta{color:var(--vermelho);cursor:help}
+@media(max-width:620px){.jogo{grid-template-columns:24px 1fr 44px}.jogo .pb{grid-column:2/4;grid-row:2}.jogo .fav{grid-column:3;grid-row:1}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--suave);font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--linha)}
+td{padding:10px;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+tr.linha{cursor:pointer}tr.linha:hover td{background:#FAFBF9}
+.num{text-align:right;white-space:nowrap}.cen{text-align:center}
+.p13{color:var(--verde);font-weight:800}.p14{background:var(--ouro2);color:var(--ouro);font-weight:800;border-radius:6px;padding:1px 6px}
+.rolagem{overflow-x:auto}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.filtros button{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.filtros input,.filtros select{border:1px solid var(--linha);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;background:#fff}
+.graf{position:relative;height:280px}
+.vazio{color:var(--suave);text-align:center;padding:30px}
+.detalhe td{background:#FAFBF9}
+.ok{color:var(--verde);font-weight:700}.erro{color:var(--vermelho);font-weight:700}
+.marcas{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.aviso{background:var(--ouro2);color:#6B4D12;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:12px}
+.heroi .aviso{background:rgba(255,255,255,.12);color:#fff}
+details summary{cursor:pointer;font-weight:700}
+.vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vermelho);margin-right:6px;animation:pis 1.2s infinite}
+@keyframes pis{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo"><div class="marca">Loteca <span>Elite Pro</span></div><div class="atual" id="atual">carregando…</div></div>
+  <nav role="tablist">
+    <button role="tab" data-t="semana" aria-selected="true">Semana</button>
+    <button role="tab" data-t="vivo" aria-selected="false">Ao vivo</button>
+    <button role="tab" data-t="desempenho" aria-selected="false">Desempenho</button>
+    <button role="tab" data-t="historico" aria-selected="false">Histórico</button>
+    <a href="./">Painel completo →</a>
+  </nav>
+</header>
+<main id="tela"><div class="vazio">Carregando dados…</div></main>
+<script>
+var D = null, V = null, TELA = 'semana', GR = {}, H_FILTRO = 'todos', H_BUSCA = '', H_ABERTO = null, H_LIM = 30, D_TIPO = 'cartela_644';
+var R = '1X2';
+var TIPOS = { minima: 'Aposta mínima (R$ 4)', simples_200: 'Jogo perfeito até R$ 200', espalhado_200: 'Desdobre R$ 200', cartela_644: 'Cartela 6+4+4 (R$ 2.592)', base_4d5t: '4 duplos + 5 triplos (R$ 7.776)' };
+var CUSTO = { minima: 4, simples_200: 162, espalhado_200: 200, cartela_644: 2592, base_4d5t: 7776 };
+var CORES = ['#0F7A55', '#2F5D8A', '#B07D1E', '#B4372B', '#6B4FA0', '#13201A'];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function brl(v) { return v == null ? '—' : (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)).toLocaleString('pt-BR'); }
+function pc(v, c) { return v == null ? '—' : (100 * v).toFixed(c == null ? 0 : c).replace('.', ',') + '%'; }
+function nome(s) {
+  s = String(s || '').replace(/\/[A-Z]{0,3}$/, '').replace(/-[A-Z]{2,3}$/, '').trim().toLowerCase();
+  return s.replace(/(^|\s|-)([a-zà-ú])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\b(De|Da|Do|Dos|Das)\b/g, function (m) { return m.toLowerCase(); });
+}
+function baixar(n, t) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = n; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400); }
+function txtVol(vols) { return vols.map(function (v) { return v.map(function (x) { return String(x).toLowerCase().split('').join('.'); }).join(';'); }).join('\n') + '\n'; }
+function grafico(id, cfg) { if (!window.Chart) return; if (GR[id]) GR[id].destroy(); var el = document.getElementById(id); if (el) GR[id] = new Chart(el, cfg); }
+if (window.Chart) { Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif'; Chart.defaults.color = '#66716B'; Chart.defaults.plugins.legend.labels.boxWidth = 12; Chart.defaults.animation = false; }
+
+// ---------------------------------------------------------------- SEMANA
+function telaSemana() {
+  var S = D.semana; if (!S) return '<div class="cartao vazio">Nenhum concurso aberto agora.</div>';
+  var DS = S.decisao_semana && S.decisao_semana.concurso === S.concurso ? S.decisao_semana : null, h = '';
+  if (DS) {
+    h += '<section class="cartao heroi' + (DS.boa ? ' boa' : '') + '"><div class="rotulo">Concurso ' + S.concurso + ' · decisão da semana</div>' +
+      '<h1>' + (DS.boa ? 'Semana boa: jogar ' + brl(DS.acao.valor) : 'Semana comum: não jogar') + '</h1>' +
+      '<div class="sub">' + (DS.boa ? 'O retorno esperado passou de 100%. Jogue no valor moderado (prêmio menos dividido).' :
+        'O retorno esperado está abaixo de 100%: apostar agora devolve, em média, menos do que custa. Se quiser manter a chance, no máximo ' + brl(DS.acao.valor) + '.') + '</div>' +
+      '<div class="chips"><span class="chip">Prêmio estimado <b>' + brl(DS.premio_estimado) + '</b></span><span class="chip">Retorno esperado <b>' + pc(DS.retorno_esperado_moderado) + '</b> (joga a partir de 100%)</span>' +
+      '<span class="chip">Chance de 14 <b>' + pc(DS.acao.p14, 2) + '</b></span><span class="chip">13 ou 14 <b>' + pc(DS.acao.p13, 1) + '</b></span></div>' +
+      (DS.volantes_marcas && DS.volantes_marcas.length ? '<button class="btn claro" id="baixarDS">Baixar ' + DS.volantes_marcas.length + ' volantes · ' + brl(DS.acao.valor) + '</button>' : '') +
+      '<div class="aviso">Regra em prova: nas semanas boas do histórico o modelo prometeu mais do que entregou. O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.</div></section>';
+  }
+  h += '<section class="cartao"><h2>Os 14 jogos</h2><div class="sub" style="margin-bottom:8px">Chance de cada resultado pelo motor (odds do mercado). Verde = mandante, cinza = empate, azul = visitante. ⚠ = fato da semana com efeito comprovado contra o favorito.</div>' +
+    S.jogos.map(function (j) {
+      var p = j.p, f = p.indexOf(Math.max.apply(null, p)), at = (j.ficha && j.ficha.atencao) || [];
+      return '<div class="jogo"><div class="n">' + j.jogo + '</div><div class="t">' + esc(nome(j.mandante)) + ' × ' + esc(nome(j.visitante)) +
+        (at.length ? ' <span class="alerta" title="' + esc(at.join(' · ')) + '">⚠</span>' : '') + '</div>' +
+        '<div class="pb"><div class="barra"><i class="b1" style="width:' + 100 * p[0] + '%"></i><i class="bx" style="width:' + 100 * p[1] + '%"></i><i class="b2" style="width:' + 100 * p[2] + '%"></i></div>' +
+        '<div class="pcts">' + p.map(function (x, k) { return k === f ? '<b>' + pc(x) + '</b>' : '<span>' + pc(x) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="fav" title="favorito do motor">' + R[f] + '</div></div>';
+    }).join('') + '</section>';
+  var I = S.ideal && S.ideal.concurso === S.concurso ? S.ideal : null;
+  if (I) {
+    h += '<section class="cartao"><details><summary>Outras montagens (combinação ideal por valor)</summary><div class="sub" style="margin:6px 0 10px">Máxima chance = a maior chance de 14 pelo dinheiro. Valor moderado = quase a mesma chance, com o prêmio dividido por menos gente.</div><div class="rolagem"><table><thead><tr><th>Valor</th><th>Montagem</th><th class="num">Chance de 14</th><th class="num">13 ou 14</th><th></th></tr></thead><tbody>' +
+      I.montagens.filter(function (m) { return m.volantes_marcas; }).map(function (m, n) {
+        return '<tr><td>' + brl(m.valor) + '</td><td>' + esc(m.montagem.replace(/\s*\(.*$/, '')) + '</td><td class="num"><b>' + pc(m.p14, 2) + '</b></td><td class="num">' + pc(m.p13, 1) + '</td><td class="num"><button class="btn leve" data-ideal="' + I.montagens.indexOf(m) + '">Baixar</button></td></tr>';
+      }).join('') + '</tbody></table></div></details></section>';
+  }
+  return h;
+}
+function ligaSemana() {
+  var S = D.semana, b = document.getElementById('baixarDS');
+  if (b) b.onclick = function () { baixar('loteca_' + S.concurso + '_decisao.txt', txtVol(S.decisao_semana.volantes_marcas)); };
+  document.querySelectorAll('[data-ideal]').forEach(function (x) { x.onclick = function () { var m = S.ideal.montagens[+x.dataset.ideal]; baixar('loteca_' + S.concurso + '_R' + m.valor + '.txt', txtVol(m.volantes_marcas)); }; });
+}
+
+// ---------------------------------------------------------------- AO VIVO
+function pontosVivo(vols, res) {
+  if (!vols || !vols.length) return null;
+  var melhor = 0, com = 0;
+  res.forEach(function (r) { if (r) com++; });
+  vols.forEach(function (v) { var p = 0; v.forEach(function (m, i) { if (res[i] && String(m).toUpperCase().indexOf(res[i]) >= 0) p++; }); melhor = Math.max(melhor, p); });
+  return { pontos: melhor, com: com };
+}
+function telaVivo() {
+  var S = D.semana, h = '';
+  if (V && V.jogos && S && V.concurso === S.concurso) {
+    var res = []; V.jogos.forEach(function (g) { res[g.jogo - 1] = g.resultado || null; });
+    var ini = V.jogos.filter(function (g) { return g.placar; }).length;
+    var DS = S.decisao_semana, pv = DS ? pontosVivo(DS.volantes_marcas, res) : null;
+    h += '<div class="grade g4"><div class="kpi"><span>Concurso</span><b>' + V.concurso + '</b><small>atualizado ' + esc((V.atualizado_utc || '').replace('T', ' ').replace('Z', ' UTC')) + '</small></div>' +
+      '<div class="kpi"><span>Jogos com placar</span><b>' + ini + ' de 14</b></div>' +
+      '<div class="kpi"><span>Jogo da decisão</span><b>' + (pv ? pv.pontos + ' pts' : '—') + '</b><small>' + (pv ? 'de ' + pv.com + ' jogos com resultado' : '') + '</small></div>' +
+      '<div class="kpi"><span>Favoritos certos</span><b>' + S.jogos.filter(function (j, i) { return res[i] && R[j.p.indexOf(Math.max.apply(null, j.p))] === res[i]; }).length + '</b><small>até agora</small></div></div>';
+    h += '<section class="cartao" style="margin-top:18px"><h2>Placar</h2><div class="rolagem"><table><thead><tr><th>#</th><th>Jogo</th><th class="cen">Placar</th><th>Situação</th><th class="cen">Favorito</th></tr></thead><tbody>' +
+      V.jogos.map(function (g) {
+        var j = S.jogos[g.jogo - 1], f = j ? R[j.p.indexOf(Math.max.apply(null, j.p))] : '', ok = g.resultado ? (g.resultado === f) : null;
+        var vivo = /ao vivo|intervalo/.test(g.situacao || '');
+        return '<tr><td>' + g.jogo + '</td><td>' + esc(nome(g.mandante)) + ' × ' + esc(nome(g.visitante)) + '</td><td class="cen"><b>' + (g.placar ? g.placar.join(' × ') : '—') + '</b></td><td>' + (vivo ? '<span class="vivo"></span>' : '') + esc(g.situacao || '') + '</td><td class="cen ' + (ok == null ? '' : ok ? 'ok' : 'erro') + '">' + f + (ok == null ? '' : ok ? ' ✓' : ' ✗') + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  } else h += '<section class="cartao vazio">Os placares aparecem aqui quando os jogos do concurso ' + (S ? S.concurso : '') + ' começarem.</section>';
+  var C = D.conferencia, ult = C && C.ao_vivo ? C.ao_vivo.filter(function (x) { return x.resultado; })[0] : null;
+  if (ult) {
+    h += '<section class="cartao"><h2>Último concurso conferido: ' + ult.c + '</h2><div class="sub">Resultado ' + esc(ult.resultado) + (ult.provisorio ? ' (provisório, ' + esc(ult.provisorio) + ')' : '') + ' · previsão ' + esc(ult.versao) + ' gravada antes dos jogos</div>' +
+      '<div class="grade g4" style="margin-top:14px">' + Object.keys(ult.jogos).filter(function (t) { return ult.jogos[t].pontos != null; }).slice(0, 8).map(function (t) {
+        var x = ult.jogos[t], cl = x.pontos === 14 ? 'p14' : x.pontos >= 13 ? 'p13' : '';
+        return '<div class="kpi"><span>' + esc((C.tipos[t] || t).replace(/\s*\(.*$/, '')) + '</span><b class="' + cl + '">' + x.pontos + ' pts</b><small>' + (x.premio ? brl(x.premio) : x.pontos >= 13 ? 'aguardando rateio' : '—') + '</small></div>';
+      }).join('') + '</div></section>';
+  }
+  return h;
+}
+
+// ---------------------------------------------------------------- DESEMPENHO
+function telaDesempenho() {
+  var C = D.conferencia; if (!C) return '<div class="cartao vazio">Conferência ainda não gerada.</div>';
+  var S = C.simulado[D_TIPO] || {}, h = '';
+  h += '<div class="filtros"><select id="dtipo">' + Object.keys(TIPOS).map(function (t) { return '<option value="' + t + '"' + (t === D_TIPO ? ' selected' : '') + '>' + TIPOS[t] + '</option>'; }).join('') + '</select></div>';
+  h += '<div class="grade g4"><div class="kpi"><span>Concursos simulados</span><b>' + (S.concursos || '—') + '</b><small>só com as odds de antes do jogo</small></div>' +
+    '<div class="kpi"><span>Pontos médios</span><b>' + String(S.pontos_medios || '—').replace('.', ',') + '</b></div>' +
+    '<div class="kpi"><span>13 ou 14 · 14</span><b>' + (S.fez_13_ou_14 != null ? S.fez_13_ou_14 + ' · ' + S.fez_14 : '—') + '</b><small>' + (S.fez_13_ou_14 ? '1 a cada ' + Math.round(S.concursos / S.fez_13_ou_14) + ' concursos' : '') + '</small></div>' +
+    '<div class="kpi"><span>Retorno (prêmio ÷ gasto)</span><b>' + (S.retorno != null ? pc(S.retorno) : '—') + '</b><small>líquido de IR</small></div></div>';
+  h += '<section class="cartao" style="margin-top:18px"><h2>Pontos por concurso — ' + esc(TIPOS[D_TIPO]) + '</h2><div class="sub">Pontos que o jogo do modelo faria em cada concurso (simulado) e os gravados ao vivo. Linha tracejada = 13 pontos.</div><div class="graf"><canvas id="gpts"></canvas></div></section>';
+  h += '<section class="cartao"><h2>Saldo acumulado se tivesse usado o modelo</h2><div class="sub">Prêmios líquidos menos o que foi apostado, concurso a concurso (rateio oficial). Mostra se a regra se paga.</div><div class="graf" style="height:320px"><canvas id="gsaldo"></canvas></div></section>';
+  h += '<div class="grade g2"><section class="cartao"><h2>Prometido × entregue</h2><div class="sub">Quando o motor dá X% ao favorito, ele acerta X%? (calibração)</div><div class="graf"><canvas id="gcal"></canvas></div></section>' +
+    '<section class="cartao"><h2>Motor × sites</h2><div class="sub">Pontos por concurso, mesmos jogos e mesma estrutura.</div><div class="graf"><canvas id="gsites"></canvas></div></section></div>';
+  return h;
+}
+function ligaDesempenho() {
+  var C = D.conferencia; if (!C) return;
+  var sel = document.getElementById('dtipo'); if (sel) sel.onchange = function () { D_TIPO = sel.value; mostrar(); };
+  var L = (C.simulado_concursos || []).slice().sort(function (a, b) { return a.c - b.c; }).filter(function (x) { return x.pts[D_TIPO] != null; });
+  var vivo = (C.ao_vivo || []).filter(function (x) { return x.jogos[D_TIPO] && x.jogos[D_TIPO].pontos != null; });
+  var cs = L.map(function (x) { return x.c; }), vs = L.map(function (x) { return x.pts[D_TIPO]; });
+  vivo.slice().reverse().forEach(function (x) { if (cs.indexOf(x.c) < 0) { cs.push(x.c); vs.push(null); } });
+  var vivoSerie = cs.map(function (c) { var x = vivo.filter(function (y) { return y.c === c; })[0]; return x ? x.jogos[D_TIPO].pontos : null; });
+  var media = vs.map(function (v, i) { var w = vs.slice(Math.max(0, i - 9), i + 1).filter(function (x) { return x != null; }); return w.length ? w.reduce(function (a, b) { return a + b; }, 0) / w.length : null; });
+  grafico('gpts', { type: 'line', data: { labels: cs, datasets: [
+    { label: 'Simulado', data: vs, showLine: false, pointRadius: 2.5, borderColor: '#A9B1AC', backgroundColor: '#A9B1AC' },
+    { label: 'Ao vivo', data: vivoSerie, showLine: false, pointRadius: 6, borderColor: '#B07D1E', backgroundColor: '#B07D1E' },
+    { label: 'Média de 10 concursos', data: media, pointRadius: 0, borderColor: '#0F7A55', borderWidth: 2.5, tension: .3 },
+    { label: '13 pontos', data: cs.map(function () { return 13; }), pointRadius: 0, borderColor: '#B4372B', borderDash: [6, 4], borderWidth: 1 }] },
+    options: { maintainAspectRatio: false, scales: { y: { min: 4, max: 14, ticks: { stepSize: 2 } }, x: { ticks: { maxTicksLimit: 10 } } } } });
+  var RG = D.regra;
+  if (RG) {
+    var nomes = Object.keys(RG.regras).filter(function (n) { return !/^A\./.test(n); });
+    grafico('gsaldo', { type: 'line', data: { labels: RG.concursos, datasets: nomes.map(function (n, k) {
+      var r = RG.regras[n], s = 0; return { label: n.replace(/^[A-Z0-9]+\.\s*/, ''), data: r.custo.map(function (g, i) { s += r.premio[i] - g; return Math.round(s); }), pointRadius: 0, borderWidth: 2, borderColor: CORES[k % CORES.length], tension: .1 };
+    }) }, options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + brl(c.raw); } } } },
+      scales: { y: { ticks: { callback: function (v) { return brl(v); } } }, x: { ticks: { maxTicksLimit: 10 } } } } });
+  }
+  var F = (D.aprendizado || {}).faixas || [];
+  grafico('gcal', { type: 'bar', data: { labels: F.map(function (f) { return f.faixa; }), datasets: [
+    { label: 'Prometido', data: F.map(function (f) { return 100 * f.previsto; }), backgroundColor: '#A9B1AC', borderRadius: 6 },
+    { label: 'Entregue', data: F.map(function (f) { return 100 * f.real; }), backgroundColor: '#0F7A55', borderRadius: 6 }] },
+    options: { maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + '%'; } } } } } });
+  var Sx = D.sites || [], grupos = [];
+  Sx.forEach(function (s) { if (grupos.indexOf(s.comparacao) < 0) grupos.push(s.comparacao); });
+  grafico('gsites', { type: 'bar', data: { labels: grupos.map(function (g) { return g.replace(/\s*\(.*\)/, ''); }), datasets: [
+    { label: 'Site', data: grupos.map(function (g) { var x = Sx.filter(function (s) { return s.comparacao === g && !/^Nosso/.test(s.quem); })[0]; return x ? x.pontos : null; }), backgroundColor: '#A9B1AC', borderRadius: 6 },
+    { label: 'Motor', data: grupos.map(function (g) { var x = Sx.filter(function (s) { return s.comparacao === g && /^Nosso/.test(s.quem); })[0]; return x ? x.pontos : null; }), backgroundColor: '#0F7A55', borderRadius: 6 }] },
+    options: { maintainAspectRatio: false } });
+}
+
+// ---------------------------------------------------------------- HISTÓRICO
+function telaHistorico() {
+  var C = D.conferencia || {}, M = {};
+  (C.simulado_concursos || []).forEach(function (x) { M[x.c] = x; });
+  var vivo = {}; (C.ao_vivo || []).forEach(function (x) { vivo[x.c] = x; });
+  var L = (D.historico || []).filter(function (c) {
+    if (H_BUSCA && String(c.c).indexOf(H_BUSCA) < 0) return false;
+    var m = M[c.c]; if (!m) return H_FILTRO === 'todos';
+    var mx = Math.max.apply(null, Object.keys(m.pts).map(function (t) { return m.pts[t] || 0; }));
+    return H_FILTRO === 'todos' || (H_FILTRO === '13' && mx >= 13) || (H_FILTRO === '14' && mx === 14);
+  });
+  var T = ['simples_200', 'espalhado_200', 'cartela_644', 'base_4d5t'];
+  var h = '<section class="cartao"><h2>Todos os concursos</h2><div class="sub">O que cada jogo do modelo faria em cada concurso, só com as odds de antes do jogo. Clique num concurso para ver jogo a jogo.</div>' +
+    '<div class="filtros"><input id="hbusca" placeholder="Buscar concurso" value="' + esc(H_BUSCA) + '" inputmode="numeric">' +
+    [['todos', 'Todos'], ['13', 'Com 13 ou 14'], ['14', 'Com 14']].map(function (f) { return '<button data-hf="' + f[0] + '" aria-pressed="' + (H_FILTRO === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="rolagem"><table><thead><tr><th>Concurso</th><th>Data</th><th class="cen">Favoritos</th>' + T.map(function (t) { return '<th class="cen">' + esc(TIPOS[t].replace(/\s*\(.*$/, '')) + '</th>'; }).join('') + '<th class="num">Prêmio do 14</th><th class="num">Ganhadores</th></tr></thead><tbody>';
+  if (!L.length) h += '<tr><td colspan="9" class="vazio">Nenhum concurso com esse filtro.</td></tr>';
+  var total = L.length; L = L.slice(0, H_LIM);
+  L.forEach(function (c) {
+    var m = M[c.c], fav = c.jogos.filter(function (g) { return g.res === g.fav; }).length;
+    var cel = function (p) { return p == null ? '—' : '<span class="' + (p === 14 ? 'p14' : p >= 13 ? 'p13' : '') + '">' + p + '</span>'; };
+    h += '<tr class="linha" data-c="' + c.c + '"><td><b>' + c.c + '</b>' + (vivo[c.c] ? ' <span class="sub">· ao vivo</span>' : '') + '</td><td>' + esc(c.data) + '</td><td class="cen">' + fav + '/14</td>' +
+      T.map(function (t) { return '<td class="cen">' + cel(m ? m.pts[t] : null) + '</td>'; }).join('') +
+      '<td class="num">' + (c.premio14 ? brl(c.premio14) : 'acumulou') + '</td><td class="num">' + (c.ganhadores14 == null ? '—' : c.ganhadores14) + '</td></tr>';
+    if (H_ABERTO === c.c) {
+      h += '<tr class="detalhe"><td colspan="9"><table><thead><tr><th>#</th><th>Jogo</th><th>Chance 1 · X · 2</th><th class="cen">Resultado</th><th class="cen">Favorito</th><th class="cen">Jogo perfeito</th><th class="cen">6+4+4</th></tr></thead><tbody>' +
+        c.jogos.map(function (g) {
+          var marca = function (s) { return '<span class="marcas">' + esc(s) + '</span> ' + (s.indexOf(g.res) >= 0 ? '<span class="ok">✓</span>' : '<span class="erro">✗</span>'); };
+          return '<tr><td>' + g.j + '</td><td>' + esc(nome(g.m)) + ' × ' + esc(nome(g.v)) + (g.liga ? '<br><span class="sub">' + esc(g.liga) + '</span>' : '') + '</td><td>' + g.p.map(function (x) { return pc(x); }).join(' · ') + '</td><td class="cen"><b>' + g.res + '</b>' + (g.res !== g.fav ? (g.res === 'X' ? ' <span class="sub">empate</span>' : ' <span class="sub">zebra</span>') : '') + '</td><td class="cen">' + g.fav + '</td><td class="cen">' + marca(g.s) + '</td><td class="cen">' + marca(g.q) + '</td></tr>';
+        }).join('') + '</tbody></table></td></tr>';
+    }
+  });
+  return h + '</tbody></table></div>' + (total > L.length ? '<div class="cen" style="margin-top:14px"><button class="btn leve" id="hmais">Mostrar mais (' + (total - L.length) + ' restantes)</button></div>' : '') + '</section>';
+}
+function ligaHistorico() {
+  var b = document.getElementById('hbusca'); if (b) b.oninput = function () { H_BUSCA = b.value.replace(/\D/g, ''); mostrar(); var n = document.getElementById('hbusca'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+  document.querySelectorAll('[data-hf]').forEach(function (x) { x.onclick = function () { H_FILTRO = x.dataset.hf; H_LIM = 30; mostrar(); }; });
+  var mais = document.getElementById('hmais'); if (mais) mais.onclick = function () { H_LIM += 50; mostrar(); };
+  document.querySelectorAll('tr.linha').forEach(function (tr) { tr.onclick = function () { var c = +tr.dataset.c; H_ABERTO = H_ABERTO === c ? null : c; mostrar(); }; });
+}
+
+// ---------------------------------------------------------------- navegação
+function mostrar() {
+  var el = document.getElementById('tela');
+  var f = { semana: [telaSemana, ligaSemana], vivo: [telaVivo, null], desempenho: [telaDesempenho, ligaDesempenho], historico: [telaHistorico, ligaHistorico] }[TELA];
+  try { el.innerHTML = f[0](); if (f[1]) f[1](); } catch (e) { el.innerHTML = '<div class="cartao vazio">Não consegui montar esta tela: ' + esc(e.message) + '</div>'; console.error(e); }
+}
+document.querySelectorAll('nav button').forEach(function (b) {
+  b.onclick = function () { TELA = b.dataset.t; document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); location.hash = TELA; mostrar(); };
+});
+function peloHash() {
+  var hs = (location.hash || '').slice(1);
+  if (['semana', 'vivo', 'desempenho', 'historico'].indexOf(hs) < 0 || hs === TELA && D) return false;
+  TELA = hs; document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === hs); });
+  return true;
+}
+peloHash();
+window.addEventListener('hashchange', function () { if (peloHash() && D) mostrar(); });
+function carregaVivo() { return fetch('dados/ao_vivo.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) { V = v; if (TELA === 'vivo') mostrar(); }); }
+fetch('dados/painel.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+  D = d;
+  document.getElementById('atual').textContent = (d.semana ? 'Concurso ' + d.semana.concurso + ' aberto · ' : '') + 'dados de ' + String(d.gerado || '').replace('T', ' ').slice(0, 16);
+  mostrar();
+  return carregaVivo();
+}).catch(function (e) { document.getElementById('tela').innerHTML = '<div class="cartao vazio">Não consegui carregar os dados: ' + esc(e.message) + '</div>'; });
+setInterval(carregaVivo, 60000);
+</script>
+</body>
+</html>
