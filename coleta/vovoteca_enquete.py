@@ -146,7 +146,7 @@ def main(modo):
     finais, parciais = listar_imagens(paginas=9 if modo in ("historico", "parciais") else 1)
     cef = grade_caixa()
     if modo == "aberto":
-        return registrar_aberto(parciais, cef)
+        return registrar_aberto(parciais, cef, finais)
     if modo == "parciais":
         minimo = int(os.environ.get("CONCURSO_MINIMO", "895"))  # 895 = inicio das odds da Arena
         alvo = {c: v for c, v in parciais.items()
@@ -174,20 +174,36 @@ def main(modo):
 ABERTO = os.path.join(DADOS, "vovoteca_massa_aberto.csv")
 
 
-def registrar_aberto(parciais, cef):
+def concurso_aberto():
+    """o concurso da grade aberta: o maior concurso_N.csv previsto pelo motor (motor/saida)."""
+    import glob
+    ns = [int(os.path.basename(a)[9:-4]) for a in glob.glob(os.path.join(os.path.dirname(DADOS), "..", "motor", "saida",
+                                                                           "concurso_*.csv"))
+          if os.path.basename(a)[9:-4].isdigit()]
+    return max(ns) if ns else None
+
+
+def registrar_aberto(parciais, cef, finais=None):
     """Guarda a parcial mais recente do concurso ainda aberto (o que se sabe da
     massa ANTES do fechamento). Registro prospectivo: nunca e sobrescrito; cada
     nova parcial publicada vira um novo bloco de 14 linhas."""
-    if not parciais:
+    finais = finais or {}
+    if not parciais and not finais:
         print("nenhuma parcial encontrada")
         return
-    c = max(parciais)
-    url = parciais[c]["url"]
+    # concurso aberto = o mais recente com alguma enquete; vale a imagem mais nova dele (parcial ou, se o site so
+    # publicar a final antes do fechamento, a final — no 1285 nao houve parcial)
+    c = concurso_aberto()
+    if c is None or (c not in parciais and c not in finais):
+        print(f"concurso aberto {c}: o site ainda nao publicou enquete")
+        return
+    cand = [x for x in (parciais.get(c), finais.get(c)) if x]
+    url = max(cand, key=lambda x: x["date"])["url"]
     ja = _ler_csv(ABERTO)
     if any(r["arquivo"] == url.rsplit("/", 1)[-1] for r in ja):
         print(f"parcial do concurso {c} ja registrada ({url.rsplit('/', 1)[-1]})")
         return
-    linhas = _processa_seguro(c, url, cef, "parcial")
+    linhas = _processa_seguro(c, url, cef, "final" if finais.get(c, {}).get("url") == url else "parcial")
     if not linhas:
         return
     linhas = [l for l in linhas if l["soma_ok"]]

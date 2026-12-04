@@ -167,6 +167,21 @@ def pegar(url, nome_cache):
     return None
 
 
+def fotmob_vivo():
+    """um teste rapido no inicio: se a FotMob nao responde, a coleta inteira vai direto pela ESPN (sem gastar
+    ~1 minuto por rodada em tentativas). Desde nov/2026 a FotMob esta fora do ar."""
+    if FOT_FORA["fora"]:
+        return
+    try:
+        r = requests.get(f"{FOT}/matches?date={dt.date.today():%Y%m%d}", headers=HEAD, timeout=6)
+        if r.status_code == 200:
+            return
+    except Exception:
+        pass
+    FOT_FORA["fora"] = True
+    print("FotMob fora do ar: esta coleta vai direto pela ESPN", flush=True)
+
+
 def falha_fot():
     """3 falhas seguidas da FotMob: desliga nesta rodada e tudo vai pela ESPN (espn_fatos.py)."""
     FOT_FORA["falhas"] += 1
@@ -268,13 +283,49 @@ def clima(lat, lon, inicio, historico):
     except Exception:
         return "", ""
 
+_ALT = {"conhecidas": None, "fora": False}
+
+
+def _altitudes_conhecidas():
+    """altitude de cada estadio ja gravado (a altitude de um estadio nao muda): (lat, lon) arredondados -> metros."""
+    if _ALT["conhecidas"] is None:
+        _ALT["conhecidas"] = {}
+        for arq in ("sentinela_jogos.csv", "sentinela_aberto.csv"):
+            try:
+                for r in csv.DictReader(open(os.path.join(DADOS, arq), encoding="utf-8")):
+                    if r.get("lat") and r.get("lon") and r.get("altitude_m") not in ("", None):
+                        _ALT["conhecidas"][(round(float(r["lat"]), 2), round(float(r["lon"]), 2))] = int(float(r["altitude_m"]))
+            except Exception:
+                pass
+    return _ALT["conhecidas"]
+
+
 def altitude(lat, lon):
     if os.environ.get("CLIMA", "1") == "0" or lat in ("", None) or lon in ("", None):
         return ""
-    d = pegar(f"https://api.open-meteo.com/v1/elevation?latitude={lat:.3f}&longitude={lon:.3f}",
-              f"elev_{lat:.3f}_{lon:.3f}.json")
+    k = (round(float(lat), 2), round(float(lon), 2))
+    conh = _altitudes_conhecidas()
+    if k in conh:
+        return conh[k]
+    if _ALT["fora"]:
+        return ""
+    url = f"https://api.open-meteo.com/v1/elevation?latitude={lat:.3f}&longitude={lon:.3f}"
+    arq = os.path.join(CACHE, f"elev_{lat:.3f}_{lon:.3f}.json")
     try:
-        return round(d["elevation"][0])
+        if os.path.exists(arq):
+            d = json.load(open(arq, encoding="utf-8"))
+        else:
+            r = requests.get(url, headers=HEAD, timeout=15)
+            if r.status_code == 429:  # limite do servico: segue sem altitude nesta rodada (sem esperar a cada jogo)
+                _ALT["fora"] = True
+                print("  altitude: limite de pedidos do Open-Meteo; o resto desta rodada vai sem altitude nova", flush=True)
+                return ""
+            r.raise_for_status()
+            d = r.json()
+            os.makedirs(CACHE, exist_ok=True)
+            json.dump(d, open(arq, "w", encoding="utf-8"))
+        conh[k] = round(d["elevation"][0])
+        return conh[k]
     except Exception:
         return ""
 
@@ -386,6 +437,7 @@ def fatos(c, j, mandante, visitante, data, resultado=None, historico=True):
 
 
 def historico():
+    fotmob_vivo()
     partes, parte = int(os.environ.get("PARTES", "1")), int(os.environ.get("PARTE", "0"))
     arq = os.path.join(DADOS, "sentinela_jogos.csv" if partes == 1 else f"sentinela_jogos_p{parte}.csv")
     feitos = set()
@@ -444,6 +496,7 @@ def completar_clima():
 
 def aberto():
     """Grade do concurso aberto (arquivo do motor) -> fatos de hoje. Acrescenta, nunca sobrescreve."""
+    fotmob_vivo()
     sys.path.insert(0, os.path.join(REPO, "motor"))
     import camada1
     c = camada1.concurso_aberto()

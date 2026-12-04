@@ -33,6 +33,11 @@ jobs:
       - name: Odd mais recente (so as ligas da grade)
         run: |
           timeout 180 python coleta/odds_api.py || echo "odds - falhou nesta rodada"
+      - name: Enquete da massa (parcial mais nova antes do fechamento das 15h)
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr) > /dev/null 2>&1 || echo "sem OCR nesta rodada"
+          pip install -q pillow pytesseract opencv-python-headless || true
+          timeout 240 python -W ignore coleta/vovoteca_enquete.py aberto || echo "enquete: nada novo nesta rodada"
       - name: Recalculo de sabado e painel
         run: |
           timeout 120 python coleta/rateio_mega.py || echo "rateio de reserva (Mega Loterias): sem atualizacao"
@@ -49,7 +54,7 @@ jobs:
         run: |
           git config user.name "loteca-bot"
           git config user.email "loteca-bot@users.noreply.github.com"
-          for p in motor/registro_previsoes.csv coleta/dados/rateio_caixa.csv coleta/dados/premio_estimado.csv coleta/dados/odds_api.csv coleta/dados/odds_api_creditos.txt coleta/dados/odds_quinta_sabado.csv motor/saida motor/lab_sabado.md motor/apostas motor/conferencia.md docs/dados; do
+          for p in motor/registro_previsoes.csv coleta/dados/vovoteca_massa_aberto.csv coleta/dados/rateio_caixa.csv coleta/dados/premio_estimado.csv coleta/dados/odds_api.csv coleta/dados/odds_api_creditos.txt coleta/dados/odds_quinta_sabado.csv motor/saida motor/lab_sabado.md motor/apostas motor/conferencia.md docs/dados; do
             if [ -e "$p" ]; then git add "$p"; else echo "ausente (ignorado): $p"; fi
           done
           git diff --cached --quiet && exit 0

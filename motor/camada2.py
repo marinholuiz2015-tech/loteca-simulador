@@ -58,18 +58,22 @@ def odds_por_concurso():
 
 def massa_por_concurso():
     out = defaultdict(dict)
-    versao = {}
+    versao, fonte = {}, {}
     for nome in ("vovoteca_massa.csv", "vovoteca_massa_aberto.csv"):
+        aberto = nome.endswith("_aberto.csv")
         for r in ler(os.path.join(DADOS, nome)):
             if r.get("soma_ok") != "1":
                 continue
             c, j = int(r["concurso"]), int(r["jogo"])
-            if j in out[c] and versao.get((c, j)) == "parcial":
-                continue  # a parcial (antes do fechamento) e a que existe na hora de decidir
+            # a parcial (antes do fechamento) e a que existe na hora de decidir; no arquivo do concurso aberto as
+            # linhas sao gravadas em ordem de coleta, entao a mais nova (registrada antes da decisao) substitui
+            if j in out[c] and versao.get((c, j)) == "parcial" and not (aberto and fonte.get((c, j)) == "aberto"):
+                continue
             q = np.array([float(r["massa_1"]), float(r["massa_x"]), float(r["massa_2"])])
             if q.sum() > 0:
                 out[c][j] = q / q.sum()
                 versao[(c, j)] = r.get("versao", "")
+                fonte[(c, j)] = "aberto" if aberto else "historico"
     return out
 
 

@@ -265,7 +265,10 @@ def fatos_espn(c, j, mandante, visitante, datas, campos, pegar, clima, altitude,
     venue = (sm.get("gameInfo") or {}).get("venue") or ev.get("venue") or {}
     ll = coordenadas(casa, venue, pegar, dados)
     lat, lon = ll if ll else ("", "")
-    chuva, temp = clima(lat, lon, inicio, historico) if ll else ("", "")
+    # historico com SEM_CLIMA=1: o clima fica para o passo "clima" (NASA POWER e lenta); assim a coleta dos fatos anda
+    # muitos mais jogos por rodada
+    sem_clima = historico and os.environ.get("SEM_CLIMA") == "1"
+    chuva, temp = clima(lat, lon, inicio, historico) if ll and not sem_clima else ("", "")
     alt = altitude(lat, lon) if ll else ""
     hn, hs = confronto(sm, inicio, idc)
     linha.update(match_id=f"espn:{ev['id']}", fot_casa=casa, fot_fora=fora, liga=NOME_LIGA.get(ev["liga"], ev["liga"]), liga_id=ev["liga"],
