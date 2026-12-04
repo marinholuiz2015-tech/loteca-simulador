@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.22.0 — 04/12/2026 (rateio de reserva ligado)
+- A Caixa recusa pedidos dos servidores do GitHub desde 27/11, e o rateio parou no 1284. O coletor de reserva `coleta/rateio_mega.py` (Mega Loterias, conferido com a Caixa em 24 concursos: todos os números iguais) existia, mas não estava em nenhuma rotina. Agora roda na conferência de resultados (antes do placar e da conferência), na coleta de quinta (antes das camadas 2 e 3 e da decisão da semana) e no sábado. Também grava o prêmio estimado do concurso aberto (`coleta/dados/premio_estimado.csv`), que a decisão da semana já lia.
+- 1285 e 1286 entraram (1285: sem ganhador do 14, acumulou R$ 1,4 mi; 1286: 1.328 ganhadores do 14). A conferência do motor passa a mostrar os prêmios: no 1286, os jogos de R$ 200 fizeram 13 (R$ 11) e a máxima chance de R$ 2.592 fez 14 (R$ 1.953, prêmio muito dividido).
+- `coleta/rateio_caixa.py` reconfere os 10 últimos concursos: quando a Caixa voltar a responder, o valor oficial substitui o da reserva.
+
 ## Estudo — 04/12/2026 (H6: modelo de ganhadores nas semanas de prêmio alto, pré-registrado)
 - `motor/lab_premio_alto.py` → `motor/lab_premio_alto.md`: o "R$ 80 mil prometidos × R$ 17 mil recebidos" das 14 semanas boas da Fase 2 cabe na sorte (chance de 48%): 93% do esperado vem do 14; esperava ~1,2 catorze e saíram 2, em semanas muito divididas. Ganhadores do 14 e do 13 calibrados nas quatro faixas de prêmio da Loteca e nas rodadas suecas com prêmio acumulado; prêmio do 13 calibrado no quartil de prêmio alto. **Modelo mantido, sem ajuste.**
 - Decisão da semana: o aviso "regra em prova, o modelo prometeu mais do que entregou" foi trocado pelo resultado do teste, com a faixa provável (14 semanas boas: mediana ~R$ 19 mil, de R$ 170 a R$ 380 mil). O texto vem de `motor/lab_premio_alto.json`.
