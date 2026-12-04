@@ -95,3 +95,6 @@ Acesso com senha: o painel abre em `/painel/` do app do Render (rotas em `app.py
 - **Fatos do jogo**: FotMob primeiro; se não responder (3 falhas), `coleta/sentinela/espn_fatos.py` gera a mesma linha pela ESPN + Open-Meteo. `FOTMOB=0` força a ESPN.
 - **Calendário** (`motor/calendario.py`): versão pela distância até o primeiro jogo do concurso (oficial ≤ 60 h, atualização ≤ 8 h, nada depois do início); sem horário, regra do dia da semana.
 - **Garantia** (`scripts/garantia_previsao.py`, workflow "Garantia da previsao"): várias vezes ao dia confere se a versão que vale agora já está no registro; se não estiver, dispara a coleta (`treino=nao`).
+
+## Conferência do motor (03/12/2026)
+`motor/conferencia.py registrar` congela os jogos indicados da última previsão do concurso aberto (`motor/apostas/indicados.csv`); `motor/conferencia.py` confere com o resultado (oficial ou provisório) e o rateio, e roda o simulado em todo o histórico → `motor/conferencia.md`, `docs/dados/conferencia.json` e a aba "Conferência do motor" do painel.

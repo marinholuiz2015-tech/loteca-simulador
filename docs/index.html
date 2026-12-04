@@ -270,6 +270,7 @@ select.sel,input.sel{border-color:#C9CED2;border-radius:7px}
 <button role="tab" data-aba="apostas" aria-selected="false">Lista de apostas</button>
 <button role="tab" data-aba="semana" aria-selected="false">Análise da semana</button>
 <button role="tab" data-aba="vivo" aria-selected="false">Placar ao vivo</button>
+<button role="tab" data-aba="motorconf" aria-selected="false">Conferência do motor</button>
 <button role="tab" data-aba="historico" aria-selected="false">Histórico</button>
 <button role="tab" data-aba="erros" aria-selected="false">Onde erramos</button>
 <button role="tab" data-aba="financeiro" aria-selected="false">Simulações</button>
@@ -282,6 +283,7 @@ select.sel,input.sel{border-color:#C9CED2;border-radius:7px}
 <section id="meujogo" class="aba" hidden></section>
 <section id="desdobre" class="aba" hidden></section>
 <section id="financeiro" class="aba" hidden></section>
+<section id="motorconf" class="aba" hidden></section>
 <section id="historico" class="aba" hidden></section>
 <section id="erros" class="aba" hidden></section>
 <section id="kpis" class="aba" hidden></section>
@@ -315,7 +317,7 @@ document.querySelectorAll('nav.secundaria button').forEach(function (b) {
   b.addEventListener('click', function () {
     document.querySelectorAll('nav.secundaria button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     document.querySelectorAll('.aba').forEach(function (s) { s.hidden = s.id !== b.dataset.aba; });
-    if (D) { var f = { financeiro: abaFinanceiro, historico: abaHistorico, erros: abaErros }[b.dataset.aba]; if (f) f(); }
+    if (D) { var f = { financeiro: abaFinanceiro, historico: abaHistorico, erros: abaErros, motorconf: abaMotorConf }[b.dataset.aba]; if (f) f(); }
   });
 });
 
@@ -417,6 +419,41 @@ function abaDesdobre() {
     '<div class="stat"><span>No histórico (' + H.length + ' concursos)</span><b>' + he13 + ' × ' + hs13 + '</b><span>vezes com 13 ou 14 (desdobre × jogo perfeito) · 14: ' + he14 + ' × ' + hs14 + '</span></div></div>' +
     '<h3>Volantes para jogar</h3><div id="dvols"></div></div>';
   renderVolantes('dvols', e.volantes, 'loteca_' + S.concurso + '_desdobre', S.jogos);
+}
+
+// ------------------------------------------------ CONFERÊNCIA DO MOTOR (o fato a verificar)
+var MCTODOS = false;
+function abaMotorConf() {
+  var el = document.getElementById('motorconf'), C = D.conferencia;
+  if (!C) { el.innerHTML = '<div class="card vazio"><b>Conferência ainda não gerada.</b>Aparece na próxima atualização do painel.</div>'; return; }
+  var T = ['minima', 'simples_200', 'espalhado_200', 'cartela_644', 'base_4d5t'];
+  var CUSTO = { minima: 'R$ 4', simples_200: 'até R$ 200', espalhado_200: 'R$ 200', cartela_644: 'R$ 2.592', base_4d5t: 'R$ 7.776' };
+  var nomeT = function (t) { return C.tipos[t] || t; };
+  var pt = function (p, extra) { return p == null ? '<span class="sub">—</span>' : '<b class="' + (p === 14 ? 'ok' : p >= 13 ? 'ok' : '') + '"' + (p === 14 ? ' style="background:var(--ouro2);padding:0 4px;border-radius:4px"' : '') + '>' + p + '</b>' + (extra || ''); };
+  var h = '<div class="card"><h2>Conferência do motor — ao vivo</h2><p class="sub">O jogo que o motor indicou fica <b>congelado</b> no momento da previsão (antes dos jogos) e é conferido aqui com o resultado. Esse é o fato a verificar: não muda depois.</p>' +
+    '<div class="rolagem"><table><thead><tr><th>Concurso</th><th>Previsão usada</th><th>Resultado</th>' + T.map(function (t) { return '<th>' + esc(nomeT(t)) + '<br><span class="sub">' + CUSTO[t] + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+    (C.ao_vivo.length ? C.ao_vivo.map(function (it) {
+      return '<tr><td><b>' + it.c + '</b>' + (it.provisorio ? '<br><span class="sub">resultado ' + esc(it.provisorio) + ', provisório</span>' : '') + '</td><td>' + esc(it.versao) + (/reconstru/.test(it.fonte) ? '<br><span class="sub">reconstruída do registro</span>' : '') + '</td><td style="font-family:ui-monospace,monospace">' + esc(it.resultado || 'aguardando') + '</td>' +
+        T.map(function (t) {
+          var x = it.jogos[t]; if (!x) return '<td>—</td>';
+          var tip = x.marcas ? ' title="' + esc(x.marcas.replace(/;/g, ' ')) + '"' : '';
+          if (x.pontos == null) return '<td' + tip + '><span class="sub">aguardando</span><br><span class="sub">14: ' + pc(x.p14, 2) + '</span></td>';
+          return '<td' + tip + '>' + pt(x.pontos, x.volantes > 1 ? '<br><span class="sub">' + x.vol13 + ' de ' + x.volantes + ' volantes com 13+</span>' : '') + (x.premio ? '<br><span class="ok">' + brl(x.premio) + '</span>' : (x.premio === null && x.pontos >= 13 ? '<br><span class="sub">aguardando rateio</span>' : '')) + '</td>';
+        }).join('') + '</tr>';
+    }).join('') : '<tr><td colspan="8" class="sub">A primeira previsão congelada aparece aqui assim que o concurso tiver resultado.</td></tr>') +
+    '</tbody></table></div><p class="sub" style="margin-bottom:0">Passe o mouse sobre os pontos para ver as marcas daquele jogo. Pontos do desdobre = melhor volante.</p></div>';
+  var S = C.simulado, n = (S.cartela_644 || S.minima || {}).concursos || 0;
+  h += '<div class="card"><h2>Se o motor tivesse jogado desde o concurso 895 — ' + n + ' concursos (simulado)</h2><p class="sub">O mesmo motor nos concursos antigos, só com as odds de antes de cada jogo. Prêmio pelo rateio oficial, entrando como mais um ganhador e já descontado o imposto. Abaixo de 100% de retorno, o jogo perde dinheiro em média.</p>' +
+    '<div class="rolagem"><table><thead><tr><th>Jogo</th><th>Custo</th><th>Pontos médios</th><th>Fez 13 ou 14</th><th>Fez 14</th><th>Gasto</th><th>Prêmios</th><th>Retorno</th></tr></thead><tbody>' +
+    T.filter(function (t) { return S[t]; }).map(function (t) { var x = S[t];
+      return '<tr><td style="text-align:left">' + esc(nomeT(t)) + '</td><td>' + CUSTO[t] + '</td><td>' + String(x.pontos_medios).replace('.', ',') + '</td><td><b>' + x.fez_13_ou_14 + '</b> <span class="sub">(1 a cada ' + (x.fez_13_ou_14 ? Math.round(x.concursos / x.fez_13_ou_14) : '—') + ')</span></td><td><b>' + x.fez_14 + '</b></td><td>' + brl(x.gasto) + '</td><td>' + brl(x.premios) + '</td><td>' + (x.retorno == null ? '—' : '<b class="' + (x.retorno >= 1 ? 'ok' : '') + '">' + pc(x.retorno, 0) + '</b>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  var L = C.simulado_concursos || [], vis = MCTODOS ? L : L.slice(0, 30);
+  h += '<h3>Concurso a concurso</h3><div class="rolagem"><table><thead><tr><th>Concurso</th><th>Data</th><th>Favoritos certos</th>' + T.map(function (t) { return '<th>' + esc(nomeT(t)) + '</th>'; }).join('') + '<th>Prêmio 6+4+4</th></tr></thead><tbody>' +
+    vis.map(function (x) { return '<tr><td><b>' + x.c + '</b></td><td>' + esc(x.data) + '</td><td>' + x.fav + '/14</td>' + T.map(function (t) { return '<td>' + pt(x.pts[t]) + '</td>'; }).join('') + '<td>' + (x.premio.cartela_644 ? brl(x.premio.cartela_644) : '—') + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' + (L.length > 30 ? '<p><a href="#" id="mctodos">' + (MCTODOS ? 'Mostrar só os 30 mais recentes' : 'Mostrar todos os ' + L.length + ' concursos') + '</a></p>' : '') + '</div>';
+  el.innerHTML = h;
+  var a = document.getElementById('mctodos'); if (a) a.onclick = function (e) { e.preventDefault(); MCTODOS = !MCTODOS; abaMotorConf(); };
 }
 
 var aberto = null;
@@ -1175,7 +1212,7 @@ function abaApostasSub() {
 }
 
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-jx]'); if (!b) return; var L = jogLista(), n = Number(b.getAttribute('data-jx')); if (!confirm('Apagar o registro do concurso ' + L[n].conc + '?')) return; L.splice(n, 1); jogGrava(L); abaFinanceiro(); });
-function tudo() { [abaVolante, abaApostas, abaVivo, abaSemana, abaMeuJogo, abaDesdobre, abaFinanceiro, abaHistorico, abaErros, abaKpis].forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); pagSemana(); pagConferencia(); pagBanca(); }
+function tudo() { [abaVolante, abaApostas, abaVivo, abaSemana, abaMeuJogo, abaDesdobre, abaFinanceiro, abaMotorConf, abaHistorico, abaErros, abaKpis].forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); pagSemana(); pagConferencia(); pagBanca(); }
 function carregaVivo() { return fetch('dados/ao_vivo.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) { V = v; if (D) { abaVivo(); if (!document.getElementById('p-conf').hidden) pagConferencia(); } }); }
 function carregaResultados() { return fetch('dados/resultados.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) { RS = x; }); }
 fetch('dados/painel.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
