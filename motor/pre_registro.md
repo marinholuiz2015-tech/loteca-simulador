@@ -601,3 +601,29 @@ Concursos 1150 a 1286 (cofre fora) com rateio do concurso e do anterior.
 Spearman ≥ 0,7 **e** pelo menos 70% das semanas marcadas com razão real ≥ 0,9 **e** pelo menos 5% das semanas
 marcadas. Senão: as semanas de sobra não são previsíveis com o que se sabe antes, e a frente 2 muda de desenho.
 Fica só no relatório (sem dinheiro, sem painel): é um estudo de reconhecimento.
+
+# Pré-registro S2 — quanto rendem as montagens conforme a semana fica "de sobra" (04/12/2026, 23h35)
+
+Escrito antes de rodar. Frente 2 de `claude/prompt_retorno_100.md`, com o desenho novo pedido pelo S1 (razão
+prevista como número contínuo, agrupada nas mesmas faixas do S1, gravadas antes).
+
+## Base
+Concursos 1150 a 1286 com o modelo de ganhadores disponível (40+ concursos de enquete completa antes), as 14 odds,
+resultado e rateio. Razão prevista = a do S1 (só com o que se sabe antes).
+
+## Montagens (R$ 200 por semana, sempre dentro das 1.296 combinações mais prováveis)
+- **M1:** as 100 mais prováveis.
+- **M3:** as 100 de maior retorno esperado próprio (14 + 13, líquido, modelo M3 com a popularidade atual), entre
+  as 1.296 mais prováveis (a região em que a chance do mercado se mostrou confiável).
+
+## Medidas por faixa de razão prevista (abaixo de 0,5; 0,5 a 0,8; 0,8 a 1,0; 1,0 ou mais)
+Retorno esperado pelo modelo; retorno realizado; bilhetes com 13 feitos × esperados; o que o apostador médio
+recebeu de fato.
+
+## Critério (semanas com razão prevista ≥ 0,8)
+1. Retorno esperado médio da M3 ≥ **100%**.
+2. Calibração: bilhetes com 13 feitos ÷ esperados ≥ 0,7 nessas semanas **e** dinheiro realizado − esperado com
+   força > −2 (o modelo não pode prometer mais do que entrega).
+- Os dois → **sombra**: o painel passa a mostrar "semana de sobra: jogar a M3" quando a razão prevista passar de
+  0,8, sem dinheiro a mais até o cofre (10 semanas de sobra a partir do 1287). Senão, **descarta** e o relatório
+  diz quanto falta.
