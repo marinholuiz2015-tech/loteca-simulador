@@ -576,3 +576,28 @@ semanas (no H11, R$ 238): as grades mudaram com o tempo e o limite antigo ficou 
 - Critério para substituir a R1 do painel: gasto médio entre R$ 170 e R$ 230 **e** 14 esperados por real ≥ 1,3× os
   de P0. Se as duas passarem, a de mais 14 esperados por real. Se nenhuma, a R1 continua em sombra com o aviso de
   que gasta acima do orçamento.
+
+# Pré-registro S1 — semanas de sobra: dá para saber antes? (04/12/2026, 23h25)
+
+Escrito antes de rodar. Frente 1 de `claude/prompt_retorno_100.md`.
+
+## Ideia
+Em parte das semanas o prêmio em jogo (pool do 14 + pool do 13) passa do total apostado, por causa do acúmulo.
+Nessas semanas a régua para empatar cai. Antes de testar como jogar nelas (frente 2), é preciso saber se dá para
+reconhecê-las **antes** do fechamento.
+
+## Base
+Concursos 1150 a 1286 (cofre fora) com rateio do concurso e do anterior.
+
+## Medidas
+- **Razão real** = (pool do 14 + pool do 13) ÷ arrecadação do concurso.
+- **Razão prevista** (só com o que se sabe antes): (prêmio estimado do 14 divulgado no concurso anterior + 5,8% ×
+  arrecadação prevista) ÷ arrecadação prevista; arrecadação prevista = mediana das 4 anteriores; 5,8% = mediana do
+  pool do 13 sobre a arrecadação nos concursos anteriores (recalculada só com o passado).
+- Correlação de postos (Spearman) entre prevista e real; entre as semanas marcadas (prevista ≥ 1,0): quantas
+  tiveram real ≥ 0,9; quantas semanas são marcadas.
+
+## Critério para seguir para a frente 2
+Spearman ≥ 0,7 **e** pelo menos 70% das semanas marcadas com razão real ≥ 0,9 **e** pelo menos 5% das semanas
+marcadas. Senão: as semanas de sobra não são previsíveis com o que se sabe antes, e a frente 2 muda de desenho.
+Fica só no relatório (sem dinheiro, sem painel): é um estudo de reconhecimento.
