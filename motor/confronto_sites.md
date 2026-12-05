@@ -2,7 +2,7 @@
 === Arena do AZ x nosso sistema: 361 concursos (mesmos jogos, mesma quantidade de secos/duplos/triplos) ===
                            pontos/conc.  13 ou 14  fez 14  secos certos  duplos certos  retorno
 Arena do AZ                        9.20        15       1         51.5%          73.3%     3.3%
-Nosso (mesma estrutura)            9.90        20       3         59.8%          75.3%    37.2%
+Nosso (mesma estrutura)            9.90        20       3         59.8%          75.3%    37.0%
 
 diferenca de pontos por concurso (nosso - Arena): +0.70 | erro 0.09 | z +8.0 | nosso melhor em 52% dos concursos, empate 26%, Arena melhor 21%
 

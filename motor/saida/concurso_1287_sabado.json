@@ -1,0 +1,274 @@
+{
+ "concurso": 1287,
+ "gerado_utc": "2026-12-05T19:13:37Z",
+ "previsao_quinta_utc": "2026-12-04T11:17:41Z",
+ "com_odd_nova": 9,
+ "jogos": [
+  {
+   "jogo": 1,
+   "mandante": "GRÊMIO/RS",
+   "visitante": "PALMEIRAS/SP",
+   "p_quinta": [
+    0.1314,
+    0.2448,
+    0.6238
+   ],
+   "p_sabado": [
+    0.1314,
+    0.2448,
+    0.6238
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 2,
+   "mandante": "BRENTFORD",
+   "visitante": "MANCHESTER CITY",
+   "p_quinta": [
+    0.279,
+    0.2303,
+    0.4907
+   ],
+   "p_sabado": [
+    0.2901,
+    0.2417,
+    0.4681
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0226
+  },
+  {
+   "jogo": 3,
+   "mandante": "BARCELONA",
+   "visitante": "CELTA DE VIGO",
+   "p_quinta": [
+    0.8719,
+    0.0759,
+    0.0522
+   ],
+   "p_sabado": [
+    0.8577,
+    0.0928,
+    0.0495
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0169
+  },
+  {
+   "jogo": 4,
+   "mandante": "GENOA",
+   "visitante": "TORINO",
+   "p_quinta": [
+    0.4404,
+    0.3026,
+    0.2569
+   ],
+   "p_sabado": [
+    0.4404,
+    0.3026,
+    0.2569
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 5,
+   "mandante": "OSASUNA",
+   "visitante": "ELCHE FC",
+   "p_quinta": [
+    0.4907,
+    0.2641,
+    0.2451
+   ],
+   "p_sabado": [
+    0.4931,
+    0.2654,
+    0.2415
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0036
+  },
+  {
+   "jogo": 6,
+   "mandante": "EVERTON",
+   "visitante": "FULHAM",
+   "p_quinta": [
+    0.411,
+    0.281,
+    0.308
+   ],
+   "p_sabado": [
+    0.4114,
+    0.277,
+    0.3115
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.004
+  },
+  {
+   "jogo": 7,
+   "mandante": "NEW CASTLE",
+   "visitante": "SUNDERLAND",
+   "p_quinta": [
+    0.5471,
+    0.2517,
+    0.2012
+   ],
+   "p_sabado": [
+    0.5437,
+    0.2573,
+    0.199
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0056
+  },
+  {
+   "jogo": 8,
+   "mandante": "LAZIO",
+   "visitante": "ATALANTA BERGAMAS",
+   "p_quinta": [
+    0.4901,
+    0.2435,
+    0.2664
+   ],
+   "p_sabado": [
+    0.4901,
+    0.2435,
+    0.2664
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 9,
+   "mandante": "ATHLETIC BILBAO",
+   "visitante": "REAL MADRID",
+   "p_quinta": [
+    0.1735,
+    0.1899,
+    0.6366
+   ],
+   "p_sabado": [
+    0.1614,
+    0.1845,
+    0.6542
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0176
+  },
+  {
+   "jogo": 10,
+   "mandante": "TOTTENHAM",
+   "visitante": "ARSENAL",
+   "p_quinta": [
+    0.2275,
+    0.2636,
+    0.509
+   ],
+   "p_sabado": [
+    0.2336,
+    0.2675,
+    0.4988
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0102
+  },
+  {
+   "jogo": 11,
+   "mandante": "JUVENTUS",
+   "visitante": "UDINESE",
+   "p_quinta": [
+    0.6985,
+    0.1926,
+    0.1089
+   ],
+   "p_sabado": [
+    0.6985,
+    0.1926,
+    0.1089
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 12,
+   "mandante": "GETAFE",
+   "visitante": "VALENCIA CLUB",
+   "p_quinta": [
+    0.3763,
+    0.3312,
+    0.2926
+   ],
+   "p_sabado": [
+    0.3571,
+    0.3323,
+    0.3106
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0192
+  },
+  {
+   "jogo": 13,
+   "mandante": "MILAN",
+   "visitante": "PARMA",
+   "p_quinta": [
+    0.8319,
+    0.1124,
+    0.0557
+   ],
+   "p_sabado": [
+    0.8319,
+    0.1124,
+    0.0557
+   ],
+   "fonte": "sem odd nova (mantida a de quinta)",
+   "odds_em": "",
+   "mudou_favorito": false,
+   "variacao": 0.0
+  },
+  {
+   "jogo": 14,
+   "mandante": "ATLÉTICO MADRID",
+   "visitante": "REAL BETIS",
+   "p_quinta": [
+    0.6248,
+    0.1998,
+    0.1754
+   ],
+   "p_sabado": [
+    0.6216,
+    0.205,
+    0.1734
+   ],
+   "fonte": "Pinnacle",
+   "odds_em": "2026-12-05T19:03:54Z",
+   "mudou_favorito": false,
+   "variacao": 0.0052
+  }
+ ]
+}

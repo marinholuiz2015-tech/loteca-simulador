@@ -1,5 +1,5 @@
-posts recentes: [1276, 1277, 1279, 1280, 1281, 1282, 1283, 1284, 1285, 1286] | a ler: [1286]
-  concurso 1286 (titulo da imagem: 1286): 14/14 jogos com odds aceitas
+posts recentes: [1277, 1279, 1280, 1281, 1282, 1283, 1284, 1285, 1286, 1287] | a ler: [1287]
+  concurso 1287 (titulo da imagem: 1287): 14/14 jogos com odds aceitas
 == Leitura ==
   imagens                   386
   imagem_falhou             1
