@@ -1,0 +1,38 @@
+{
+ "4T": {
+  "guloso": 9,
+  "novo": 9,
+  "limite": 9,
+  "ref": "9 (ótimo provado)"
+ },
+ "5T": {
+  "guloso": 31,
+  "novo": 27,
+  "limite": 23,
+  "ref": "27 (ótimo provado)"
+ },
+ "3T+4D": {
+  "guloso": 56,
+  "novo": 48,
+  "limite": 40,
+  "ref": "48 (tabela comercial citada pelo Grok)"
+ },
+ "4T+4D": {
+  "guloso": 162,
+  "novo": 148,
+  "limite": 100,
+  "ref": "144 (tabela comercial citada pelo Grok)"
+ },
+ "6T": {
+  "guloso": 90,
+  "novo": 82,
+  "limite": 57,
+  "ref": "≤ 73 (melhor conhecido)"
+ },
+ "5D+5T": {
+  "guloso": 824,
+  "novo": 775,
+  "limite": 486,
+  "ref": "—"
+ }
+}
