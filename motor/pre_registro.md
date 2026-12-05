@@ -464,3 +464,42 @@ H10 saiu em sombra pelas regras gravadas. A conferência dos 13 feitos (que o pr
 a chance do mercado inflada nas combinações pouco jogadas (H10: 47% dos 13 esperados, força −2,1; intermediária:
 58%, força −2,4). Decisão: a H10 fica em sombra **só no relatório**, sem card no painel, até o teste H11 (corrigir a
 chance das combinações pela popularidade). O veredito gravado não muda.
+
+# Pré-registro H11 — gasto flexível pela expectativa (14 + 13), custo-benefício e risco (04/12/2026, 21h20)
+
+Escrito antes de rodar. Pedido do Luiz: o teto da semana pode variar com a expectativa de ganho; o 13 entra na
+conta e na contagem; regras flexíveis, com custo-benefício e risco medidos. Motivado por uma conta exploratória
+(gastar mais nas grades fáceis, com o mesmo dinheiro total, dobrou os 14 esperados), feita com o limite escolhido
+olhando o período todo; aqui o limite vem só do passado.
+
+## Base
+- Concursos < 1287 (cofre) com as 14 odds, resultado, rateio (pool do 14 e do 13) e rateio do concurso anterior:
+  271 concursos. Testados: os que têm pelo menos 40 concursos de enquete completa antes (para o M3) e pelo menos
+  30 concursos testáveis antes (para os limites).
+- Popularidade: enquete quando existe; senão a popularidade pela odd (modelo A do H9), ajustada só com o passado.
+- Ganhadores do 14 e do 13: M3 (H3d/H10), ajustado só com concursos anteriores; prêmio do 13 estimado como no H10.
+- Combinações sempre escolhidas **dentro das 1.296 mais prováveis** (a região em que a chance do mercado se mostrou
+  confiável no H10: 13 feitos = 81% do esperado, força −0,9). Cada combinação custa R$ 2.
+
+## Regras comparadas (orçamento médio = R$ 200 por semana nas regras flexíveis)
+- **R0 (hoje):** R$ 200 toda semana, as 100 combinações mais prováveis.
+- **R1 (frequência):** toda combinação com chance ≥ τ1; teto R$ 1.000. τ1 = o limite que, nos concursos testáveis
+  anteriores, daria gasto médio de R$ 200.
+- **R2 (custo-benefício):** toda combinação (entre as 1.296 mais prováveis) cujo retorno esperado próprio — 14 + 13,
+  líquido de IR — seja ≥ τ2; teto R$ 2.592. τ2 escolhido do mesmo jeito (gasto médio de R$ 200 no passado).
+- **R3 (custo-benefício com risco):** R2 com teto de R$ 1.000 na semana.
+
+## Medidas (por regra, nas mesmas semanas)
+- Gasto total; 14 esperados e feitos; bilhetes com 13 esperados e feitos; semanas com algum prêmio; retorno
+  esperado (M3) e realizado.
+- **Risco:** maior queda acumulada (dinheiro), maior sequência de semanas jogadas sem prêmio, maior gasto numa
+  semana, % de semanas jogadas.
+
+## Critério (contra R0, por real gasto)
+- **R1 em sombra** se: 14 esperados por real ≥ **1,5×** os de R0 **e** (14 + bilhetes com 13) feitos por real não
+  significativamente piores que R0 (força > −2, diferença por semana normalizada pelo gasto total).
+- **R2 e R3 em sombra** se: retorno esperado por real ≥ R0 **+ 10 pontos** **e** retorno realizado não
+  significativamente pior (força > −2) **e** bilhetes com 13 feitos ≥ 70% dos esperados (defesa contra a
+  miragem do H10).
+- Nenhuma entra sem o cofre (10+ concursos a partir do 1287). Sombra = aparece no painel como sugestão de gasto da
+  semana, ao lado da R$ 200 fixa, sem dinheiro a mais até o cofre confirmar.
