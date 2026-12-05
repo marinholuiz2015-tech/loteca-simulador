@@ -567,3 +567,12 @@ Concursos < 1287 com as 14 odds, resultado, rateio do concurso e prêmio estimad
 - Os três → **sombra**; senão, **descarta** e a maneira de jogar fica P1. Limite conhecido: prêmio bruto não
   desconta a divisão com outros ganhadores (semanas de prêmio alto também atraem mais apostadores); por isso o
   dinheiro realizado é conferido.
+
+## H16b — freio na própria R1 (04/12/2026, 23h00, escrito depois do H16 e antes de rodar o H16b)
+O H16 mostrou que a R1 (P1), com o limite tirado de todo o passado, gastou R$ 316 por semana em média nestas
+semanas (no H11, R$ 238): as grades mudaram com o tempo e o limite antigo ficou frouxo. Teste do conserto:
+- **P1j:** limite τ1 tirado só das **últimas 52 semanas** (janela móvel), teto R$ 1.000.
+- **P1f:** P1 com o freio do H16 (gasto acumulado ≤ 1,15 × R$ 200 × semanas; se passar, joga R$ 200 fixos).
+- Critério para substituir a R1 do painel: gasto médio entre R$ 170 e R$ 230 **e** 14 esperados por real ≥ 1,3× os
+  de P0. Se as duas passarem, a de mais 14 esperados por real. Se nenhuma, a R1 continua em sombra com o aviso de
+  que gasta acima do orçamento.
