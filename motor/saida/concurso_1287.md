@@ -1,13 +1,13 @@
 # Loteca 1287 — Camada 1 (motor de previsão)
 
-Gerado em 2026-12-05T19:03:56Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
+Gerado em 2026-12-05T20:42:47Z (UTC). Grade: Guia da Loteria. Probabilidades: odds bet365 sem margem + calibração gama 1.04.
 
 | Jogo | Confronto | 1 | X | 2 | Favorito | Confiança | Ordem | Classe | Duplo |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | GRÊMIO/RS x PALMEIRAS/SP | 13% | 24% | 62% | 2 | 62% | 5º | SECO | X2 (87%) |
-| 2 | BRENTFORD x MANCHESTER CITY | 29% | 24% | 47% | 2 | 47% | 11º | TRIPLO | X2 (71%) |
-| 3 | BARCELONA x CELTA DE VIGO | 86% | 9% | 5% | 1 | 86% | 1º | SECO | 1X (95%) |
-| 4 | GENOA x TORINO | 44% | 30% | 26% | 1 | 44% | 12º | DUPLO | 1X (75%) |
+| 2 | BRENTFORD x MANCHESTER CITY | 27% | 31% | 42% | 2 | 42% | 12º | TRIPLO | X2 (74%) |
+| 3 | BARCELONA x CELTA DE VIGO | 78% | 15% | 7% | 1 | 78% | 2º | SECO | 1X (93%) |
+| 4 | GENOA x TORINO | 44% | 30% | 26% | 1 | 44% | 11º | DUPLO | 1X (75%) |
 | 5 | OSASUNA x ELCHE FC | 49% | 27% | 24% | 1 | 49% | 9º | DUPLO | 1X (76%) |
 | 6 | EVERTON x FULHAM | 41% | 28% | 31% | 1 | 41% | 13º | TRIPLO | 1X (70%) |
 | 7 | NEW CASTLE x SUNDERLAND | 54% | 26% | 20% | 1 | 54% | 7º | DUPLO | 1X (80%) |
@@ -16,18 +16,16 @@ Gerado em 2026-12-05T19:03:56Z (UTC). Grade: Guia da Loteria. Probabilidades: od
 | 10 | TOTTENHAM x ARSENAL | 23% | 27% | 50% | 2 | 50% | 8º | DUPLO | X2 (77%) |
 | 11 | JUVENTUS x UDINESE | 70% | 19% | 11% | 1 | 70% | 3º | SECO | 1X (89%) |
 | 12 | GETAFE x VALENCIA CLUB | 36% | 33% | 31% | 1 | 36% | 14º | TRIPLO | 1X (70%) |
-| 13 | MILAN x PARMA | 83% | 11% | 6% | 1 | 83% | 2º | SECO | 1X (94%) |
+| 13 | MILAN x PARMA | 83% | 11% | 6% | 1 | 83% | 1º | SECO | 1X (94%) |
 | 14 | ATLÉTICO MADRID x REAL BETIS | 62% | 20% | 17% | 1 | 62% | 6º | SECO | 1X (83%) |
 
-Top 4: jogo 3 (1), jogo 13 (1), jogo 11 (1), jogo 9 (2)
-Top 8: jogo 3 (1), jogo 13 (1), jogo 11 (1), jogo 9 (2), jogo 1 (2), jogo 14 (1), jogo 7 (1), jogo 10 (2)
+Top 4: jogo 13 (1), jogo 3 (1), jogo 11 (1), jogo 9 (2)
+Top 8: jogo 13 (1), jogo 3 (1), jogo 11 (1), jogo 9 (2), jogo 1 (2), jogo 14 (1), jogo 7 (1), jogo 10 (2)
 
 ## Alertas de nuance (onde as odds costumam errar)
 
 Nuances confirmadas no período que a busca nunca viu (lista completa: `motor/nuances.md`). Use para escolher o lado do duplo ou subir para triplo.
 
-- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: mandante já está livre do rebaixamento (15º, 44 pts)
-- **Jogo 1** (GRÊMIO/RS x PALMEIRAS/SP): Tabela: os dois sem nada em jogo
 - **Jogo 3** (BARCELONA x CELTA DE VIGO): Rodízio previsto: visitante com 56% de chance de poupar titulares (costume + descanso; mandante 28%) — quando o visitante poupa e o mandante não, o mercado costuma superestimar o visitante; favorece duplo 1X (efeito pequeno, ainda não comprovado no tempo)
 - **Jogo 4** (GENOA x TORINO): todos + visitante com 3+ dias a mais de descanso: o mercado superestima a vitória do visitante em 3.1 pts (real 16.7% x previsto 19.8%)
 - **Jogo 5** (OSASUNA x ELCHE FC): Rodízio previsto: visitante com 50% de chance de poupar titulares (costume + descanso; mandante 27%) — quando o visitante poupa e o mandante não, o mercado costuma superestimar o visitante; favorece duplo 1X (efeito pequeno, ainda não comprovado no tempo)
@@ -43,20 +41,20 @@ Notas positivas favorecem o mandante (no clássico, o empate). Placar completo d
 
 | Jogo | reservas | altitude | viagem | H2H | invicto | desfalques | descanso | clássico | massa |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | — | +0.00 | +0.97 | -0.40 | -0.20 | — | +0.00 | +0.00 | — |
-| 2 | — | +0.00 | +0.79 | -0.80 | -0.20 | — | +0.00 | +0.00 | — |
-| 3 | — | +0.00 | +0.97 | +0.80 | +1.00 | — | +0.00 | +0.00 | — |
-| 4 | — | +0.00 | +0.69 | +0.00 | +0.00 | — | -1.07 | +0.00 | — |
-| 5 | — | +0.00 | +0.89 | +0.20 | +0.80 | — | -0.67 | +0.00 | — |
-| 6 | — | +0.00 | +0.81 | +0.60 | -0.20 | — | +0.30 | +0.00 | — |
-| 7 | — | +0.00 | +0.41 | -0.40 | +0.80 | — | -0.03 | +1.00 | — |
-| 8 | — | +0.00 | +0.88 | +0.00 | +0.00 | — | +0.67 | +0.00 | — |
-| 9 | — | +0.00 | +0.82 | -0.60 | +0.20 | — | +0.30 | +0.00 | — |
-| 10 | — | — | +0.28 | -0.60 | -0.40 | — | -0.30 | +1.00 | — |
-| 11 | — | — | +0.87 | +1.00 | -0.20 | — | -1.43 | +0.00 | — |
-| 12 | — | — | +0.82 | -0.80 | -0.80 | — | +0.03 | +0.00 | — |
-| 13 | — | — | +0.69 | +0.00 | +0.80 | — | -0.73 | +0.00 | — |
-| 14 | — | — | +0.86 | +0.20 | -0.20 | — | -0.33 | +0.00 | — |
+| 1 | — | +0.00 | +0.97 | -0.40 | -0.20 | — | +0.00 | +0.00 | +0.06 |
+| 2 | — | +0.00 | +0.79 | -0.80 | -0.20 | — | +0.00 | +0.00 | -0.19 |
+| 3 | — | +0.00 | +0.97 | +0.80 | +1.00 | — | +0.00 | +0.00 | +0.11 |
+| 4 | — | +0.00 | +0.69 | +0.00 | +0.00 | — | -1.07 | +0.00 | +0.08 |
+| 5 | — | +0.00 | +0.89 | +0.20 | +0.80 | — | -0.67 | +0.00 | +0.35 |
+| 6 | — | +0.00 | +0.81 | +0.60 | -0.20 | — | +0.30 | +0.00 | +0.44 |
+| 7 | — | +0.00 | +0.41 | -0.40 | +0.80 | — | -0.03 | +1.00 | +0.32 |
+| 8 | — | +0.00 | +0.88 | +0.00 | +0.00 | — | +0.67 | +0.00 | +0.29 |
+| 9 | — | +0.00 | +0.82 | -0.60 | +0.20 | — | +0.30 | +0.00 | -0.13 |
+| 10 | — | — | +0.28 | -0.60 | -0.40 | — | -0.30 | +1.00 | -0.15 |
+| 11 | — | — | +0.87 | +1.00 | -0.20 | — | -1.43 | +0.00 | +0.18 |
+| 12 | — | — | +0.82 | -0.80 | -0.80 | — | +0.03 | +0.00 | +0.02 |
+| 13 | — | — | +0.69 | +0.00 | +0.80 | — | -0.73 | +0.00 | +0.02 |
+| 14 | — | — | +0.86 | +0.20 | -0.20 | — | -0.33 | +0.00 | +0.26 |
 
 ## Notícias da semana (setoristas e imprensa)
 
