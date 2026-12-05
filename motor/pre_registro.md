@@ -508,3 +508,35 @@ olhando o período todo; aqui o limite vem só do passado.
 R1, R2 e R3 saíram em sombra pelas regras gravadas. Só a R1 vai ao painel (sugestão de valor da semana, sem dinheiro
 a mais): R2 e R3 gastaram o dobro do orçamento previsto (o limite tirado do passado não segurou a média em R$ 200) e
 dependem do retorno do modelo de ganhadores, que mostrou otimismo no H10. Ficam em sombra só no relatório.
+
+# Pré-registro H15 — desdobres robustos (04/12/2026, 22h35)
+
+Escrito antes de rodar. Pedido do Luiz: desdobres mais robustos. O que já se sabe: as combinações mais prováveis são
+o máximo para a chance de 14 (`combinacao_ideal`); a máxima chance de 13 ou 14 já existe e empatou com ela em 306
+concursos (`combinacao_ideal_historico.md`). Aqui entram três desdobres novos.
+
+## Base
+- Concursos < 1287 com as 14 odds e resultado; dinheiro só onde há rateio (pool e ganhadores do 14 e do 13).
+- Chance de cada combinação = produto das chances do motor (`camada2.prob_mercado`). Nada de popularidade.
+- Mesmo dinheiro para todos: **R$ 200 (100 combinações, principal)** e R$ 1.000 (500, no relatório).
+
+## Desdobres
+- **D1 (referência):** as K combinações mais prováveis (máxima chance de 14).
+- **D2:** máxima chance de terminar com pelo menos um 13 ou 14 (guloso, entre as 20.000 mais prováveis).
+- **D3 (prêmio do 13):** as K de maior p(s)·A14 + p13(s)·A13, em que p13(s) = chance de a combinação fazer 13
+  e A14, A13 = medianas dos prêmios líquidos do 14 e do 13 nos concursos anteriores (só o passado).
+- **D4 (garantia de 13):** secos no favorito e um código de cobertura (raio 1, guloso) nos n jogos mais incertos;
+  n = o maior que cabe no valor. Garante 13 se os secos baterem e o resultado cair nos jogos cobertos.
+
+## Medidas
+- Por concurso: 14 feitos e esperados; bilhetes com 13 feitos e esperados; semana com prêmio (13+) feita e
+  esperada; dinheiro realizado (14 + 13, líquido de IR). Risco: maior seca de prêmio e maior queda.
+
+## Critério (cada desdobre contra D1, a R$ 200)
+1. **Ganho no que é frequente:** semanas com prêmio esperadas ≥ **1,2×** D1 **ou** bilhetes com 13 esperados
+   ≥ **1,3×** D1.
+2. **Realizado confere:** semanas com prêmio feitas ÷ esperadas ≥ 0,7.
+3. **Não perde no realizado:** força > −2 nas semanas com prêmio e no dinheiro, em pares por concurso contra D1.
+- Os três → **sombra** (painel mostra o desdobre ao lado do jogo da semana, sem dinheiro a mais, até 10 concursos
+  do cofre). Senão, **descarta**. Três desdobres: a régua de ganho é de tamanho, não de significância; as forças
+  de conferência valem para os três.
