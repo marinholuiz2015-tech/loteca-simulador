@@ -660,3 +660,75 @@ do concurso). Rateio oficial de `camada2.rateio()`. Concursos < 1287.
 O leitor das VOVOPREVISÕES tinha um erro (em "14 ACERTOS: 3 A 5 APOSTAS ... 13 ACERTOS: ENTRE 80 E 120", lia a
 faixa do 13 para o 14; e não lia "0A 1"). Corrigido e os textos já gravados foram relidos, sem nova coleta.
 Resultado antes: −6,47 (14) e −1,97 (13); depois: −1,37 e −1,96. Veredito igual: não passa.
+
+# Pré-registro H21 — Regra do Luiz: cartão perfeito como termômetro + desdobre de 13+ só nas semanas de chance (05/12/2026, 17h)
+
+Escrito antes de rodar `motor/lab_regra_luiz.py`. Pedido do Luiz: banca de risco de R$ 1.000; jogar só quando a
+semana tiver chance; o cartão perfeito diz se a semana vale; o desdobre é assertivo (13+ ou 14); formato e valor
+mudam com a semana (nada de R$ 200 fixo nem 6+4+4 fixa).
+
+## Transparência (o que já foi visto antes deste texto)
+Em 05/12 à tarde, numa conversa, rodei uma conta exploratória com os números do H15 (`lab_desdobres.json`):
+jogando só quando a chance de prêmio do D2 estava entre as 10% maiores das semanas anteriores, o D2 a R$ 200 teria
+devolvido 210% (33 semanas, 10 com prêmio; sem o maior prêmio, 1210, 45%) e o D1 7%. Este teste **não é cego** a
+essa conta. Por isso: o termômetro aqui é outro (o cartão perfeito), o desdobre é outro (guloso entre 20.000, não
+3.000), os critérios ficam gravados agora, e a palavra final é do cofre (1287+).
+
+## Base
+Concursos < 1287 com as 14 odds e resultado (`lab_desdobres.carregar`); dinheiro só onde há rateio. Chance de cada
+combinação = produto das chances do motor (`camada2.prob_mercado`). Teste no tempo: cada semana só compara com as
+anteriores (mínimo 40 semanas de histórico).
+
+## Termômetro (cartão perfeito)
+T = maior chance de o resultado cair inteiro dentro de um cartão de secos, duplos e triplos com no máximo 7.776
+combinações (o tamanho de 4 secos + 5 duplos + 5 triplos). O formato é o melhor da semana (programação dinâmica,
+duplo = os dois resultados mais prováveis), não fixo.
+**Semana liberada:** T ≥ percentil 90 de T nas semanas anteriores. (Percentil 80 vai no relatório, sem decidir.)
+
+## Valor e desdobre
+- Valor: R$ 1.000 se T ≥ percentil 95 do passado; R$ 500 se entre 90 e 95. Teto R$ 1.000 (a banca).
+- Desdobre principal: máxima chance de pelo menos um 13+ (guloso entre as 20.000 combinações mais prováveis).
+  Comparação no relatório: as mais prováveis (máxima chance de 14), mesmo valor, mesmas semanas.
+
+## Banca (relatório, na ordem real dos concursos)
+R$ 1.000 iniciais; se a banca não paga o valor da semana, joga o maior valor que cabe entre R$ 500 e R$ 200; abaixo
+de R$ 200, para. 50% de cada prêmio líquido volta para a banca, 50% vai para o bolso. Mostrar saldo, bolso, maior
+queda e onde pararia.
+
+## Medidas e critério
+1. **A seleção funciona:** com o mesmo desdobre e valor (D2, R$ 500), a taxa de semanas com prêmio **feitas** nas
+   semanas liberadas é ≥ 1,5× a das não liberadas, com força ≥ 2 (comparação de proporções).
+2. **Realizado confere:** semanas com prêmio feitas ÷ esperadas nas liberadas ≥ 0,7.
+3. Dinheiro realizado e o mesmo sem o maior prêmio: só no relatório (amostra pequena; não decide).
+- 1 e 2 → **sombra** (painel avisa a semana liberada, mostra o desdobre e a banca do Luiz; dinheiro real só com
+  10+ semanas liberadas no cofre no mesmo sentido). Senão → **descarta**, e a conta exploratória acima fica
+  registrada como sorte de um concurso.
+- Próximo degrau já previsto (H21b, gravado à parte quando chegar a vez): busca local no desdobre de 13+.
+
+# Pré-registro H21b e H21c — desdobre de 13+ com busca local; termômetro de valor (05/12/2026, 17h30)
+
+Escrito antes de rodar `motor/lab_desdobre_local.py` e `motor/lab_termometro_valor.py`. Continuação do H21 (sombra:
+o termômetro de chance acerta 4× mais semanas com prêmio, mas elas pagam pouco). Os dois degraus são
+independentes; a ordem fica gravada: H21b primeiro, H21c depois (o H21c usa o desdobre que ele mesmo declara, sem
+depender do H21b).
+
+## H21b — busca local no desdobre de 13+ (`motor/lab_desdobre_local.py`)
+- Base: as mesmas 259 semanas do H21 (concursos < 1287, 40+ semanas de histórico), R$ 500 e R$ 1.000.
+- Ponto de partida: o guloso do H21 (20.000 candidatas). Busca local: tira a combinação que cobre menos chance
+  sozinha e põe a candidata que mais acrescenta; aceita só se a chance de 13+ sobe; até 300 trocas por semana.
+- Medida principal (com poder, porque é conta exata semana a semana): chance esperada de semana com prêmio (13+).
+- **Entra no lugar do guloso** se a chance esperada média subir ≥ 2% (relativo) a R$ 500 e as semanas com prêmio
+  feitas ÷ esperadas continuarem ≥ 0,7. Senão, **descarta** (o guloso fica).
+
+## H21c — termômetro de valor (`motor/lab_termometro_valor.py`)
+- Base: semanas com o modelo de ganhadores calibrado só com o passado (`lab_gasto_flexivel.preparar`, M3 com a
+  enquete ou a popularidade pela odd, prêmio e apostas previstos antes do concurso), concursos < 1287.
+- Valor da semana V = retorno esperado (prêmio líquido do 14 + 13, já dividido pelos ganhadores previstos) das 250
+  combinações mais prováveis (R$ 500), ÷ R$ 500. Usar só as mais prováveis evita a miragem das combinações raras
+  (H10/S2).
+- **Semana liberada:** V ≥ percentil 90 de V nas semanas anteriores (mínimo 30). Relatório: liberadas pelos dois
+  termômetros (chance do H21 e valor) ao mesmo tempo.
+- Desdobre: as 250 mais prováveis (o mesmo do cálculo de V).
+- Critério: (1) retorno esperado médio nas liberadas ≥ 100%; (2) calibração: bilhetes com 13 feitos ÷ esperados
+  nas liberadas ≥ 0,7 e prêmio realizado ÷ esperado ≥ 0,5 no conjunto das liberadas.
+  (1) e (2) → **sombra**. Só (1) → miragem de novo, **descarta**. O dinheiro realizado vai no relatório.
