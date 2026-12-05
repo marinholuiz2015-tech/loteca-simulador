@@ -131,6 +131,8 @@ function telaAnalise(S) {
     h += '<div class="sub" style="margin-top:8px"><b>Em teste (sombra), sem dinheiro a mais:</b> a regra de frequência jogaria ' + brl(R1.valor) + ' nesta semana, no formato ' +
       esc(R1.estrutura.replace(/^(\d+)\+(\d+)\+(\d+)$/, '$1 secos + $2 duplos + $3 triplos')) + ' (chance de 14 ' + pc(R1.p14, 2) + ', 13 ou 14 ' + pc(R1.p13, 1) +
       '). Gasta mais nas grades fáceis e nada nas difíceis, com o mesmo dinheiro por ano; só vale depois de 10 concursos de confirmação.</div>';
+  } else if (GS && GS.freio) {
+    h += '<div class="sub" style="margin-top:8px"><b>Em teste (sombra):</b> a regra de frequência jogaria mais nesta semana, mas o freio de orçamento segurou em R$ 200 (o gasto acumulado desde o 1287 não pode passar de 15% acima de R$ 200 por semana; as semanas sem jogo liberam espaço para as boas).</div>';
   } else if (GS && GS.valor === 0) {
     h += '<div class="sub" style="margin-top:8px"><b>Em teste (sombra):</b> a regra de frequência não jogaria nesta semana (grade difícil).</div>';
   }

@@ -12,7 +12,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PRECO = 2
 
 
-def sugestao(P):
+HIST = os.path.join(AQUI, "saida", "gasto_flexivel_historico.json")  # gravado pelas rotinas (motor/saida)
+INICIO = 1287  # começo do cofre: o freio conta o que a R1 teria gasto desde aqui
+
+
+def sugestao(P, c=None):
     cfg = json.load(open(os.path.join(AQUI, "gasto_flexivel.json")))
     P = np.clip(np.asarray(P, float), 1e-4, 1)
     P = P / P.sum(1, keepdims=True)
@@ -29,5 +33,20 @@ def sugestao(P):
     D = (top[:k, None] // pot[None, :]) % 3
     t = (1 - P) / P
     p13 = float((p[:k] * t[np.arange(14), D].sum(1)).sum()) if k else 0.0
-    return {"regra": "R1 (frequência) — em sombra", "valor": k * PRECO, "combinacoes": k,
+    # freio (H16b): gasto acumulado da R1 desde o 1287 <= 1,15 x R$ 200 x semanas; se passar, R$ 200 fixos
+    freio = False
+    if c is not None and c >= INICIO:
+        try:
+            hist = json.load(open(HIST))
+        except Exception:
+            hist = {}
+        antes = sum(v for cc, v in hist.items() if INICIO <= int(cc) < c)
+        semanas = c - INICIO + 1
+        if antes + k * PRECO > 1.15 * 200 * semanas:
+            freio = True
+            k = 100
+            p13 = float((p[:k] * t[np.arange(14), ((top[:k, None] // pot[None, :]) % 3)].sum(1)).sum())
+        hist[str(c)] = k * PRECO
+        json.dump(hist, open(HIST, "w"), indent=1, sort_keys=True)
+    return {"regra": "R1 (frequência) — em sombra", "valor": k * PRECO, "freio": freio, "combinacoes": k,
             "p14": float(p[:k].sum()), "bilhetes13": p13, "estudo": cfg["estudo"]}

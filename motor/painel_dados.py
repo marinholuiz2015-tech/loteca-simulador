@@ -85,7 +85,7 @@ def semana():
         print("ficha falhou:", e)
     try:  # sombra do H11 (R1): quanto jogar nesta semana pela frequência de 14
         import gasto_flexivel as gf
-        sombra = gf.sugestao([j["p"] for j in jogos])
+        sombra = gf.sugestao([j["p"] for j in jogos], c)
     except Exception as e:
         print("gasto flexivel falhou:", e)
         sombra = None

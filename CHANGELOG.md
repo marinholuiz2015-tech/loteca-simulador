@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.29.0 — 04/12/2026 (H16: a maneira completa de jogar — pré-registrado; freio na R1; guia `motor/como_jogar.md`)
+- `motor/lab_jogo_completo.py` → `.md`: R1 + prêmio da semana com freio (P2) **descarta** (gastou R$ 255 por semana e perdeu 13% dos 14 esperados). Achado: a própria R1 gastou R$ 316 por semana nestas semanas (limite frouxo com a mudança das grades).
+- **H16b (freio na R1):** gasto acumulado desde o 1287 ≤ 1,15 × R$ 200 × semanas; se passar, R$ 200 fixos. Gasto de R$ 230 por semana, 1,46× mais 14 esperados por real, 72% das semanas jogadas. **Substitui a R1 da sombra** (`motor/gasto_flexivel.py`; histórico em `motor/saida/gasto_flexivel_historico.json`); o painel avisa quando o freio segura.
+- **`motor/como_jogar.md`:** as 6 decisões de cada semana (quanto, quais combinações, formato, qual odd, onde ter cuidado, leitura do Luiz), o que não ajuda e o que esperar.
+
 ## Estudo — 04/12/2026 (H15: desdobres robustos — pré-registrado)
 - `motor/lab_desdobres.py` → `motor/lab_desdobres.md`: 277 concursos no tempo, mesmo dinheiro (R$ 200 e R$ 1.000). Máxima chance de 13+ (D2): +10% de semanas com prêmio esperadas, abaixo da régua (1,2×). Prêmio do 13 (D3): escolhe as mesmas combinações das mais prováveis. Fechamento clássico com garantia de 13 por código de cobertura (D4): 25% menos semanas com prêmio e menos da metade dos bilhetes com 13. **Descartam**: o desdobre atual (combinações mais prováveis) continua sendo o melhor.
 
