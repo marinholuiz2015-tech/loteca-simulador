@@ -1,6 +1,6 @@
 {
  "concurso": 1287,
- "atualizado_utc": "2026-12-05T19:13Z",
+ "atualizado_utc": "2026-12-05T21:15Z",
  "jogos": [
   {
    "jogo": 1,
@@ -17,20 +17,28 @@
    "mandante": "BRENTFORD",
    "visitante": "MANCHESTER CITY",
    "inicio_utc": "2026-12-05T20:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
-   "match_id": "espn:401879214"
+   "situacao": "intervalo",
+   "placar": [
+    0,
+    1
+   ],
+   "resultado": "2",
+   "match_id": "espn:401879214",
+   "fonte": "espn"
   },
   {
    "jogo": 3,
    "mandante": "BARCELONA",
    "visitante": "CELTA DE VIGO",
    "inicio_utc": "2026-12-05T20:00Z",
-   "situacao": "não começou",
-   "placar": null,
-   "resultado": null,
-   "match_id": "espn:401882783"
+   "situacao": "intervalo",
+   "placar": [
+    1,
+    0
+   ],
+   "resultado": "1",
+   "match_id": "espn:401882783",
+   "fonte": "espn"
   },
   {
    "jogo": 4,
