@@ -420,3 +420,47 @@ odd (`camada2.massa_estimada`: q ∝ p^k · e^{b1 no 1, b2 no 2}). H9 acrescenta
 - 9a e 9b passam → **sombra** (o cofre a partir do 1287 ainda não tem 10 concursos com rateio); entra quando o
   cofre confirmar.
 - Qualquer degrau falha → **descarta**; H10 roda com a popularidade atual.
+
+# Pré-registro H10 — montagem pelo retorno do 14 + 13 (04/12/2026, 20h50)
+
+Escrito antes de rodar. Segundo degrau da escada H9 → H10. H9 foi descartada, então H10 usa a popularidade atual
+(enquete; jogo sem enquete pela odd).
+
+## Ideia
+A montagem intermediária atual (H3d, ao vivo) só olha o 14 e usa uma regra fixa (perder no máximo 20% da chance de
+14). Cada combinação jogada é uma aposta separada: paga o 14 se for o resultado e paga o 13 se estiver a um erro dele.
+Então o retorno esperado é **somável por combinação**, e a montagem ótima é escolher as K de maior retorno:
+
+- R(s) = p(s) · L(prêmio14 ÷ (W14(s) + ½)) + Σ_{o a um erro de s} p(o) · L(prêmio13 ÷ (W13(o) + ½))
+- p = chance do mercado (motor); W14, W13 = ganhadores previstos pelo M3 (o mesmo do H3d; W13(o) usa a
+  popularidade das 28 combinações a um erro de o); L = prêmio líquido de IR (`camada3.liquido`).
+- prêmio14 estimado = o do M3 (estimado/acumulado do concurso anterior); prêmio13 estimado = mediana de
+  (pool do 13 ÷ arrecadação) nos concursos de treino × arrecadação do concurso anterior.
+- Sem piso de chance de 14: é a conta que decide.
+
+## Base e teste
+- Mesma base do H3d (`lab_rateio.carregar`: enquete completa, odds, rateio), só concursos < 1287 (cofre).
+- Teste no tempo: blocos de 20 depois dos 40 primeiros; M3 e razão do 13 só com concursos anteriores.
+- Montagens comparadas com o mesmo dinheiro: C (máxima chance), I (intermediária atual, H3d), **V (H10)**.
+  Principal: **R$ 2.592** (mesma base do H3d). R$ 200 vai no relatório.
+
+## Critério (os três para sair em sombra)
+1. **Calibração do 13** (o termo novo de que V depende): resíduo médio do log dos ganhadores do 13
+   (real − previsto pelo M3) dentro do erro de 95% nas três faixas de popularidade do resultado.
+2. **Ganho no retorno esperado**, com a mesma conta (14 + 13, líquido) para todas: R(V) − R(I) ≥ **+10 pontos
+   percentuais** do valor apostado, na média dos concursos testados, a R$ 2.592.
+3. **Conferência no realizado:** diferença de retorno realizado V − I com força > −2 (não pode ser
+   significativamente pior). 14 e 13 feitos vão no relatório.
+
+## Saída
+- Os três passam → **sombra** (o cofre ainda não tem 10 concursos): V roda no painel ao lado da intermediária,
+  sem dinheiro a mais, e entra quando o cofre confirmar.
+- Qualquer um falha → **descarta**; a intermediária atual continua.
+- Limite conhecido: o retorno esperado de V é otimista (é o próprio critério que ela maximiza). O critério 1 e o
+  realizado são as defesas contra isso.
+
+## Desvio — H10 (04/12/2026, 21h10)
+H10 saiu em sombra pelas regras gravadas. A conferência dos 13 feitos (que o pré-registro mandava reportar) mostrou
+a chance do mercado inflada nas combinações pouco jogadas (H10: 47% dos 13 esperados, força −2,1; intermediária:
+58%, força −2,4). Decisão: a H10 fica em sombra **só no relatório**, sem card no painel, até o teste H11 (corrigir a
+chance das combinações pela popularidade). O veredito gravado não muda.

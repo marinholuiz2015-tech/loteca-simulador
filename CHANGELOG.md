@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H10: montagem pelo retorno do 14 + 13 — pré-registrado)
+- `motor/lab_retorno_13.py` → `motor/lab_retorno_13.md`: escolhe as combinações pelo retorno esperado somando o 14 e o 13, líquido de IR, sem piso de chance. 114 concursos no tempo, R$ 2.592: 13 calibrado nas três faixas, retorno esperado +46 pontos sobre a intermediária, realizado −6,4% (força −1,38). **Sombra** pelas regras gravadas.
+- **Alerta:** quanto menos jogadas as combinações, mais a chance do mercado exagera (13 feitos ÷ esperados: máxima chance 0,81; intermediária 0,58, força −2,4; H10 0,47, força −2,1). O retorno de 111% da H10 não é crível. Desvio registrado: sombra só no relatório, sem card no painel, até o H11 (corrigir a chance das combinações pela popularidade).
+
 ## Estudo — 04/12/2026 (H9: índice de torcida por clube — protocolo v2, pré-registrado)
 - **Protocolo v2** gravado em `motor/pre_registro.md`: teste em escada, medida que sai toda semana (o dinheiro realizado só confere), cofre intocado a partir do 1287 e três saídas (entra, sombra, descarta).
 - `motor/lab_torcida.py` → `motor/lab_torcida.md`: índice por clube somado à popularidade pela odd. 9a (prever a enquete, 3.243 jogos no tempo): força +5,92, o efeito existe (Palmeiras, Flamengo, Fluminense, Corinthians acima da odd). 9b (prever quantos ganham, 107 concursos com jogos sem enquete): força +1,31 (14: −0,17; 13: +1,90). **Descarta** — o efeito é real, mas pequeno demais para mudar a conta dos ganhadores. Próximo degrau (H10, retorno do 14 + 13) roda com a popularidade atual.
