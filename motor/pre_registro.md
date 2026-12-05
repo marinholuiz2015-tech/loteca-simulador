@@ -704,3 +704,31 @@ queda e onde pararia.
   10+ semanas liberadas no cofre no mesmo sentido). Senão → **descarta**, e a conta exploratória acima fica
   registrada como sorte de um concurso.
 - Próximo degrau já previsto (H21b, gravado à parte quando chegar a vez): busca local no desdobre de 13+.
+
+# Pré-registro H21b e H21c — desdobre de 13+ com busca local; termômetro de valor (05/12/2026, 17h30)
+
+Escrito antes de rodar `motor/lab_desdobre_local.py` e `motor/lab_termometro_valor.py`. Continuação do H21 (sombra:
+o termômetro de chance acerta 4× mais semanas com prêmio, mas elas pagam pouco). Os dois degraus são
+independentes; a ordem fica gravada: H21b primeiro, H21c depois (o H21c usa o desdobre que ele mesmo declara, sem
+depender do H21b).
+
+## H21b — busca local no desdobre de 13+ (`motor/lab_desdobre_local.py`)
+- Base: as mesmas 259 semanas do H21 (concursos < 1287, 40+ semanas de histórico), R$ 500 e R$ 1.000.
+- Ponto de partida: o guloso do H21 (20.000 candidatas). Busca local: tira a combinação que cobre menos chance
+  sozinha e põe a candidata que mais acrescenta; aceita só se a chance de 13+ sobe; até 300 trocas por semana.
+- Medida principal (com poder, porque é conta exata semana a semana): chance esperada de semana com prêmio (13+).
+- **Entra no lugar do guloso** se a chance esperada média subir ≥ 2% (relativo) a R$ 500 e as semanas com prêmio
+  feitas ÷ esperadas continuarem ≥ 0,7. Senão, **descarta** (o guloso fica).
+
+## H21c — termômetro de valor (`motor/lab_termometro_valor.py`)
+- Base: semanas com o modelo de ganhadores calibrado só com o passado (`lab_gasto_flexivel.preparar`, M3 com a
+  enquete ou a popularidade pela odd, prêmio e apostas previstos antes do concurso), concursos < 1287.
+- Valor da semana V = retorno esperado (prêmio líquido do 14 + 13, já dividido pelos ganhadores previstos) das 250
+  combinações mais prováveis (R$ 500), ÷ R$ 500. Usar só as mais prováveis evita a miragem das combinações raras
+  (H10/S2).
+- **Semana liberada:** V ≥ percentil 90 de V nas semanas anteriores (mínimo 30). Relatório: liberadas pelos dois
+  termômetros (chance do H21 e valor) ao mesmo tempo.
+- Desdobre: as 250 mais prováveis (o mesmo do cálculo de V).
+- Critério: (1) retorno esperado médio nas liberadas ≥ 100%; (2) calibração: bilhetes com 13 feitos ÷ esperados
+  nas liberadas ≥ 0,7 e prêmio realizado ÷ esperado ≥ 0,5 no conjunto das liberadas.
+  (1) e (2) → **sombra**. Só (1) → miragem de novo, **descarta**. O dinheiro realizado vai no relatório.
