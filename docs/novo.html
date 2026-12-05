@@ -134,6 +134,14 @@ function telaSemana() {
         (jaRegistrado(S.concurso, DS.volantes_marcas) ? '<span class="chip">✓ registrado na banca</span>' : '<button class="btn leve" id="pagueiDS">Já paguei este jogo</button>') : '') +
       '<div class="aviso">' + esc(DS.aviso || 'O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.') + '</div></section>';
   }
+  var GS = S.gasto_sombra;
+  if (GS) {
+    h += '<section class="cartao"><div class="rotulo">Em teste (sombra) · sem dinheiro a mais</div>' +
+      '<h2>' + (GS.valor > 0 ? 'Regra de frequência: jogaria ' + brl(GS.valor) + ' nesta semana' : 'Regra de frequência: não jogaria nesta semana') + '</h2>' +
+      '<div class="sub">Gasta mais nas grades fáceis e nada nas difíceis, com o mesmo dinheiro por ano (média de R$ 200 por semana, teto de R$ 1.000). No teste no tempo, teve 1,6× mais 14 por real que os R$ 200 fixos e quedas menores. Só vale dinheiro depois de 10 concursos de confirmação.</div>' +
+      (GS.valor > 0 ? '<div class="chips"><span class="chip">Chance de 14 <b>' + pc(GS.p14, 2) + '</b></span><span class="chip">Bilhetes com 13 esperados <b>' + GS.bilhetes13.toFixed(2).replace('.', ',') + '</b></span><span class="chip">' + GS.combinacoes + ' combinações</span></div>' : '') +
+      '</section>';
+  }
   h += '<section class="cartao"><h2>Os 14 jogos</h2><div class="sub" style="margin-bottom:8px">Chance de cada resultado pelo motor (odds do mercado). Verde = mandante, cinza = empate, azul = visitante. ⚠ = fato da semana com efeito comprovado contra o favorito.</div>' +
     S.jogos.map(function (j) {
       var p = j.p, f = p.indexOf(Math.max.apply(null, p)), at = (j.ficha && j.ficha.atencao) || [];

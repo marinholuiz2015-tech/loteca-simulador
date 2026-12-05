@@ -503,3 +503,8 @@ olhando o período todo; aqui o limite vem só do passado.
   miragem do H10).
 - Nenhuma entra sem o cofre (10+ concursos a partir do 1287). Sombra = aparece no painel como sugestão de gasto da
   semana, ao lado da R$ 200 fixa, sem dinheiro a mais até o cofre confirmar.
+
+## Desvio — H11 (04/12/2026, 21h40)
+R1, R2 e R3 saíram em sombra pelas regras gravadas. Só a R1 vai ao painel (sugestão de valor da semana, sem dinheiro
+a mais): R2 e R3 gastaram o dobro do orçamento previsto (o limite tirado do passado não segurou a média em R$ 200) e
+dependem do retorno do modelo de ganhadores, que mostrou otimismo no H10. Ficam em sombra só no relatório.
