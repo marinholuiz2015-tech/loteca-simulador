@@ -1,5 +1,8 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (S1: semanas de sobra — pré-registrado)
+- `motor/lab_semanas_sobra.py` → `.md`: 136 concursos (1150–1286). Em 11% das semanas o prêmio em jogo passou do total apostado. A razão prevista antes do fechamento acompanha a real (correlação 0,83). Nas semanas marcadas (prevista ≥ 1,0), o prêmio em jogo foi 98% do apostado e o apostador médio recebeu de fato 54%, contra 20% nas semanas fracas. **Não passa** na régua gravada (64% das marcadas com real ≥ 0,9; régua 70%). Régua para empatar: ~1,85× o apostador médio nas semanas marcadas, ~5× nas fracas.
+
 ## Estudo — 04/12/2026 (frente E: loterias de futebol no mundo × Loteca)
 - `motor/mundo.md`: regras e devolução ao apostador (Loteca ~38%; Stryktipset 65%; privados suecos 80%; La Quiniela 55%; Vakio, Tipping, Totocalcio) e práticas dos profissionais (valor do resultado contra o público, sistemas reduzidos, jogar em jackpot, bolões), cada uma mapeada para o que já foi testado aqui.
 - Conta com o nosso rateio (1150–1286): sem acúmulo, pool do 14 = 27,0% e do 13 = 5,8% da arrecadação; pago em média 32%. Para empatar, é preciso ser ~2,7× melhor que o apostador médio (Suécia: 1,5×).
