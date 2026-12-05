@@ -1,5 +1,8 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H15: desdobres robustos — pré-registrado)
+- `motor/lab_desdobres.py` → `motor/lab_desdobres.md`: 277 concursos no tempo, mesmo dinheiro (R$ 200 e R$ 1.000). Máxima chance de 13+ (D2): +10% de semanas com prêmio esperadas, abaixo da régua (1,2×). Prêmio do 13 (D3): escolhe as mesmas combinações das mais prováveis. Fechamento clássico com garantia de 13 por código de cobertura (D4): 25% menos semanas com prêmio e menos da metade dos bilhetes com 13. **Descartam**: o desdobre atual (combinações mais prováveis) continua sendo o melhor.
+
 ## v11.28.0 — 04/12/2026 (Jogo da semana + Análise da Rodada no painel)
 - **Jogo da semana** (aba Semana): a melhor estrutura de cartela para R$ 200 (secos, duplos e triplos escolhidos livremente pela conta), com chance de 14 e de 13; ao lado, o valor e o formato que a regra de frequência (R1, em sombra) jogaria. Com o mesmo custo da Arena, a estrutura livre fez +0,92 ponto por concurso em 361 concursos (força +10,9).
 - **Análise da Rodada:** cada jogo com rótulo (seco firme, seco com risco, duplo, triplo) e o porquê; radar de zebras (os 3 azarões com mais chance real pela odd, com quanto o público marca e se estão cobertos); onde a Arena e a Vovoteca deixam de fora o nosso favorito; o que mudou no sábado (odd nova, favorito trocado, marcação que mudou); placar das últimas semanas contra a Arena com o mesmo custo.
