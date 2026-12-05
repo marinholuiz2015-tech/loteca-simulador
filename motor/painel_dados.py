@@ -89,7 +89,13 @@ def semana():
     except Exception as e:
         print("gasto flexivel falhou:", e)
         sombra = None
-    return {"concurso": c, "jogos": jogos, "gasto_sombra": sombra,
+    try:  # análise da rodada (rótulos, zebras, sites, sábado, placar contra a Arena) e jogo da semana
+        import analise_rodada as ar
+        analise = ar.analisar(c, jogos, sombra)
+    except Exception as e:
+        print("analise da rodada falhou:", e)
+        analise = None
+    return {"concurso": c, "jogos": jogos, "gasto_sombra": sombra, "analise": analise,
             "sabado": ler_json(os.path.join(SAIDA, f"concurso_{c}_sabado.json")),
             "decisao": ler_json(os.path.join(SAIDA, f"concurso_{c}_decisao.json")),
             "desdobre": ler_json(os.path.join(SAIDA, f"concurso_{c}_desdobre_R200.json")),

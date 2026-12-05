@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## v11.28.0 — 04/12/2026 (Jogo da semana + Análise da Rodada no painel)
+- **Jogo da semana** (aba Semana): a melhor estrutura de cartela para R$ 200 (secos, duplos e triplos escolhidos livremente pela conta), com chance de 14 e de 13; ao lado, o valor e o formato que a regra de frequência (R1, em sombra) jogaria. Com o mesmo custo da Arena, a estrutura livre fez +0,92 ponto por concurso em 361 concursos (força +10,9).
+- **Análise da Rodada:** cada jogo com rótulo (seco firme, seco com risco, duplo, triplo) e o porquê; radar de zebras (os 3 azarões com mais chance real pela odd, com quanto o público marca e se estão cobertos); onde a Arena e a Vovoteca deixam de fora o nosso favorito; o que mudou no sábado (odd nova, favorito trocado, marcação que mudou); placar das últimas semanas contra a Arena com o mesmo custo.
+- `motor/analise_rodada.py` (novo), chamado por `motor/painel_dados.py`. Nada muda na previsão.
+
 ## v11.27.0 — 04/12/2026 (H11: gasto flexível pela expectativa — pré-registrado; R1 em sombra no painel)
 - `motor/lab_gasto_flexivel.py` → `motor/lab_gasto_flexivel.md`: 164 concursos no tempo, limites só com o passado. **R1 (frequência**: toda combinação com chance acima de um limite, teto R$ 1.000, média de R$ 200 por semana): 1,6× mais 14 esperados por real que os R$ 200 fixos, o dobro de bilhetes com 13, queda máxima R$ 13 mil (R0: R$ 32 mil), no máximo 18 semanas seguidas sem prêmio (R0: 45). R2 e R3 (custo-benefício pelo retorno 14 + 13) passaram nas regras, mas gastaram o dobro do orçamento e dependem do modelo de ganhadores: sombra só no relatório.
 - **Painel (aba Semana):** card "Em teste (sombra)" com o valor que a R1 jogaria na semana, a chance de 14 e os bilhetes com 13 esperados (`motor/gasto_flexivel.py`, limite em `motor/gasto_flexivel.json`). Não muda a decisão da semana nem a banca até 10 concursos do cofre (1287+) confirmarem.

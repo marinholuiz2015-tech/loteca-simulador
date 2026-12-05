@@ -119,6 +119,70 @@ function txtVol(vols) { return vols.map(function (v) { return v.map(function (x)
 function grafico(id, cfg) { if (!window.Chart) return; if (GR[id]) GR[id].destroy(); var el = document.getElementById(id); if (el) GR[id] = new Chart(el, cfg); }
 if (window.Chart) { Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif'; Chart.defaults.color = '#66716B'; Chart.defaults.plugins.legend.labels.boxWidth = 12; Chart.defaults.animation = false; }
 
+// ---------------------------------------------------------------- JOGO DA SEMANA + ANÁLISE DA RODADA
+function telaAnalise(S) {
+  var A = S.analise, JS = A.jogo_semana, B = JS.base, R1 = JS.r1, GS = S.gasto_sombra, h = '';
+  var corR = { 'Seco firme': '#1F7A4D', 'Seco com risco': '#B7791F', 'Duplo': '#2B6CB0', 'Triplo': '#6B46C1' };
+  // Jogo da semana
+  h += '<section class="cartao"><div class="rotulo">Jogo da semana · melhor formato para o valor</div>' +
+    '<h2>' + brl(B.valor) + ' · ' + esc(B.estrutura.replace(/^(\d+)\+(\d+)\+(\d+)$/, '$1 secos + $2 duplos + $3 triplos')) + '</h2>' +
+    '<div class="chips"><span class="chip">Chance de 14 <b>' + pc(B.p14, 2) + '</b></span><span class="chip">13 ou 14 <b>' + pc(B.p13, 1) + '</b></span></div>';
+  if (R1) {
+    h += '<div class="sub" style="margin-top:8px"><b>Em teste (sombra), sem dinheiro a mais:</b> a regra de frequência jogaria ' + brl(R1.valor) + ' nesta semana, no formato ' +
+      esc(R1.estrutura.replace(/^(\d+)\+(\d+)\+(\d+)$/, '$1 secos + $2 duplos + $3 triplos')) + ' (chance de 14 ' + pc(R1.p14, 2) + ', 13 ou 14 ' + pc(R1.p13, 1) +
+      '). Gasta mais nas grades fáceis e nada nas difíceis, com o mesmo dinheiro por ano; só vale depois de 10 concursos de confirmação.</div>';
+  } else if (GS && GS.valor === 0) {
+    h += '<div class="sub" style="margin-top:8px"><b>Em teste (sombra):</b> a regra de frequência não jogaria nesta semana (grade difícil).</div>';
+  }
+  h += '<table class="tab" style="margin-top:10px"><tr><th>Jogo</th><th></th><th>' + brl(B.valor) + '</th>' + (R1 ? '<th>' + brl(R1.valor) + ' (teste)</th>' : '') + '</tr>' +
+    S.jogos.map(function (j, i) {
+      return '<tr><td>' + j.jogo + '</td><td>' + esc(nome(j.mandante)) + ' × ' + esc(nome(j.visitante)) + '</td><td><b>' + B.marcas[i] + '</b></td>' + (R1 ? '<td>' + R1.marcas[i] + '</td>' : '') + '</tr>';
+    }).join('') + '</table></section>';
+  // Análise da rodada
+  h += '<section class="cartao"><div class="rotulo">Análise da rodada · concurso ' + A.concurso + '</div><h2>Seco, duplo ou triplo — e por quê</h2>' +
+    A.rotulos.map(function (r) {
+      var j = S.jogos.filter(function (x) { return x.jogo === r.jogo; })[0];
+      return '<div class="jogo"><div class="n">' + r.jogo + '</div><div class="t">' + esc(nome(j.mandante)) + ' × ' + esc(nome(j.visitante)) +
+        ' <span class="chip" style="background:' + (corR[r.rotulo] || '#555') + ';color:#fff">' + esc(r.rotulo) + ' ' + r.marcas + '</span>' +
+        '<div class="sub">' + esc(r.porque) + '</div></div></div>';
+    }).join('');
+  if (A.zebras && A.zebras.length) {
+    h += '<h3 style="margin-top:14px">Radar de zebras</h3><div class="sub">Os jogos em que o azarão tem mais chance real pela odd.</div>' +
+      A.zebras.map(function (z) {
+        return '<div class="jogo"><div class="n">' + z.jogo + '</div><div class="t">' + esc(nome(z.mandante)) + ' × ' + esc(nome(z.visitante)) +
+          ' — zebra <b>' + z.zebra + '</b> com ' + pc(z.chance) + (z.coberta ? ' · <span class="chip">coberta no jogo da semana</span>' : ' · <span class="chip">fora do jogo da semana</span>') +
+          '<div class="sub">' + esc(z.leitura) + '</div></div></div>';
+      }).join('');
+  }
+  h += '<h3 style="margin-top:14px">Onde os sites discordam de nós</h3>';
+  if (!A.sites.length) h += '<div class="sub">Palpites da Arena e da Vovoteca ainda não publicados nesta semana.</div>';
+  else if (!A.discordancias.length) h += '<div class="sub">' + esc(A.sites.join(' e ')) + ': nenhum jogo deixa de fora o nosso favorito.</div>';
+  else h += '<div class="sub">Jogos em que o site deixa de fora o favorito do mercado. Chance pela odd do que o site marcou × do que nós marcamos.</div>' +
+    A.discordancias.map(function (d) {
+      return '<div class="jogo"><div class="n">' + d.jogo + '</div><div class="t">' + esc(nome(d.mandante)) + ' × ' + esc(nome(d.visitante)) +
+        '<div class="sub">' + esc(d.site) + ' marca <b>' + d.site_marca + '</b> (' + pc(d.chance_site) + ') · nós <b>' + d.nos + '</b> (' + pc(d.chance_nos) + ')</div></div></div>';
+    }).join('');
+  if (A.sabado) {
+    h += '<h3 style="margin-top:14px">O que mudou no sábado</h3>';
+    if (!A.sabado.mudancas.length) h += '<div class="sub">Odds novas em ' + A.sabado.com_odd_nova + ' jogos; nenhuma mudança relevante desde quinta.</div>';
+    else h += A.sabado.mudancas.map(function (m) {
+      return '<div class="jogo"><div class="n">' + m.jogo + '</div><div class="t">' + esc(nome(m.mandante)) + ' × ' + esc(nome(m.visitante)) +
+        '<div class="sub">' + (m.quinta !== m.sabado ? 'Passou de <b>' + m.quinta + '</b> para <b>' + m.sabado + '</b>. ' : '') +
+        (m.mudou_favorito ? 'O favorito mudou. ' : '') + 'Chance do 1/X/2: ' + m.p_quinta.map(function (x) { return pc(x); }).join(' / ') + ' → ' + m.p_sabado.map(function (x) { return pc(x); }).join(' / ') + '</div></div></div>';
+    }).join('');
+  }
+  if (A.placar_arena && A.placar_arena.length) {
+    var tn = 0, ta = 0;
+    A.placar_arena.forEach(function (x) { tn += x.pontos_nosso; ta += x.pontos_arena; });
+    h += '<h3 style="margin-top:14px">Placar: nós × Arena do AZ (mesmo custo)</h3><div class="sub">A Arena escolhe o formato dela; nós escolhemos o nosso melhor formato pelo mesmo valor.</div>' +
+      '<table class="tab"><tr><th>Concurso</th><th>Custo</th><th>Arena</th><th>Nós</th></tr>' +
+      A.placar_arena.map(function (x) {
+        return '<tr><td>' + x.concurso + '</td><td>' + brl(x.custo) + '</td><td>' + x.pontos_arena + ' <span class="sub">(' + x.estrutura_arena + ')</span></td><td><b>' + x.pontos_nosso + '</b> <span class="sub">(' + x.estrutura_nossa + ')</span></td></tr>';
+      }).join('') + '<tr><td><b>Total</b></td><td></td><td><b>' + ta + '</b></td><td><b>' + tn + '</b></td></tr></table>';
+  }
+  return h + '</section>';
+}
+
 // ---------------------------------------------------------------- SEMANA
 function telaSemana() {
   var S = D.semana; if (!S) return '<div class="cartao vazio">Nenhum concurso aberto agora.</div>';
@@ -134,14 +198,7 @@ function telaSemana() {
         (jaRegistrado(S.concurso, DS.volantes_marcas) ? '<span class="chip">✓ registrado na banca</span>' : '<button class="btn leve" id="pagueiDS">Já paguei este jogo</button>') : '') +
       '<div class="aviso">' + esc(DS.aviso || 'O lucro esperado vem de poucos 14 grandes; na maioria dos anos a regra perde pouco.') + '</div></section>';
   }
-  var GS = S.gasto_sombra;
-  if (GS) {
-    h += '<section class="cartao"><div class="rotulo">Em teste (sombra) · sem dinheiro a mais</div>' +
-      '<h2>' + (GS.valor > 0 ? 'Regra de frequência: jogaria ' + brl(GS.valor) + ' nesta semana' : 'Regra de frequência: não jogaria nesta semana') + '</h2>' +
-      '<div class="sub">Gasta mais nas grades fáceis e nada nas difíceis, com o mesmo dinheiro por ano (média de R$ 200 por semana, teto de R$ 1.000). No teste no tempo, teve 1,6× mais 14 por real que os R$ 200 fixos e quedas menores. Só vale dinheiro depois de 10 concursos de confirmação.</div>' +
-      (GS.valor > 0 ? '<div class="chips"><span class="chip">Chance de 14 <b>' + pc(GS.p14, 2) + '</b></span><span class="chip">Bilhetes com 13 esperados <b>' + GS.bilhetes13.toFixed(2).replace('.', ',') + '</b></span><span class="chip">' + GS.combinacoes + ' combinações</span></div>' : '') +
-      '</section>';
-  }
+  if (S.analise) h += telaAnalise(S);
   h += '<section class="cartao"><h2>Os 14 jogos</h2><div class="sub" style="margin-bottom:8px">Chance de cada resultado pelo motor (odds do mercado). Verde = mandante, cinza = empate, azul = visitante. ⚠ = fato da semana com efeito comprovado contra o favorito.</div>' +
     S.jogos.map(function (j) {
       var p = j.p, f = p.indexOf(Math.max.apply(null, p)), at = (j.ficha && j.ficha.atencao) || [];
