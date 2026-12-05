@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 05/12/2026 (V1: VOVOPREVISÕES × nosso modelo — pré-registrado)
+- `coleta/vovoteca_previsoes.py` (novo): lê pela API pública do WordPress da Vovoteca os posts de concurso e os comentários do próprio site com as VOVOPREVISÕES ("seguem vivas N apostas" depois de cada jogo e a previsão final de ganhadores do 14 e do 13). 1.826 publicações, 296 concursos → `coleta/dados/vovoteca_previsoes.csv`.
+- `motor/lab_vovoprev.py` → `.md`: nos mesmos 175 concursos, o nosso M3 prevê os ganhadores melhor que a Vovoteca (força −1,37 no 14 e −1,96 no 13). **Não passa**: a contagem ao vivo dela não traz a informação que faltou no S2.
+
 ## Estudo — 04/12/2026 (S2: retorno das montagens nas semanas de sobra — pré-registrado)
 - `motor/lab_retorno_sobra.py` → `.md`: 101 concursos. Nas semanas de sobra (razão prevista ≥ 0,8), a montagem pelo retorno esperado (M3) promete 210%, mas fez 0 dos 2,5 bilhetes com 13 esperados (força −5,85): miragem do H10 confirmada dentro das 1.296 mais prováveis. A montagem das mais prováveis (M1) espera 41% a 46%, abaixo do apostador médio nessas semanas (52% a 61%). **Descarta.** O que falta para empatar: a popularidade real de cada combinação (a Caixa não publica a distribuição das apostas).
 

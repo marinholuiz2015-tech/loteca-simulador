@@ -655,3 +655,8 @@ do concurso). Rateio oficial de `camada2.rateio()`. Concursos < 1287.
   próximo passo é usar as "vivas" jogo a jogo para calibrar como as escolhas do público andam juntas.
 - Caso contrário: as previsões dela não acrescentam ao nosso modelo, e a peça que falta continua indisponível.
 - O 14 vai no relatório.
+
+## Desvio — V1 (05/12/2026, 00h30)
+O leitor das VOVOPREVISÕES tinha um erro (em "14 ACERTOS: 3 A 5 APOSTAS ... 13 ACERTOS: ENTRE 80 E 120", lia a
+faixa do 13 para o 14; e não lia "0A 1"). Corrigido e os textos já gravados foram relidos, sem nova coleta.
+Resultado antes: −6,47 (14) e −1,97 (13); depois: −1,37 e −1,96. Veredito igual: não passa.
