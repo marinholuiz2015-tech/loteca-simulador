@@ -732,3 +732,31 @@ depender do H21b).
 - Critério: (1) retorno esperado médio nas liberadas ≥ 100%; (2) calibração: bilhetes com 13 feitos ÷ esperados
   nas liberadas ≥ 0,7 e prêmio realizado ÷ esperado ≥ 0,5 no conjunto das liberadas.
   (1) e (2) → **sombra**. Só (1) → miragem de novo, **descarta**. O dinheiro realizado vai no relatório.
+
+# Pré-registro H22 — fechamento mínimo (código de cobertura) e garantia de 13 com viés para o 14 (05/12/2026, 18h)
+
+Escrito antes de rodar `motor/lab_fechamento_minimo.py`. Pedido do Luiz: desdobre "praticamente perfeito" que torne
+viável uma base cara (ex.: 5 duplos + 5 triplos + 4 secos). Achado de 05/12: o nosso gerador guloso de garantia de 13
+usa mais combinações que tabelas comerciais (3T+4D: 56 × 48; 4T+4D: 162 × 144) e fica longe do mínimo teórico
+(5D+5T: 824 × ≥ 486). Na literatura isto é o "football pool problem" (códigos de cobertura de raio 1).
+
+## Parte A — gerador (sem dado de futebol)
+- Busca local com recozimento simulado (método clássico do problema): para um tamanho M fixo, troca combinações até
+  cobrir tudo; diminui M enquanto conseguir. Ponto de partida: o guloso.
+- Bases: 4T, 5T, 6T, 3T+4D, 4T+4D, 5D+5T, 4D+6T. Comparar com o guloso, com o mínimo teórico (limite da esfera) e,
+  onde existir, com o melhor valor conhecido (4T = 9, 5T = 27, 6T ≤ 73).
+- Sucesso da parte A: menor que o guloso em todas as bases e igual ao melhor conhecido em 4T e 5T.
+
+## Parte B — viés para o 14
+- A garantia de 13 não muda se trocarmos, em cada jogo, qual resultado corresponde a qual símbolo. Escolher, jogo a
+  jogo, a troca que mais aumenta a chance de 14 das combinações do fechamento (guloso sobre as permutações).
+
+## Parte C — vale mais que o desdobre de 13+ com o mesmo dinheiro?
+- Base: as 259 semanas do H21 (cofre fora); relatório separado para as 47 semanas liberadas pelo termômetro.
+- Fechamento F: dentre os cartões cujo fechamento mínimo cabe em R$ 1.000, o de maior chance de o resultado cair
+  dentro; viés para o 14 aplicado. Comparação: desdobre de 13+ (guloso, H21) com exatamente o mesmo número de
+  combinações.
+- Medida principal (conta exata por semana): chance de 13+ e chance de 14. Diferença em pares por semana.
+- **Sombra** se F tiver chance de 13+ maior que o desdobre de 13+ com força ≥ 2, **ou** chance de 14 maior com força
+  ≥ 2 sem perder mais de 10% na chance de 13+. Senão, **descarta** (o fechamento mínimo fica como ferramenta do
+  painel para quem quiser a garantia, sem ser a recomendação). Realizado e dinheiro: só relatório.
