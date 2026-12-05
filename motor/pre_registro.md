@@ -627,3 +627,36 @@ recebeu de fato.
 - Os dois → **sombra**: o painel passa a mostrar "semana de sobra: jogar a M3" quando a razão prevista passar de
   0,8, sem dinheiro a mais até o cofre (10 semanas de sobra a partir do 1287). Senão, **descarta** e o relatório
   diz quanto falta.
+
+# Pré-registro V1 — as VOVOPREVISÕES preveem os ganhadores melhor que o nosso modelo? (04/12/2026, 23h59)
+
+Escrito antes de olhar os números coletados (a coleta roda enquanto este texto é gravado).
+
+## Por que importa
+A Vovoteca calcula as previsões a partir das cédulas inteiras da enquete dela (cada voto tem os 14 jogos). Isso
+captura algo que nós não temos: como as escolhas do público andam juntas entre os jogos. Se a previsão dela
+acerta mais que o nosso M3, esse dado tem valor; as contagens de "vivas" jogo a jogo viram a fonte para corrigir
+a popularidade das combinações pouco jogadas (o que faltou no S2).
+
+## Base
+`coleta/dados/vovoteca_previsoes.csv` (posts e comentários do próprio site, API pública), previsão final de cada
+concurso (depois do 14º jogo; se houver mais de uma, a última publicada antes do rateio... na prática, a última
+do concurso). Rateio oficial de `camada2.rateio()`. Concursos < 1287.
+
+## Comparação
+- Vovoteca: meio da faixa publicada; "acima de N" → N; "acumulado" → 0.
+- Nosso: M3 no resultado real, ajustado só com concursos anteriores (40+ de enquete completa); popularidade =
+  enquete quando existe, senão a popularidade pela odd (modelo A do H9).
+- Medida: erro² de log(ganhadores + 0,5), por faixa (14 e 13), nos mesmos concursos; força = média da diferença
+  (nosso − Vovoteca) ÷ erro-padrão.
+
+## Critério
+- **Vovoteca melhor no 13 com força ≥ 2** (o 13 é o mais frequente e o que decide): o dado dela tem valor →
+  próximo passo é usar as "vivas" jogo a jogo para calibrar como as escolhas do público andam juntas.
+- Caso contrário: as previsões dela não acrescentam ao nosso modelo, e a peça que falta continua indisponível.
+- O 14 vai no relatório.
+
+## Desvio — V1 (05/12/2026, 00h30)
+O leitor das VOVOPREVISÕES tinha um erro (em "14 ACERTOS: 3 A 5 APOSTAS ... 13 ACERTOS: ENTRE 80 E 120", lia a
+faixa do 13 para o 14; e não lia "0A 1"). Corrigido e os textos já gravados foram relidos, sem nova coleta.
+Resultado antes: −6,47 (14) e −1,97 (13); depois: −1,37 e −1,96. Veredito igual: não passa.
