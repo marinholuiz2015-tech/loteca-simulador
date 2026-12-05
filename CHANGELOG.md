@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (frente E: loterias de futebol no mundo × Loteca)
+- `motor/mundo.md`: regras e devolução ao apostador (Loteca ~38%; Stryktipset 65%; privados suecos 80%; La Quiniela 55%; Vakio, Tipping, Totocalcio) e práticas dos profissionais (valor do resultado contra o público, sistemas reduzidos, jogar em jackpot, bolões), cada uma mapeada para o que já foi testado aqui.
+- Conta com o nosso rateio (1150–1286): sem acúmulo, pool do 14 = 27,0% e do 13 = 5,8% da arrecadação; pago em média 32%. Para empatar, é preciso ser ~2,7× melhor que o apostador médio (Suécia: 1,5×).
+- Nenhuma prática estrangeira nova e testável com os nossos dados: as que funcionam lá dependem da distribuição oficial do público, que a Caixa não publica. Ideia registrada para depois: variar o grau de "contra o público" pelo tamanho do pool (Clair e Letscher, 2007).
+
 ## v11.29.0 — 04/12/2026 (H16: a maneira completa de jogar — pré-registrado; freio na R1; guia `motor/como_jogar.md`)
 - `motor/lab_jogo_completo.py` → `.md`: R1 + prêmio da semana com freio (P2) **descarta** (gastou R$ 255 por semana e perdeu 13% dos 14 esperados). Achado: a própria R1 gastou R$ 316 por semana nestas semanas (limite frouxo com a mudança das grades).
 - **H16b (freio na R1):** gasto acumulado desde o 1287 ≤ 1,15 × R$ 200 × semanas; se passar, R$ 200 fixos. Gasto de R$ 230 por semana, 1,46× mais 14 esperados por real, 72% das semanas jogadas. **Substitui a R1 da sombra** (`motor/gasto_flexivel.py`; histórico em `motor/saida/gasto_flexivel_historico.json`); o painel avisa quando o freio segura.
