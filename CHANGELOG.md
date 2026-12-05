@@ -1,5 +1,8 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (S2: retorno das montagens nas semanas de sobra — pré-registrado)
+- `motor/lab_retorno_sobra.py` → `.md`: 101 concursos. Nas semanas de sobra (razão prevista ≥ 0,8), a montagem pelo retorno esperado (M3) promete 210%, mas fez 0 dos 2,5 bilhetes com 13 esperados (força −5,85): miragem do H10 confirmada dentro das 1.296 mais prováveis. A montagem das mais prováveis (M1) espera 41% a 46%, abaixo do apostador médio nessas semanas (52% a 61%). **Descarta.** O que falta para empatar: a popularidade real de cada combinação (a Caixa não publica a distribuição das apostas).
+
 ## Estudo — 04/12/2026 (S1: semanas de sobra — pré-registrado)
 - `motor/lab_semanas_sobra.py` → `.md`: 136 concursos (1150–1286). Em 11% das semanas o prêmio em jogo passou do total apostado. A razão prevista antes do fechamento acompanha a real (correlação 0,83). Nas semanas marcadas (prevista ≥ 1,0), o prêmio em jogo foi 98% do apostado e o apostador médio recebeu de fato 54%, contra 20% nas semanas fracas. **Não passa** na régua gravada (64% das marcadas com real ≥ 0,9; régua 70%). Régua para empatar: ~1,85× o apostador médio nas semanas marcadas, ~5× nas fracas.
 
