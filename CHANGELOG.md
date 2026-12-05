@@ -1,5 +1,10 @@
 # CHANGELOG — loteca-simulador
 
+## Estudo — 04/12/2026 (H12, H13, H14: acerto nos jogos incertos — escada pré-registrada)
+- Medida só nos jogos incertos (maior chance < 50%), 20 a 23 mil jogos europeus do football-data, teste no tempo por temporada.
+- `motor/lab_linha_gols.py` → `.md` (H12, linha de 2,5 gols para o empate): força −0,05. O empate é mesmo mais frequente com poucos gols esperados (32,4%), mas a odd de 1X2 já mostra isso (31,4% previsto). **Descarta.**
+- `motor/lab_fonte_margem.py` → `.md` (H13, Pinnacle ou média das casas no lugar da bet365): forças +1,17 e +0,30 (régua 2,24). (H14, margem pelo método de Shin): força −1,15. **Descartam.** Nos jogos incertos, todas as versões do preço do mercado acertam 41,6%.
+
 ## Estudo — 04/12/2026 (H10: montagem pelo retorno do 14 + 13 — pré-registrado)
 - `motor/lab_retorno_13.py` → `motor/lab_retorno_13.md`: escolhe as combinações pelo retorno esperado somando o 14 e o 13, líquido de IR, sem piso de chance. 114 concursos no tempo, R$ 2.592: 13 calibrado nas três faixas, retorno esperado +46 pontos sobre a intermediária, realizado −6,4% (força −1,38). **Sombra** pelas regras gravadas.
 - **Alerta:** quanto menos jogadas as combinações, mais a chance do mercado exagera (13 feitos ÷ esperados: máxima chance 0,81; intermediária 0,58, força −2,4; H10 0,47, força −2,1). O retorno de 111% da H10 não é crível. Desvio registrado: sombra só no relatório, sem card no painel, até o H11 (corrigir a chance das combinações pela popularidade).

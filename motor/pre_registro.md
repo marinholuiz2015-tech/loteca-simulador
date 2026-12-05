@@ -464,3 +464,50 @@ H10 saiu em sombra pelas regras gravadas. A conferência dos 13 feitos (que o pr
 a chance do mercado inflada nas combinações pouco jogadas (H10: 47% dos 13 esperados, força −2,1; intermediária:
 58%, força −2,4). Decisão: a H10 fica em sombra **só no relatório**, sem card no painel, até o teste H11 (corrigir a
 chance das combinações pela popularidade). O veredito gravado não muda.
+
+# Pré-registro H12 — linha de gols para prever o empate nos jogos incertos (04/12/2026, 21h45)
+
+Escrito antes de rodar. Primeiro degrau da escada H12 → H13 (Pinnacle/média das casas nos jogos incertos) → H14
+(margem pelo método de Shin). Pedido do Luiz: melhorar o acerto nos jogos incertos, não a média dos 14.
+
+## Ideia
+Nos jogos equilibrados o empate decide. A odd de 1X2 não diz quantos gols o mercado espera; a linha de mais/menos
+2,5 gols diz. Jogo equilibrado com poucos gols esperados deve empatar mais do que a odd do empate mostra.
+
+## Base 12a (decide se a ideia vale)
+- `coleta/dados/fd/*.csv` (football-data, ligas europeias, temporadas 2018/19 em diante), jogos com odds bet365 de
+  1X2, linha de 2,5 gols (média das casas; na falta, BbAv; na falta, bet365) e resultado; só jogos antes de
+  28/11/2026.
+- Probabilidade de referência = a do motor (`camada2.prob_mercado`: bet365 sem margem + gama 1,04).
+- u = logit da chance de mais de 2,5 gols (sem margem), centrado na média do treino.
+- **A (referência justa):** z = log p + a·[empate] (recalibra o empate).
+- **B (linha de gols):** z = log p + (a + b·u)·[empate].
+- Teste no tempo por temporada: ajusta com as temporadas anteriores, testa na seguinte (a partir de 2019/20).
+- **Jogos incertos:** maior chance < 50% (os que costumam virar duplo/triplo na Loteca).
+
+## Critério
+- Medida: ganho de log-loss (A − B) por jogo, só nos jogos incertos; força = média ÷ erro-padrão agrupado por data.
+- **Passa se força ≥ 2.** Brier, acerto do empate e o resultado em todos os jogos vão no relatório.
+- Se passar: degrau 12b = coletar a linha de gols dos jogos da Loteca (The Odds API, mercado "totals") a partir do
+  próximo concurso, e a regra roda em **sombra** até 10 concursos do cofre. Não há linha de gols histórica dos jogos
+  da Loteca, então 12b só pode ser ao vivo.
+- Se não passar: **descarta** e segue para H13.
+
+# Pré-registro H13 e H14 — degraus seguintes da escada (04/12/2026, 21h55)
+
+Escrito depois do H12 (descartado: força −0,05) e **antes** de rodar H13 e H14. Mesma base (football-data, jogos
+antes de 28/11/2026), mesmo teste no tempo por temporada, mesma medida: ganho de log-loss **só nos jogos incertos**
+(maior chance < 50% pela referência), força agrupada por data. Toda variante leva o mesmo ajuste justo do empate
+(a, ajustado com as temporadas anteriores), para que a comparação seja só da fonte ou do método.
+
+## H13 — casa mais precisa nos jogos incertos
+- Referência: bet365 sem margem + gama 1,04 (o motor).
+- **B1:** Pinnacle (PSH/PSD/PSA), mesmo tratamento. **B2:** média das casas (AvgH/D/A; na falta, BbAvH/D/A).
+- Jogos com as três fontes. Duas variantes → **força ≥ 2,24** (Bonferroni). Se as duas passarem, a de maior força.
+- Se passar: na Loteca, preferir a odd da Pinnacle/média (The Odds API) à bet365 nos jogos incertos, em **sombra**
+  até 10 concursos do cofre.
+
+## H14 — margem pelo método de Shin
+- Referência: bet365 sem margem + gama 1,04. **B:** bet365 sem margem pelo método de Shin (sem gama).
+- **Passa se força ≥ 2.** Se passar: sombra no motor (as duas probabilidades lado a lado) até o cofre confirmar.
+- H14 roda mesmo que H13 falhe (a ordem da escada só define quem roda primeiro; nenhum dos dois depende do outro).
