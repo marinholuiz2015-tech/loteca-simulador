@@ -83,7 +83,13 @@ def semana():
             j["ficha"] = fi.get(j["jogo"])
     except Exception as e:
         print("ficha falhou:", e)
-    return {"concurso": c, "jogos": jogos,
+    try:  # sombra do H11 (R1): quanto jogar nesta semana pela frequência de 14
+        import gasto_flexivel as gf
+        sombra = gf.sugestao([j["p"] for j in jogos])
+    except Exception as e:
+        print("gasto flexivel falhou:", e)
+        sombra = None
+    return {"concurso": c, "jogos": jogos, "gasto_sombra": sombra,
             "sabado": ler_json(os.path.join(SAIDA, f"concurso_{c}_sabado.json")),
             "decisao": ler_json(os.path.join(SAIDA, f"concurso_{c}_decisao.json")),
             "desdobre": ler_json(os.path.join(SAIDA, f"concurso_{c}_desdobre_R200.json")),

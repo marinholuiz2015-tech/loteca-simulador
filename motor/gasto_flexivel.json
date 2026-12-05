@@ -1,0 +1,8 @@
+{
+ "regra": "R1",
+ "tau": 7.574638542551722e-05,
+ "teto_reais": 1000,
+ "semanas_base": 194,
+ "saida": "sombra",
+ "estudo": "motor/lab_gasto_flexivel.md"
+}

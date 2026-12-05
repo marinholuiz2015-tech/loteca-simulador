@@ -1,5 +1,9 @@
 # CHANGELOG — loteca-simulador
 
+## v11.27.0 — 04/12/2026 (H11: gasto flexível pela expectativa — pré-registrado; R1 em sombra no painel)
+- `motor/lab_gasto_flexivel.py` → `motor/lab_gasto_flexivel.md`: 164 concursos no tempo, limites só com o passado. **R1 (frequência**: toda combinação com chance acima de um limite, teto R$ 1.000, média de R$ 200 por semana): 1,6× mais 14 esperados por real que os R$ 200 fixos, o dobro de bilhetes com 13, queda máxima R$ 13 mil (R0: R$ 32 mil), no máximo 18 semanas seguidas sem prêmio (R0: 45). R2 e R3 (custo-benefício pelo retorno 14 + 13) passaram nas regras, mas gastaram o dobro do orçamento e dependem do modelo de ganhadores: sombra só no relatório.
+- **Painel (aba Semana):** card "Em teste (sombra)" com o valor que a R1 jogaria na semana, a chance de 14 e os bilhetes com 13 esperados (`motor/gasto_flexivel.py`, limite em `motor/gasto_flexivel.json`). Não muda a decisão da semana nem a banca até 10 concursos do cofre (1287+) confirmarem.
+
 ## Estudo — 04/12/2026 (H10: montagem pelo retorno do 14 + 13 — pré-registrado)
 - `motor/lab_retorno_13.py` → `motor/lab_retorno_13.md`: escolhe as combinações pelo retorno esperado somando o 14 e o 13, líquido de IR, sem piso de chance. 114 concursos no tempo, R$ 2.592: 13 calibrado nas três faixas, retorno esperado +46 pontos sobre a intermediária, realizado −6,4% (força −1,38). **Sombra** pelas regras gravadas.
 - **Alerta:** quanto menos jogadas as combinações, mais a chance do mercado exagera (13 feitos ÷ esperados: máxima chance 0,81; intermediária 0,58, força −2,4; H10 0,47, força −2,1). O retorno de 111% da H10 não é crível. Desvio registrado: sombra só no relatório, sem card no painel, até o H11 (corrigir a chance das combinações pela popularidade).
