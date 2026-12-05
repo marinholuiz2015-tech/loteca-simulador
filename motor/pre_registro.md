@@ -540,3 +540,30 @@ concursos (`combinacao_ideal_historico.md`). Aqui entram três desdobres novos.
 - Os três → **sombra** (painel mostra o desdobre ao lado do jogo da semana, sem dinheiro a mais, até 10 concursos
   do cofre). Senão, **descarta**. Três desdobres: a régua de ganho é de tamanho, não de significância; as forças
   de conferência valem para os três.
+
+# Pré-registro H16 — a maneira completa de jogar: R1 + prêmio da semana, com freio de orçamento (04/12/2026, 22h50)
+
+Escrito antes de rodar. O que já está decidido pelos testes: **formato** = combinações mais prováveis (H15: nenhum
+desdobre bate); **quanto** = R1, mais nas grades fáceis (H11, sombra); **odd** = a mais recente disponível
+(`hora_da_odd.md`: média do mercado no fechamento, força +2,85). Falta o que a R2 tentou e não conseguiu por falta
+de freio: gastar mais quando o prêmio da semana é grande.
+
+## Regras (mesmas semanas, todas escolhendo as combinações mais prováveis)
+- **P0:** R$ 200 fixos.
+- **P1 (= R1):** toda combinação com chance ≥ τ1; teto R$ 1.000.
+- **P2 (R1 + prêmio):** toda combinação com chance × prêmio estimado da semana (estimado/acumulado divulgado antes
+  do concurso) ≥ τ2; teto R$ 1.000; **freio:** se o gasto acumulado passar de 1,15 × R$ 200 × semanas jogáveis
+  até ali, a semana joga pela P1.
+- τ1 e τ2 escolhidos só com o passado (gasto médio de R$ 200), a partir de 30 semanas de histórico.
+
+## Base
+Concursos < 1287 com as 14 odds, resultado, rateio do concurso e prêmio estimado do anterior.
+
+## Critério (P2 contra P1)
+1. Freio funciona: gasto médio de P2 entre R$ 170 e R$ 230 por semana.
+2. Prêmio bruto esperado por real (Σ chance × prêmio estimado ÷ gasto) ≥ **1,2×** o da P1, sem perder mais de 10%
+   dos 14 esperados.
+3. Dinheiro realizado por real com força > −2 contra a P1.
+- Os três → **sombra**; senão, **descarta** e a maneira de jogar fica P1. Limite conhecido: prêmio bruto não
+  desconta a divisão com outros ganhadores (semanas de prêmio alto também atraem mais apostadores); por isso o
+  dinheiro realizado é conferido.
